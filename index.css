@@ -1,6 +1,6 @@
 /* =========================================================
    shared styles for every page
-   (index.html, about.html, portfolio.html, project.html)
+   (index.html, about.html, portfolio.html, project.html, DevolutionDashboard.html)
    White page so the Vega-Lite charts (white by default) blend in.
    Change the colours once here and the whole site follows.
    ========================================================= */
@@ -19,6 +19,8 @@
     --sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
     --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
     --gutter: clamp(1.25rem, 4vw, 3rem);
+
+    --topbar-height: 3.6rem;   /* height of the sticky top bar, so the challenge menu sits just under it */
 
     color-scheme: light;
 }
@@ -583,6 +585,8 @@ a:hover { color: var(--accent); }
     overflow-x: auto;   /* wide charts scroll instead of breaking the layout */
 }
 
+.entry__right { min-width: 0; }
+
 .chart-placeholder {
     display: grid;
     place-items: center;
@@ -590,6 +594,312 @@ a:hover { color: var(--accent); }
     margin: 0;
     border: 1px dashed var(--rule);
     border-radius: 4px;
+    color: var(--muted);
+}
+
+/* ---------- API description (Challenge 5) ---------- */
+
+.api-spec {
+    margin-top: 1.5rem;
+    padding: 1.25rem 1.5rem;
+    background: var(--wash);
+    border-radius: 6px;
+}
+
+.api-spec h4 {
+    margin: 0 0 1rem;
+    font-size: 1.1rem;
+    font-weight: 650;
+}
+
+.api-spec p {
+    margin: 0 0 0.75rem;
+    font-family: var(--serif);
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.api-spec p strong { font-family: var(--sans); }
+
+.api-spec code {
+    font-size: 0.85rem;
+    word-break: break-all;      /* long URLs wrap instead of overflowing */
+    background: #FFFFFF;
+    padding: 0.1rem 0.3rem;
+    border-radius: 3px;
+}
+
+.table-scroll {
+    overflow-x: auto;           /* keeps the API table from pushing the page sideways on phones */
+}
+
+.api-table {
+    width: 100%;
+    margin: 0.5rem 0 1.25rem;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.api-table th,
+.api-table td {
+    padding: 0.5rem 0.6rem;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--rule);
+}
+
+.api-table th { font-weight: 600; color: var(--muted); }
+
+/* =========================================================
+   Portfolio page additions
+   ========================================================= */
+
+/* ---------- Sticky challenge menu ---------- */
+/* Sits just under the sticky top bar while you scroll */
+.challenge-nav {
+    position: sticky;
+    top: var(--topbar-height);
+    z-index: 9;                 /* just below the top bar */
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--rule);
+    padding: 0 var(--gutter);
+}
+
+.challenge-nav__list {
+    display: flex;
+    gap: 0.25rem;
+    padding: 0.6rem 0;
+    overflow-x: auto;           /* scrolls sideways on phones */
+    scrollbar-width: none;
+}
+.challenge-nav__list::-webkit-scrollbar { display: none; }
+
+.challenge-nav a {
+    flex: none;
+    white-space: nowrap;
+    padding: 0.4rem 0.8rem;
+    border-radius: 999px;
+    font-family: var(--sans);
+    font-size: 0.9rem;
+    color: var(--muted);
+    text-decoration: none;
+}
+
+.challenge-nav a span {
+    font-weight: 700;
+    margin-right: 0.2rem;
+}
+
+.challenge-nav a:hover {
+    background: var(--wash);
+    color: var(--ink);
+}
+
+/* The challenge you're reading (set by the script on the portfolio page) */
+.challenge-nav a[aria-current="true"] {
+    background: var(--accent);
+    color: #FFFFFF;
+}
+
+/* Jump links land below both sticky bars, not behind them */
+.challenge {
+    scroll-margin-top: calc(var(--topbar-height) + 4rem);
+}
+
+/* ---------- Text-only entries read in one column ---------- */
+/* Overrides the two-column grid that .entry uses for text + chart */
+.entry.entry--prose {
+    display: block;
+}
+
+.entry--prose h3 {
+    margin: 0 0 0.75rem;
+    font-weight: 650;
+    font-stretch: 85%;
+    font-size: clamp(1.4rem, 2.2vw, 1.9rem);
+    line-height: 1.1;
+}
+
+.entry--prose > p {
+    max-width: 40rem;
+}
+
+.entry--prose p {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+.entry--prose .entry__source,
+.entry--prose .entry__links {
+    font-family: var(--sans);
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+/* ---------- Pastel cards (Key issues, Questions worth asking) ---------- */
+.issue-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin: 1.75rem 0;
+}
+
+.issue-card {
+    --card-bg: #e4f3ea;         /* mint, overridden below */
+    background: var(--card-bg);
+    border-radius: 14px;
+    padding: 1.3rem 1.4rem 1.4rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Colours cycle through five pastels, so any number of cards works */
+.issue-card:nth-child(5n + 1) { --card-bg: #e4f3ea; }  /* mint */
+.issue-card:nth-child(5n + 2) { --card-bg: #ebe5f7; }  /* lavender */
+.issue-card:nth-child(5n + 3) { --card-bg: #fde9dc; }  /* peach */
+.issue-card:nth-child(5n + 4) { --card-bg: #e1edf8; }  /* sky */
+.issue-card:nth-child(5n + 5) { --card-bg: #faf2d3; }  /* butter */
+
+.issue-card:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 10px 24px rgba(26, 31, 43, 0.12);
+}
+
+.issue-card h4 {
+    margin: 0 0 0.5rem;
+    font-size: 1.05rem;
+    line-height: 1.3;
+}
+
+.issue-card p {
+    margin: 0;
+    font-size: 0.98rem;
+}
+
+/* ---------- Placeholder for challenges not done yet ---------- */
+.challenge__empty {
+    margin: 2rem 0 0;
+    color: var(--muted);
+    font-style: italic;
+}
+
+/* =========================================================
+   Challenge 6 dashboard (DevolutionDashboard.html)
+   ========================================================= */
+
+/* Everything under the page title. Uses the same side spacing as the
+   page title and the portfolio sections, so the left edges line up. */
+.dash-page {
+    padding-inline: var(--gutter);
+}
+
+/* Link back to the portfolio, above the page title */
+.back-link {
+    display: inline-block;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+/* ---------- Key above the charts ---------- */
+.dash-key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.6rem;
+    margin: 1rem 0 1.5rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+.dash-key__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.key-line {
+    width: 24px;
+    border-top: 3px solid var(--ink);
+}
+
+.key-line--uk {
+    border-top: 2px dashed #8a8f98;
+}
+
+/* ---------- The 3 x 2 grid ---------- */
+.dash-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin-bottom: 3rem;
+}
+
+/* Each card gets a thin top edge in its area's colour (set by the loop) */
+.dash-card {
+    min-width: 0;               /* lets a card shrink inside the grid instead of overflowing */
+    background: #FFFFFF;
+    border: 1px solid var(--rule);
+    border-top: 4px solid var(--place, var(--ink));
+    border-radius: 12px;
+    padding: 1.1rem 1.2rem 0.9rem;
+}
+
+.dash-card h3 {
+    margin: 0;
+    font-weight: 650;
+    font-stretch: 85%;
+    font-size: 1.2rem;
+}
+
+.dash-card__note {
+    margin: 0.15rem 0 0.75rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+/* width: "container" in the chart needs the figure to have a width */
+.dash-card__chart {
+    width: 100%;
+    margin: 0;
+}
+
+/* Vega-Embed wraps each chart in an inline box by default, which can push it past the card edge */
+.dash-card__chart .vega-embed {
+    display: block;
+    width: 100%;
+}
+
+.dash-card__links {
+    margin: 0.5rem 0 0;
+    font-size: 0.85rem;
+}
+
+/* ---------- Text sections under the grid ---------- */
+.dash-text {
+    max-width: 44rem;           /* about 70 characters a line, easier to read */
+    margin-bottom: 2.5rem;
+}
+
+.dash-text h2 {
+    margin: 0 0 0.75rem;
+    font-weight: 650;
+    font-stretch: 85%;
+    font-size: clamp(1.4rem, 2.2vw, 1.9rem);
+    line-height: 1.1;
+}
+
+.dash-text p {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+.dash-text .entry__source,
+.dash-text .entry__links {
+    font-family: var(--sans);
+    font-size: 0.9rem;
     color: var(--muted);
 }
 
@@ -843,8 +1153,13 @@ a:hover { color: var(--accent); }
     .card--about { grid-column: span 1; }
 }
 
+@media (max-width: 1000px) {
+    .dash-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }   /* 2 x 3 */
+}
+
 @media (max-width: 960px) {
     .entry { grid-template-columns: minmax(0, 1fr); }
+    .issue-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
     .hero {
         grid-template-columns: minmax(0, 1fr);
@@ -867,9 +1182,18 @@ a:hover { color: var(--accent); }
 }
 
 @media (max-width: 680px) {
+    :root { --topbar-height: 3.35rem; }   /* the top bar text gets smaller here */
     .topbar { font-size: 0.85rem; }
     .topbar__nav { gap: 0.85rem; }
     .skills div { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
+}
+
+@media (max-width: 640px) {
+    .dash-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 600px) {
+    .issue-cards { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* Respect visitors who turn off motion */
@@ -878,172 +1202,6 @@ a:hover { color: var(--accent); }
     .hero__line { animation: none; stroke-dashoffset: 0; }
     .hero__band { animation: none; opacity: 0.1; }
     .hero__dot { animation: none; opacity: 1; }
-}
-
-.entry__right { min-width: 0; }
-
-.api-spec {
-    margin-top: 1.5rem;
-    padding: 1.25rem 1.5rem;
-    background: var(--wash);
-    border-radius: 6px;
-}
-
-.api-spec h4 {
-    margin: 0 0 1rem;
-    font-size: 1.1rem;
-    font-weight: 650;
-}
-
-.api-spec p {
-    margin: 0 0 0.75rem;
-    font-family: var(--serif);
-    font-size: 1rem;
-    line-height: 1.6;
-}
-
-.api-spec p strong { font-family: var(--sans); }
-
-.api-spec code {
-    font-size: 0.85rem;
-    word-break: break-all;      /* long URLs wrap instead of overflowing */
-    background: #FFFFFF;
-    padding: 0.1rem 0.3rem;
-    border-radius: 3px;
-}
-
-.api-table {
-    width: 100%;
-    margin: 0.5rem 0 1.25rem;
-    border-collapse: collapse;
-    font-size: 0.9rem;
-}
-
-.api-table th,
-.api-table td {
-    padding: 0.5rem 0.6rem;
-    text-align: left;
-    vertical-align: top;
-    border-bottom: 1px solid var(--rule);
-}
-
-.api-table th { font-weight: 600; color: var(--muted); }
-
-
-/* Wrapper for everything under the page title.
-   Keeps text and charts away from the screen edges and stops lines running too wide. */
-.dash-page {
-    box-sizing: border-box;
-    width: 100%;
-    max-width: 1200px;
-    margin-inline: auto;
-    padding-inline: clamp(1.25rem, 4vw, 3rem);
-}
-
-/* Link back to the portfolio, above the page title */
-.back-link {
-    display: inline-block;
-    margin-bottom: 1rem;
-    font-family: "Archivo", system-ui, sans-serif;
-    font-size: 0.9rem;
-    color: var(--muted, #6b7280);
-}
-
-/* ---------- Key above the charts ---------- */
-.dash-key {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem 1.6rem;
-    margin: 0 0 1.5rem;
-    font-family: "Archivo", system-ui, sans-serif;
-    font-size: 0.9rem;
-    color: #4a5160;
-}
-
-.dash-key__item {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-}
-
-.key-line {
-    width: 24px;
-    border-top: 3px solid #1f2533;
-}
-
-.key-line--uk {
-    border-top: 2px dashed #8a8f98;
-}
-
-.key-band {
-    width: 24px;
-    height: 12px;
-    border-radius: 2px;
-    background: rgba(31, 37, 51, 0.14);
-}
-
-/* ---------- The 3 x 2 grid ---------- */
-.dash-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.25rem;
-    margin-bottom: 3rem;
-}
-
-@media (max-width: 1000px) {
-    .dash-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }   /* 2 x 3 */
-}
-
-@media (max-width: 640px) {
-    .dash-grid { grid-template-columns: 1fr; }
-}
-
-/* Each card gets a thin top edge in its area's colour (set by the loop) */
-.dash-card {
-    min-width: 0;                  /* lets a card shrink inside the grid instead of overflowing */
-    background: #ffffff;
-    border: 1px solid #e3e6ea;
-    border-top: 4px solid var(--place, #1f2533);
-    border-radius: 12px;
-    padding: 1.1rem 1.2rem 0.9rem;
-}
-
-.dash-card h3 {
-    margin: 0;
-    font-size: 1.1rem;
-}
-
-.dash-card__note {
-    margin: 0.15rem 0 0.75rem;
-    font-family: "Archivo", system-ui, sans-serif;
-    font-size: 0.85rem;
-    color: #6b7280;
-}
-
-/* width: "container" in the chart needs the figure to have a width */
-.dash-card__chart {
-    width: 100%;
-    margin: 0;
-}
-
-/* Vega-Embed wraps each chart in an inline box by default, which can push it past the card edge */
-.dash-card__chart .vega-embed {
-    display: block;
-    width: 100%;
-}
-
-.dash-card__links {
-    margin: 0.5rem 0 0;
-    font-size: 0.85rem;
-}
-
-/* ---------- Text sections under the grid ---------- */
-.dash-text {
-    max-width: 44rem;              /* about 70 characters a line, easier to read */
-    margin-bottom: 2.5rem;
-}
-
-.dash-text p {
-    font-family: "Source Serif 4", Georgia, serif;
-    line-height: 1.6;
+    .issue-card { transition: box-shadow 0.2s ease; }
+    .issue-card:hover { transform: none; }
 }
