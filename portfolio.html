@@ -649,29 +649,8 @@
         <p class="footer__small">Built with HTML, CSS and Vega-Lite. Hosted on GitHub Pages.</p>
     </footer>
 
+    <!-- Menu and back-to-top. In their own script, so a chart that fails to load can't stop them working. -->
     <script>
-        // ---------- Charts ----------
-
-        // Challenge 1
-        vegaEmbed('#Location1', "wk1_chart1.json");
-        vegaEmbed('#Location2', "wk1_chart2.json");
-
-        // Challenge 2
-        vegaEmbed('#Location3', "pak_inflation.json");
-        vegaEmbed('#Location4', "pak_unemp.json");
-
-        // Challenge 3
-        vegaEmbed('#Location5', "cc3_chart1.json");
-        vegaEmbed('#Location6', "cc3_chart2.json");
-
-        // Challenge 4
-        vegaEmbed('#Location7', "cc4_badchart.json");
-        vegaEmbed('#Location8', "cc4_goodchart.json");
-
-        // Challenge 5
-        vegaEmbed('#Location9', "cc5_apichart.json");
-        vegaEmbed('#Location10', "cc5_scraperchart.json");
-
         // ---------- Challenge menu ----------
         // Highlights the challenge currently on screen, and on phones
         // scrolls the menu sideways so that link stays visible.
@@ -708,6 +687,31 @@
             toTop.classList.toggle('is-visible', window.scrollY > 900);
         }, { passive: true });
         toTop.addEventListener('click', () => window.scrollTo({ top: 0 }));
+    </script>
+
+    <script>
+        // ---------- Charts ----------
+
+        // Challenge 1
+        vegaEmbed('#Location1', "wk1_chart1.json");
+        vegaEmbed('#Location2', "wk1_chart2.json");
+
+        // Challenge 2
+        vegaEmbed('#Location3', "pak_inflation.json");
+        vegaEmbed('#Location4', "pak_unemp.json");
+
+        // Challenge 3
+        vegaEmbed('#Location5', "cc3_chart1.json");
+        vegaEmbed('#Location6', "cc3_chart2.json");
+
+        // Challenge 4
+        vegaEmbed('#Location7', "cc4_badchart.json");
+        vegaEmbed('#Location8', "cc4_goodchart.json");
+
+        // Challenge 5
+        vegaEmbed('#Location9', "cc5_apichart.json");
+        vegaEmbed('#Location10', "cc5_scraperchart.json");
+
     </script>
 
 </body>
