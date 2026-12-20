@@ -1,0 +1,191 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "title": {
+    "text": "Chain lattes went from cheaper to dearer",
+    "subtitle": [
+      "The price of a latte on UK menus. Line: the median. Band: the middle half of prices.",
+      "2026 is January to August. Source: LSE Growth Lab, AutoCPI (menu photos)"
+    ]
+  },
+  "width": 540,
+  "height": 320,
+  "data": {
+    "url": "data/cc8_latte_ranges.csv",
+    "format": {
+      "parse": {
+        "year": "date:'%Y'"
+      }
+    }
+  },
+  "encoding": {
+    "x": {
+      "field": "year",
+      "type": "temporal",
+      "axis": {
+        "title": null,
+        "format": "%Y",
+        "tickCount": 10,
+        "grid": false
+      }
+    },
+    "color": {
+      "field": "group",
+      "type": "nominal",
+      "scale": {
+        "domain": [
+          "Chains",
+          "Independents"
+        ],
+        "range": [
+          "#E2711D",
+          "#2A9D8F"
+        ]
+      },
+      "legend": null
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "area",
+        "opacity": 0.16
+      },
+      "encoding": {
+        "y": {
+          "field": "p25",
+          "type": "quantitative",
+          "title": "Price of a latte (\u00a3)",
+          "scale": {
+            "domain": [
+              1.5,
+              5
+            ]
+          },
+          "axis": {
+            "format": ".2f"
+          }
+        },
+        "y2": {
+          "field": "p75"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "line",
+        "strokeWidth": 2.5,
+        "point": {
+          "filled": true,
+          "size": 40
+        }
+      },
+      "encoding": {
+        "y": {
+          "field": "median",
+          "type": "quantitative"
+        },
+        "tooltip": [
+          {
+            "field": "group",
+            "title": "Group"
+          },
+          {
+            "field": "year",
+            "type": "temporal",
+            "format": "%Y",
+            "title": "Year"
+          },
+          {
+            "field": "median",
+            "type": "quantitative",
+            "format": ".2f",
+            "title": "Median (\u00a3)"
+          },
+          {
+            "field": "p25",
+            "type": "quantitative",
+            "format": ".2f",
+            "title": "25th percentile (\u00a3)"
+          },
+          {
+            "field": "p75",
+            "type": "quantitative",
+            "format": ".2f",
+            "title": "75th percentile (\u00a3)"
+          },
+          {
+            "field": "prices",
+            "type": "quantitative",
+            "format": ",",
+            "title": "Prices"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "calculate": "year(datum.year)",
+          "as": "yr"
+        },
+        {
+          "joinaggregate": [
+            {
+              "op": "max",
+              "field": "yr",
+              "as": "last"
+            }
+          ]
+        },
+        {
+          "filter": "datum.yr === datum.last"
+        },
+        {
+          "calculate": "datum.group + ' \u00a3' + format(datum.median, '.2f')",
+          "as": "label"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 10,
+        "fontSize": 12,
+        "fontWeight": 700
+      },
+      "encoding": {
+        "y": {
+          "field": "median",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "label"
+        }
+      }
+    }
+  ],
+  "config": {
+    "font": "Archivo",
+    "view": {
+      "stroke": null
+    },
+    "title": {
+      "anchor": "start",
+      "fontSize": 17,
+      "fontWeight": 700,
+      "subtitleFontSize": 12.5,
+      "subtitleColor": "#5C6372",
+      "subtitlePadding": 6,
+      "offset": 16
+    },
+    "axis": {
+      "labelFontSize": 11.5,
+      "labelColor": "#5C6372",
+      "titleColor": "#5C6372",
+      "titleFontSize": 11.5,
+      "titleFontWeight": 500,
+      "gridColor": "#ECEEF1",
+      "domainColor": "#C9CDD4",
+      "tickColor": "#C9CDD4"
+    }
+  }
+}

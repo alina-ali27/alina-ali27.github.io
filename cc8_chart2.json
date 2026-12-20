@@ -1,0 +1,180 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "title": {
+    "text": "At the same venues, chains raised prices more",
+    "subtitle": [
+      "Change in price from 2021 to 2025 at venues with a price for the item in both years.",
+      "Median across venues. Source: LSE Growth Lab, AutoCPI (menu photos)"
+    ]
+  },
+  "width": 500,
+  "height": 230,
+  "data": {
+    "url": "data/cc8_like_for_like.csv"
+  },
+  "encoding": {
+    "y": {
+      "field": "item",
+      "type": "nominal",
+      "title": null,
+      "sort": {
+        "op": "max",
+        "field": "change",
+        "order": "descending"
+      },
+      "axis": {
+        "labelFontSize": 12.5,
+        "labelColor": "#1A1F2B",
+        "ticks": false,
+        "domain": false
+      }
+    }
+  },
+  "layer": [
+    {
+      "transform": [
+        {
+          "pivot": "group",
+          "value": "change",
+          "groupby": [
+            "item"
+          ]
+        }
+      ],
+      "mark": {
+        "type": "rule",
+        "strokeWidth": 3,
+        "color": "#D5D9E0"
+      },
+      "encoding": {
+        "x": {
+          "field": "Independents",
+          "type": "quantitative"
+        },
+        "x2": {
+          "field": "Chains"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "circle",
+        "size": 170,
+        "opacity": 1,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 1.5
+      },
+      "encoding": {
+        "x": {
+          "field": "change",
+          "type": "quantitative",
+          "title": "Change in price, 2021 to 2025",
+          "scale": {
+            "domain": [
+              0,
+              0.5
+            ]
+          },
+          "axis": {
+            "format": ".0%",
+            "tickCount": 6
+          }
+        },
+        "color": {
+          "field": "group",
+          "type": "nominal",
+          "scale": {
+            "domain": [
+              "Chains",
+              "Independents"
+            ],
+            "range": [
+              "#E2711D",
+              "#2A9D8F"
+            ]
+          },
+          "legend": {
+            "orient": "top",
+            "direction": "horizontal",
+            "title": null,
+            "symbolType": "circle",
+            "symbolSize": 120,
+            "labelFontSize": 12
+          }
+        },
+        "tooltip": [
+          {
+            "field": "item",
+            "title": "Item"
+          },
+          {
+            "field": "group",
+            "title": "Group"
+          },
+          {
+            "field": "change",
+            "type": "quantitative",
+            "format": "+.0%",
+            "title": "Change"
+          },
+          {
+            "field": "venues",
+            "type": "quantitative",
+            "title": "Venues compared"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.group === 'Chains'"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 11,
+        "fontSize": 11.5,
+        "fontWeight": 700,
+        "color": "#E2711D"
+      },
+      "encoding": {
+        "x": {
+          "field": "change",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "change",
+          "type": "quantitative",
+          "format": "+.0%"
+        }
+      }
+    }
+  ],
+  "config": {
+    "font": "Archivo",
+    "view": {
+      "stroke": null
+    },
+    "title": {
+      "anchor": "start",
+      "fontSize": 17,
+      "fontWeight": 700,
+      "subtitleFontSize": 12.5,
+      "subtitleColor": "#5C6372",
+      "subtitlePadding": 6,
+      "offset": 16
+    },
+    "axis": {
+      "labelFontSize": 11.5,
+      "labelColor": "#5C6372",
+      "titleColor": "#5C6372",
+      "titleFontSize": 11.5,
+      "titleFontWeight": 500,
+      "gridColor": "#ECEEF1",
+      "domainColor": "#C9CDD4",
+      "tickColor": "#C9CDD4"
+    }
+  }
+}
