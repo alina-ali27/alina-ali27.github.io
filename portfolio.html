@@ -591,7 +591,91 @@
                     <p class="challenge__about">Base maps and choropleths</p>
                 </div>
             </header>
-            <p class="challenge__empty">Coming soon.</p>
+
+            <!-- Intro. Text-only, so it uses the single-column layout. -->
+            <article class="entry entry--prose">
+                <h3>Living with water in Hull and East Yorkshire</h3>
+                <p>Hull sits where the River Hull meets the Humber estuary, and more than 90% of the city lies below the level of high tide. In June 2007, heavy rain overwhelmed the drains and more than 7,000 homes flooded. In December 2013, a tidal surge pushed the Humber over the quay walls and into the city centre.</p>
+                <p>A flood does the most harm where people have the least to fall back on. Households on low incomes are less likely to have home insurance, and Flood Re, the scheme that keeps flood cover affordable, is due to end in 2039. These two maps show the network that warns of rising water, and where the area’s most deprived neighbourhoods are. Hull and East Yorkshire got its own strategic authority and elected mayor in 2025.</p>
+                <p class="entry__source">Sources: Hull City Council, Local Flood Risk Management Strategy 2022–2028; Coulthard and others (2007), The June 2007 floods in Hull, final report of the Independent Review Body</p>
+            </article>
+
+            <!-- MAP 1: COORDINATE MAP -->
+            <article class="entry">
+                <div class="entry__text">
+                    <h3>Map 1: Where the water is watched</h3>
+                    <p>Each point is an Environment Agency station that measures the tide, a river, groundwater or rainfall. These readings feed the flood alerts and warnings that residents get. Hover over a point to see its name and what it measures.</p>
+                    <!-- TODO: add one sentence on the pattern once the real stations are in, e.g. how many there are and where they cluster -->
+
+                    <details class="method">
+                        <summary>How I made this map</summary>
+                        <ul>
+                            <li><strong>The points come from an API.</strong> The Environment Agency’s flood-monitoring API lists every station it runs. In Python, a loop asks for each kind of station in turn (tide level, river level, groundwater and rainfall) within 60 km of the middle of the area.</li>
+                            <li><strong>Trimmed to the area.</strong> I dropped closed stations and duplicates, then kept only stations inside the strategic authority’s boundary, with a 1.5 km margin so gauges on the coast aren’t lost.</li>
+                            <li><strong>Two layers.</strong> The map is a grey base map of the area’s two councils with a layer of points on top, placed by their latitude and longitude.</li>
+                            <li><strong>A snapshot.</strong> The stations were downloaded on the date in the data file. Rerunning the notebook brings them up to date.</li>
+                        </ul>
+                    </details>
+
+                    <p class="entry__source">Source: Environment Agency, real-time flood-monitoring API (Open Government Licence); boundaries from the course map-data repository (ONS, OGL v3)</p>
+                    <p class="entry__links">
+                        <a href="cc7_map1.json">Chart JSON</a>
+                        <a href="data/cc7_flood_stations.csv">Data</a>
+                        <!-- TODO: paste your public Colab link -->
+                        <a href="#">Colab notebook</a>
+                    </p>
+                </div>
+                <figure class="entry__chart" id="Location11"></figure>
+            </article>
+
+            <!-- MAP 2: CHOROPLETH -->
+            <article class="entry">
+                <div class="entry__text">
+                    <h3>Map 2: Deprivation is concentrated in Hull</h3>
+                    <p>70 of Hull’s 168 neighbourhoods are among the most deprived 10% in England. In the East Riding it is 13 out of 213. The close-up shows how much of the city that covers, including the low-lying areas along the Humber.</p>
+
+                    <details class="method">
+                        <summary>How I made this map</summary>
+                        <ul>
+                            <li><strong>Joining data to shapes.</strong> Each neighbourhood (LSOA) on the base map has a code. A lookup transform matches it to the same code in the deprivation file, so each shape gets its decile. All 381 neighbourhoods matched.</li>
+                            <li><strong>Five classes, not ten.</strong> Ten shades of one colour are hard to tell apart, so I paired the deciles into fifths of England, from the most deprived 20% to the least deprived 20%. Hovering still shows the exact decile.</li>
+                            <li><strong>One colour, light to dark.</strong> Deprivation runs from low to high, so it gets a sequential purple scale. I avoided red and green, which pass judgement on places and are hard to read with colour blindness.</li>
+                            <li><strong>A close-up of Hull.</strong> The East Riding’s large rural neighbourhoods would otherwise dominate the map, while Hull’s small, dense ones would be too small to see.</li>
+                            <li><strong>A lighter file.</strong> I simplified the boundary file with mapshaper, from about 550 KB to under 200 KB, so the page loads quickly.</li>
+                        </ul>
+                    </details>
+
+                    <p class="entry__source">Source: MHCLG, English Indices of Deprivation 2025, via the course data repository; boundaries ONS (OGL v3)</p>
+                    <p class="entry__links">
+                        <a href="cc7_map2.json">Chart JSON</a>
+                        <a href="data/cc7_hey_imd.csv">Data</a>
+                    </p>
+                </div>
+                <figure class="entry__chart" id="Location12"></figure>
+            </article>
+
+            <!-- READING THE MAPS. Same pastel cards as Challenge 4. -->
+            <article class="entry entry--prose">
+                <h3>Reading these maps</h3>
+                <div class="issue-cards">
+                    <div class="issue-card">
+                        <h4>A gauge isn’t a defence</h4>
+                        <p>The stations measure water and trigger warnings. They don’t stop a flood, and they say nothing about the state of the drains, which caused most of the damage in 2007.</p>
+                    </div>
+                    <div class="issue-card">
+                        <h4>Deprivation is a ranking</h4>
+                        <p>A decile tells you where a neighbourhood ranks against the rest of England. It doesn’t say how deprived it is in absolute terms, or that everyone living there is poor.</p>
+                    </div>
+                    <div class="issue-card">
+                        <h4>Big areas aren’t more important</h4>
+                        <p>Each neighbourhood has roughly the same number of people, so the large rural shapes hold no more people than Hull’s small ones. That’s why the close-up matters.</p>
+                    </div>
+                    <div class="issue-card">
+                        <h4>Two maps, not one finding</h4>
+                        <p>Putting the maps side by side shows where risk and hardship meet. It doesn’t show that one causes the other, or which streets flood.</p>
+                    </div>
+                </div>
+            </article>
         </section>
 
         <!-- ================= CHALLENGE 8 ================= -->
@@ -711,6 +795,10 @@
         // Challenge 5
         vegaEmbed('#Location9', "cc5_apichart.json");
         vegaEmbed('#Location10', "cc5_scraperchart.json");
+
+        // Challenge 7
+        vegaEmbed('#Location11', "cc7_map1.json");
+        vegaEmbed('#Location12', "cc7_map2.json");
 
     </script>
 
