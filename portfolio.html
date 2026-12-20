@@ -576,7 +576,8 @@
                 <p class="entry__source">Source: Office for National Statistics, Business Register and Employment Survey, via Nomis</p>
                 <p class="entry__links">
                     <a href="DevolutionDashboard.html">Open the dashboard</a>
-                    <a href="https://colab.research.google.com/drive/1Smf-4FW189EVfupkYfp4R_efLi0uVSIG?usp=sharing">Colab notebook</a>
+                    <!-- TODO: paste your public Colab link -->
+                    <a href="#">Colab notebook</a>
                 </p>
             </article>
         </section>
@@ -603,12 +604,13 @@
             <article class="entry">
                 <div class="entry__text">
                     <h3>Map 1: Where the water is watched</h3>
-                    <p>Each point is an Environment Agency station that measures the tide, a river, groundwater or rainfall. These readings feed the flood alerts and warnings that residents get. Hover over a point to see its name and what it measures.</p>
+                    <p>Each point is an Environment Agency station that measures the tide, a river or rainfall. These readings feed the flood alerts and warnings that residents get. Hover over a point to see its name and what it measures.</p>
                     <p>There are 85 active stations. Most measure water levels in rivers and in the drains that carry water off the flat land of Holderness, east of Hull. Only four measure the tide, at Bridlington, Spurn Point, Brough and the tidal barrier where the River Hull meets the Humber.</p>
+
                     <details class="method">
                         <summary>How I made this map</summary>
                         <ul>
-                            <li><strong>The points come from an API.</strong> The Environment Agency’s flood-monitoring API lists every station it runs. In Python, a loop asks for each kind of station in turn (tide level, river level, groundwater and rainfall) within 60 km of the middle of the area.</li>
+                            <li><strong>The points come from an API.</strong> The Environment Agency’s flood-monitoring API lists every station it runs. In Python, a loop asks for each kind of station in turn (tide level, river level, groundwater and rainfall) within 60 km of the middle of the area. None of the groundwater stations fell inside the area.</li>
                             <li><strong>Trimmed to the area.</strong> I dropped closed stations and duplicates, then kept only stations inside the strategic authority’s boundary, with a 1.5 km margin so gauges on the coast aren’t lost.</li>
                             <li><strong>Two layers.</strong> The map is a grey base map of the area’s two councils with a layer of points on top, placed by their latitude and longitude.</li>
                             <li><strong>A snapshot.</strong> The stations were downloaded on the date in the data file. Rerunning the notebook brings them up to date.</li>
@@ -619,7 +621,8 @@
                     <p class="entry__links">
                         <a href="cc7_map1.json">Chart JSON</a>
                         <a href="data/cc7_flood_stations.csv">Data</a>
-                        <a href="https://colab.research.google.com/drive/1fDxkOLEF-v0IFkPFUBjeX-h51PYZyCtF?usp=sharing">Colab notebook</a>
+                        <!-- TODO: paste your public Colab link -->
+                        <a href="#">Colab notebook</a>
                     </p>
                 </div>
                 <figure class="entry__chart" id="Location11"></figure>
@@ -684,7 +687,58 @@
                     <p class="challenge__about">Extracting a story from millions of prices</p>
                 </div>
             </header>
-            <p class="challenge__empty">Coming soon.</p>
+
+            <!-- The 50-word explanation the brief asks for -->
+            <article class="entry entry--prose">
+                <h3>Did chains raise prices faster than independents?</h3>
+                <p>I summarised 270,000 menu prices read by AI from photos. Chain lattes went from cheaper than independents’ in 2019 to 30p dearer by 2026. Medians can mislead when the mix of cafés changes, so I compared the same venues in 2021 and 2025. Chains still raised prices more.</p>
+                <p class="entry__source">Source: LSE Growth Lab, AutoCPI (menu photos)</p>
+                <p class="entry__links">
+                    <a href="https://colab.research.google.com/drive/1o-1n6HOFd6NPWqd830lL2PbBTN49lMnn">Colab notebook</a>
+                </p>
+            </article>
+
+            <!-- CHART 1: RANGE OVER TIME -->
+            <article class="entry">
+                <div class="entry__text">
+                    <h3>Chart 1: Chain lattes went from cheaper to dearer</h3>
+                    <details class="method">
+                        <summary>How I made this chart</summary>
+                        <ul>
+                            <li><strong>Read only what I needed.</strong> From the course file of every price for 12 well-known items, I loaded six columns and kept latte prices at branded chains and independent cafés. Pub companies and hotels are left out.</li>
+                            <li><strong>Summarised before charting.</strong> For each year and group, I took the median and the 25th and 75th percentiles. The chart reads a 20-row file instead of 50,000 prices.</li>
+                            <li><strong>Dropped likely misreads.</strong> Prices under £1 or over £10 are almost certainly errors by the AI that read the menus.</li>
+                            <li><strong>Watch the mix.</strong> The chains in the data change over time, with more Starbucks branches in recent years, for example. Chart 2 checks the finding with the same venues.</li>
+                        </ul>
+                    </details>
+                    <p class="entry__links">
+                        <a href="cc8_chart1.json">Chart JSON</a>
+                        <a href="data/cc8_latte_ranges.csv">Data</a>
+                    </p>
+                </div>
+                <figure class="entry__chart" id="Location13"></figure>
+            </article>
+
+            <!-- CHART 2: LIKE FOR LIKE -->
+            <article class="entry">
+                <div class="entry__text">
+                    <h3>Chart 2: At the same venues, chains raised prices more</h3>
+                    <details class="method">
+                        <summary>How I made this chart</summary>
+                        <ul>
+                            <li><strong>Like for like.</strong> I kept only venues with a price for the same item in both 2021 and 2025, and compared each venue with itself. That removes the effect of which cafés happen to be in the data each year.</li>
+                            <li><strong>Why 2021.</strong> It is the year before the inflation surge, and it has many more matched venues than 2019.</li>
+                            <li><strong>Enough venues.</strong> I show only items with at least 25 matched chain venues. Hover over a dot to see how many venues it rests on.</li>
+                            <li><strong>Outliers out.</strong> Changes below −50% or above +200% are dropped as likely misreads.</li>
+                        </ul>
+                    </details>
+                    <p class="entry__links">
+                        <a href="cc8_chart2.json">Chart JSON</a>
+                        <a href="data/cc8_like_for_like.csv">Data</a>
+                    </p>
+                </div>
+                <figure class="entry__chart" id="Location14"></figure>
+            </article>
         </section>
 
         <!-- ================= CHALLENGE 9 ================= -->
@@ -796,6 +850,10 @@
         // Challenge 7
         vegaEmbed('#Location11', "cc7_map1.json");
         vegaEmbed('#Location12', "cc7_map2.json");
+
+        // Challenge 8
+        vegaEmbed('#Location13', "cc8_chart1.json");
+        vegaEmbed('#Location14', "cc8_chart2.json");
 
     </script>
 
