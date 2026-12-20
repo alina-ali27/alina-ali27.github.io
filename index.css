@@ -928,3 +928,115 @@ a:hover { color: var(--accent); }
 }
 
 .api-table th { font-weight: 600; color: var(--muted); }
+
+:root {
+    --nav-offset: 0px;
+    --nav-bg: #ffffff;
+    --nav-line: #e3e6ea;
+    --nav-text: #4a5160;
+    --nav-active-bg: #1f2533;
+    --nav-active-text: #ffffff;
+    --note-line: #d5d9df;
+    --muted: #6b7280;
+}
+
+/* Smooth jump to a challenge, unless the reader prefers less motion */
+@media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+}
+
+/* Stops the sticky menu from covering a challenge's heading after a jump */
+.challenge {
+    scroll-margin-top: calc(var(--nav-offset) + 4.5rem);
+}
+
+/* ---------- Sticky challenge menu ---------- */
+.challenge-nav {
+    position: sticky;
+    top: var(--nav-offset);
+    z-index: 20;
+    background: var(--nav-bg);
+    border-bottom: 1px solid var(--nav-line);
+    margin-bottom: 2.5rem;
+}
+
+.challenge-nav__list {
+    display: flex;
+    gap: 0.25rem;
+    padding: 0.6rem 0;
+    overflow-x: auto;              /* scrolls sideways on phones */
+    scrollbar-width: none;
+}
+.challenge-nav__list::-webkit-scrollbar { display: none; }
+
+.challenge-nav a {
+    flex: none;
+    white-space: nowrap;
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    font-family: "Archivo", system-ui, sans-serif;
+    font-size: 0.9rem;
+    color: var(--nav-text);
+    text-decoration: none;
+}
+
+.challenge-nav a span {
+    font-weight: 700;
+    margin-right: 0.2rem;
+}
+
+.challenge-nav a:hover {
+    background: #f1f3f5;
+}
+
+.challenge-nav a[aria-current="true"] {
+    background: var(--nav-active-bg);
+    color: var(--nav-active-text);
+}
+
+.challenge-nav a:focus-visible {
+    outline: 2px solid var(--nav-active-bg);
+    outline-offset: 2px;
+}
+
+/* ---------- Text-only entries read in one column ---------- */
+/* Overrides the two-column grid that .entry uses for text + chart */
+.entry.entry--prose {
+    display: block;
+    max-width: 44rem;
+}
+
+.entry--prose > p {
+    max-width: 40rem;
+}
+
+/* The caveats / questions, stacked with a thin rule on the left */
+.notes {
+    display: grid;
+    gap: 1.5rem;
+    margin: 1.75rem 0;
+}
+
+.note {
+    padding-left: 1.1rem;
+    border-left: 3px solid var(--note-line);
+}
+
+.note h4 {
+    margin: 0 0 0.35rem;
+}
+
+.note p {
+    margin: 0;
+}
+
+/* Placeholder for challenges not done yet */
+.challenge__empty {
+    color: var(--muted);
+    font-style: italic;
+}
+
+/* Keeps the API table from pushing the page sideways on small screens */
+.table-scroll {
+    overflow-x: auto;
+}
