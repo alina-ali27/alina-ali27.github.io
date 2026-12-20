@@ -1,0 +1,258 @@
+<!--
+  PP434 Challenge 6: UK devolution dashboard
+-->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Is the tech economy devolving? | Alina Ali</title>
+    <meta name="description" content="Six charts tracking the share of jobs in information and communication across devolved parts of Great Britain.">
+
+    <!-- Fonts: Archivo (headings and interface) + Source Serif 4 (longer text) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,300..700&display=swap" rel="stylesheet">
+
+    <!-- One stylesheet shared by every page -->
+    <link rel="stylesheet" type="text/css" href="index.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/vega@6.4.0"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vega-lite@6.4.3"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vega-embed@7.3.0"></script>
+</head>
+
+<body>
+
+    <header class="topbar">
+        <a class="topbar__home" href="index.html">Alina Ali</a>
+        <nav class="topbar__nav" aria-label="Main">
+            <a href="about.html">About</a>
+            <a href="portfolio.html">PP434 portfolio</a>
+            <a href="project.html">PP434 project</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- PAGE HEADER -->
+        <section class="page-head">
+            <a class="back-link" href="portfolio.html#challenge6">Back to the portfolio</a>
+            <h1>Is the tech economy devolving?</h1>
+            <p class="page-head__intro">
+                London has long been the centre of UK tech. These six charts follow the share of jobs
+                in information and communication in six parts of Great Britain that have their own government
+                or an elected mayor, and compare each one with the average for Great Britain.
+            </p>
+        </section>
+
+        <!-- KEY. Explains the three marks used in every chart, so the charts themselves don't need legends. -->
+        <div class="dash-key" aria-label="How to read the charts">
+            <span class="dash-key__item"><span class="key-line"></span>The area</span>
+            <span class="dash-key__item"><span class="key-line key-line--uk"></span>Great Britain average</span>
+        </div>
+
+        <!-- THE DASHBOARD. Empty in the HTML: the loop in the script below builds all six cards. -->
+        <section class="dash-grid" id="dashboard" aria-label="Six charts, one per area"></section>
+        <noscript><p>The charts need JavaScript to load.</p></noscript>
+
+        <!-- FINDINGS. Write these once the real data is in. -->
+        <section class="dash-text">
+            <h2>What the charts show</h2>
+            <!-- TODO: two or three short paragraphs on the pattern, once the data is loaded.
+                 Things to look for: is London pulling further ahead of the GB line, or are other areas catching up?
+                 Do the three mayoral areas change after their first mayors in 2017?
+                 Did anything shift around 2020, when remote work took off? -->
+            <p>To be added once the data is loaded.</p>
+        </section>
+
+        <!-- ABOUT THE DATA -->
+        <section class="dash-text">
+            <h2>About the data</h2>
+            <p>
+                Each chart shows the share of all jobs in an area that are in the information and communication
+                industry, one figure per year. The figures come from the ONS Business Register and Employment
+                Survey, downloaded through the Nomis API.
+            </p>
+
+            <details class="method">
+                <summary>How I made this dashboard</summary>
+                <ul>
+                    <li><strong>One loop downloads the data.</strong> In Python, a loop calls the Nomis API once for each of the six areas and once for Great Britain, and saves each response as a JSON file.</li>
+                    <li><strong>Working out the share.</strong> Each download holds two numbers per year, jobs in information and communication and jobs in all industries. Dividing one by the other gives the share.</li>
+                    <li><strong>The GB line is in every file.</strong> Each of the six chart files holds the area and the Great Britain average, so every chart can be read on its own.</li>
+                    <li><strong>One loop draws the charts.</strong> On this page, a JavaScript loop runs six times. Each time it builds a card, makes a chart from the same template and embeds it with a single <code>vegaEmbed</code> call, reading the data from the raw file on GitHub.</li>
+                    <li><strong>Same scale everywhere.</strong> All six charts share one vertical axis, so a line that looks higher really is higher.</li>
+                </ul>
+            </details>
+
+            <details class="method">
+                <summary>What to keep in mind</summary>
+                <ul>
+                    <li><strong>Why not Northern Ireland?</strong> BRES covers Great Britain only. I first tried the Annual Population Survey, which covers the whole UK, but it merges information and communication with transport, so it can’t isolate tech jobs.</li>
+                    <li><strong>The industry is broader than “tech”.</strong> Information and communication (section J of the industry classification) includes software and IT services, but also publishing, film, broadcasting and telecoms.</li>
+                    <li><strong>It counts where jobs are.</strong> A job is counted where the workplace is, not where the worker lives. Remote workers are counted at their employer’s site, which may flatter London.</li>
+                    <li><strong>Jobs, not people.</strong> The count is employees plus working owners. Someone with two jobs counts twice, and the published figures are rounded.</li>
+                    <li><strong>The series starts in 2015.</strong> BRES changed its method that year, so earlier figures aren’t directly comparable.</li>
+                    <li><strong>Devolution dates vary.</strong> Scotland and Wales have had devolved government since 1999 and London since 2000. Greater Manchester, the West Midlands and the West of England have had elected mayors since 2017.</li>
+                </ul>
+            </details>
+
+            <p class="entry__source">Source: Office for National Statistics, Business Register and Employment Survey (open access), via Nomis</p>
+            <p class="entry__links">
+                <!-- TODO: paste your public Colab link -->
+                <a href="#">Colab notebook</a>
+                <a href="https://github.com/alina-ali27/alina-ali27.github.io/tree/main/data">Data files on GitHub</a>
+            </p>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <h2 class="footer__lead">Get in touch</h2>
+        <p class="footer__links">
+            <a href="mailto:a.ali53@lse.ac.uk">Email</a>
+            <a href="https://www.linkedin.com/in/alina-ali1/">LinkedIn</a>
+            <a href="https://github.com/alina-ali27">GitHub</a>
+        </p>
+        <p class="footer__small">Built with HTML, CSS and Vega-Lite. Hosted on GitHub Pages.</p>
+    </footer>
+
+    <script>
+        // ---------- Settings ----------
+
+        // Where the six data files live. "raw" GitHub URLs, as the brief asks.
+        // Change the repo name if your site lives in a different repo.
+        const BASE = "https://raw.githubusercontent.com/alina-ali27/alina-ali27.github.io/main/data/";
+
+        // Top of the shared y-axis (%). The Colab notebook prints a suggested value.
+        const Y_MAX = 14;
+
+        // One entry per chart. The loop below goes through this list.
+        const places = [
+            { file: "cc6_scotland.json",           name: "Scotland",           note: "Devolved government since 1999", color: "#2f5d8a" },
+            { file: "cc6_wales.json",              name: "Wales",              note: "Devolved government since 1999", color: "#b23a48" },
+            { file: "cc6_london.json",             name: "London",             note: "Mayor and assembly since 2000",  color: "#6a4c93" },
+            { file: "cc6_greater_manchester.json", name: "Greater Manchester", note: "Elected mayor since 2017",       color: "#b8651b", mayorYear: 2017 },
+            { file: "cc6_west_midlands.json",      name: "West Midlands",      note: "Elected mayor since 2017",       color: "#1f7f86", mayorYear: 2017 },
+            { file: "cc6_west_of_england.json",    name: "West of England",    note: "Elected mayor since 2017",       color: "#2e7d5b", mayorYear: 2017 }
+        ];
+
+        // ---------- Chart template ----------
+        // Returns a Vega-Lite spec for one place. Every chart uses the same template,
+        // only the data file, colour and mayor line change.
+        function makeSpec(place) {
+            const y = (field) => ({
+                field: field,
+                type: "quantitative",
+                scale: { domain: [0, Y_MAX] },
+                axis: { title: null, tickCount: 4, labelExpr: "datum.label + '%'" }
+            });
+
+            const layers = [
+                // Great Britain average, dashed grey
+                {
+                    transform: [{ filter: "datum.role === 'gb'" }],
+                    mark: { type: "line", color: "#8a8f98", strokeDash: [4, 3], strokeWidth: 1.5 },
+                    encoding: {
+                        y: y("share"),
+                        tooltip: [
+                            { field: "year", title: "Year" },
+                            { field: "share", title: "GB average (%)", format: ".1f" }
+                        ]
+                    }
+                },
+                // The area's own line
+                {
+                    transform: [{ filter: "datum.role === 'area'" }],
+                    mark: { type: "line", color: place.color, strokeWidth: 2.5, point: { filled: true, size: 26, color: place.color } },
+                    encoding: {
+                        y: y("share"),
+                        tooltip: [
+                            { field: "year", title: "Year" },
+                            { field: "share", title: "Share of jobs (%)", format: ".1f" },
+                            { field: "jobs_j", title: "Information and communication jobs", format: "," }
+                        ]
+                    }
+                },
+                // Label on the latest value
+                {
+                    transform: [
+                        { filter: "datum.role === 'area'" },
+                        { joinaggregate: [{ op: "max", field: "year", as: "lastYear" }] },
+                        { filter: "datum.year === datum.lastYear" },
+                        { calculate: "format(datum.share, '.1f') + '%'", as: "label" }
+                    ],
+                    mark: { type: "text", align: "right", dy: -12, fontWeight: 700, fontSize: 12, color: place.color },
+                    encoding: { y: y("share"), text: { field: "label" } }
+                }
+            ];
+
+            // Greater Manchester and the West Midlands also get a line for their first mayor
+            if (place.mayorYear) {
+                layers.push(
+                    {
+                        data: { values: [{ year: place.mayorYear }] },
+                        mark: { type: "rule", color: "#b9bec6", strokeDash: [2, 2] }
+                    },
+                    {
+                        data: { values: [{ year: place.mayorYear, label: "First mayor" }] },
+                        mark: { type: "text", align: "left", baseline: "top", dx: 4, fontSize: 10, color: "#6b7280" },
+                        encoding: { y: { value: 2 }, text: { field: "label" } }
+                    }
+                );
+            }
+
+            return {
+                $schema: "https://vega.github.io/schema/vega-lite/v6.json",
+                width: "container",
+                height: 210,
+                autosize: { type: "fit", contains: "padding" },
+                background: null,
+                data: { url: BASE + place.file },
+                encoding: {
+                    x: {
+                        field: "year",
+                        type: "quantitative",
+                        scale: { zero: false, nice: false },
+                        axis: { title: null, format: "d", tickCount: 5, grid: false }
+                    }
+                },
+                layer: layers,
+                config: {
+                    font: "Archivo",
+                    view: { stroke: null },
+                    axis: { labelColor: "#5b6170", labelFontSize: 11, domain: false, ticks: false, gridColor: "#eceef1" }
+                }
+            };
+        }
+
+        // ---------- The loop ----------
+        // Runs six times: builds a card for each place and embeds its chart.
+        // vegaEmbed is written once, inside the loop.
+        const grid = document.getElementById("dashboard");
+
+        places.forEach((place, i) => {
+            const id = "chart" + (i + 1);
+
+            const card = document.createElement("article");
+            card.className = "dash-card";
+            card.style.setProperty("--place", place.color);
+            card.innerHTML = `
+                <h3>${place.name}</h3>
+                <p class="dash-card__note">${place.note}</p>
+                <figure class="dash-card__chart" id="${id}"></figure>
+                <p class="dash-card__links"><a href="${BASE + place.file}">Data</a></p>`;
+            grid.appendChild(card);
+
+            vegaEmbed("#" + id, makeSpec(place), { actions: false }).catch((err) => {
+                document.getElementById(id).textContent = "This chart couldn’t load. Check that " + place.file + " is on GitHub.";
+                console.error(err);
+            });
+        });
+    </script>
+
+</body>
+
+</html>
