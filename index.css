@@ -929,6 +929,12 @@ a:hover { color: var(--accent); }
 
 .api-table th { font-weight: 600; color: var(--muted); }
 
+/* =========================================================
+   Paste this at the END of index.css
+   ========================================================= */
+
+/* If your .topbar is sticky, set this to its height (e.g. 64px)
+   so the challenge menu sits just under it instead of behind it. */
 :root {
     --nav-offset: 0px;
     --nav-bg: #ffffff;
@@ -936,7 +942,6 @@ a:hover { color: var(--accent); }
     --nav-text: #4a5160;
     --nav-active-bg: #1f2533;
     --nav-active-text: #ffffff;
-    --note-line: #d5d9df;
     --muted: #6b7280;
 }
 
@@ -999,36 +1004,77 @@ a:hover { color: var(--accent); }
     outline-offset: 2px;
 }
 
-/* ---------- Text-only entries read in one column ---------- */
-/* Overrides the two-column grid that .entry uses for text + chart */
+/* ---------- Text-only entries ---------- */
+/* Overrides the two-column grid that .entry uses for text + chart.
+   The intro text stays a readable width, the cards use the full width. */
 .entry.entry--prose {
     display: block;
-    max-width: 44rem;
 }
 
 .entry--prose > p {
     max-width: 40rem;
 }
 
-/* The caveats / questions, stacked with a thin rule on the left */
-.notes {
+/* Keeps the serif body text from the rest of the page */
+.entry--prose p {
+    font-family: "Source Serif 4", Georgia, serif;
+    line-height: 1.6;
+}
+
+/* ---------- Pastel cards (Key issues, Questions worth asking) ---------- */
+.issue-cards {
     display: grid;
-    gap: 1.5rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
     margin: 1.75rem 0;
 }
 
-.note {
-    padding-left: 1.1rem;
-    border-left: 3px solid var(--note-line);
+@media (max-width: 960px) {
+    .issue-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-.note h4 {
-    margin: 0 0 0.35rem;
+@media (max-width: 600px) {
+    .issue-cards { grid-template-columns: 1fr; }
 }
 
-.note p {
+.issue-card {
+    --card-bg: #e4f3ea;            /* mint, overridden below */
+    background: var(--card-bg);
+    border-radius: 14px;
+    padding: 1.3rem 1.4rem 1.4rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Colours cycle through five pastels, so any number of cards works */
+.issue-card:nth-child(5n + 1) { --card-bg: #e4f3ea; }  /* mint */
+.issue-card:nth-child(5n + 2) { --card-bg: #ebe5f7; }  /* lavender */
+.issue-card:nth-child(5n + 3) { --card-bg: #fde9dc; }  /* peach */
+.issue-card:nth-child(5n + 4) { --card-bg: #e1edf8; }  /* sky */
+.issue-card:nth-child(5n + 5) { --card-bg: #faf2d3; }  /* butter */
+
+.issue-card:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 10px 24px rgba(31, 37, 51, 0.12);
+}
+
+.issue-card h4 {
+    margin: 0 0 0.5rem;
+    font-size: 1.05rem;
+    line-height: 1.3;
+}
+
+.issue-card p {
     margin: 0;
+    font-size: 0.98rem;
 }
+
+/* No movement for readers who have turned animations off */
+@media (prefers-reduced-motion: reduce) {
+    .issue-card { transition: box-shadow 0.2s ease; }
+    .issue-card:hover { transform: none; }
+}
+
+/* ---------- Small extras ---------- */
 
 /* Placeholder for challenges not done yet */
 .challenge__empty {
