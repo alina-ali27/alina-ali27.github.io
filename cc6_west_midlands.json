@@ -1,0 +1,142 @@
+[
+ {
+  "year":2015,
+  "share":2.41,
+  "jobs_j":29700,
+  "series":"West Midlands",
+  "role":"area"
+ },
+ {
+  "year":2016,
+  "share":2.51,
+  "jobs_j":31265,
+  "series":"West Midlands",
+  "role":"area"
+ },
+ {
+  "year":2017,
+  "share":2.43,
+  "jobs_j":31125,
+  "series":"West Midlands",
+  "role":"area"
+ },
+ {
+  "year":2018,
+  "share":2.52,
+  "jobs_j":32375,
+  "series":"West Midlands",
+  "role":"area"
+ },
+ {
+  "year":2019,
+  "share":2.38,
+  "jobs_j":30520,
+  "series":"West Midlands",
+  "role":"area"
+ },
+ {
+  "year":2020,
+  "share":2.53,
+  "jobs_j":32225,
+  "series":"West Midlands",
+  "role":"area"
+ },
+ {
+  "year":2021,
+  "share":3.13,
+  "jobs_j":40845,
+  "series":"West Midlands",
+  "role":"area"
+ },
+ {
+  "year":2022,
+  "share":2.61,
+  "jobs_j":34560,
+  "series":"West Midlands",
+  "role":"area"
+ },
+ {
+  "year":2023,
+  "share":2.82,
+  "jobs_j":37630,
+  "series":"West Midlands",
+  "role":"area"
+ },
+ {
+  "year":2024,
+  "share":2.55,
+  "jobs_j":33495,
+  "series":"West Midlands",
+  "role":"area"
+ },
+ {
+  "year":2015,
+  "share":4.02,
+  "jobs_j":1199900,
+  "series":"Great Britain average",
+  "role":"gb"
+ },
+ {
+  "year":2016,
+  "share":4.09,
+  "jobs_j":1236200,
+  "series":"Great Britain average",
+  "role":"gb"
+ },
+ {
+  "year":2017,
+  "share":4.23,
+  "jobs_j":1292350,
+  "series":"Great Britain average",
+  "role":"gb"
+ },
+ {
+  "year":2018,
+  "share":4.15,
+  "jobs_j":1276000,
+  "series":"Great Britain average",
+  "role":"gb"
+ },
+ {
+  "year":2019,
+  "share":4.21,
+  "jobs_j":1307700,
+  "series":"Great Britain average",
+  "role":"gb"
+ },
+ {
+  "year":2020,
+  "share":4.33,
+  "jobs_j":1323250,
+  "series":"Great Britain average",
+  "role":"gb"
+ },
+ {
+  "year":2021,
+  "share":4.31,
+  "jobs_j":1349250,
+  "series":"Great Britain average",
+  "role":"gb"
+ },
+ {
+  "year":2022,
+  "share":4.44,
+  "jobs_j":1415350,
+  "series":"Great Britain average",
+  "role":"gb"
+ },
+ {
+  "year":2023,
+  "share":4.42,
+  "jobs_j":1423450,
+  "series":"Great Britain average",
+  "role":"gb"
+ },
+ {
+  "year":2024,
+  "share":4.41,
+  "jobs_j":1426850,
+  "series":"Great Britain average",
+  "role":"gb"
+ }
+]
