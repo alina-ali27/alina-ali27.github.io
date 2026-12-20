@@ -1,0 +1,560 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "title": {
+    "text": "Deprivation is concentrated in Hull",
+    "subtitle": [
+      "Neighbourhoods (LSOAs) by where they rank in England on the Index of Multiple Deprivation 2025.",
+      "Hover over an area for its decile."
+    ]
+  },
+  "hconcat": [
+    {
+      "title": {
+        "text": "Hull and East Yorkshire",
+        "fontSize": 12.5,
+        "fontWeight": 600,
+        "color": "#5C6372"
+      },
+      "width": 330,
+      "height": 330,
+      "projection": {
+        "type": "mercator"
+      },
+      "layer": [
+        {
+          "data": {
+            "url": "data/cc7_hey_lsoa.json",
+            "format": {
+              "type": "topojson",
+              "feature": "geog"
+            }
+          },
+          "transform": [
+            {
+              "lookup": "properties.id",
+              "from": {
+                "data": {
+                  "url": "data/cc7_hey_imd.csv"
+                },
+                "key": "id",
+                "fields": [
+                  "imd_decile"
+                ]
+              }
+            },
+            {
+              "calculate": "isValid(datum.imd_decile) ? toNumber(datum.imd_decile) : null",
+              "as": "imd_decile"
+            },
+            {
+              "calculate": "isValid(datum.imd_decile) ? [\"Most deprived 20%\", \"20\\u201340%\", \"40\\u201360%\", \"60\\u201380%\", \"Least deprived 20%\"][ceil(datum.imd_decile / 2) - 1] : null",
+              "as": "group"
+            }
+          ],
+          "mark": {
+            "type": "geoshape",
+            "stroke": "#FFFFFF",
+            "strokeWidth": 0.3
+          },
+          "encoding": {
+            "color": {
+              "condition": {
+                "test": "!isValid(datum.group)",
+                "value": "#E3E3E3"
+              },
+              "field": "group",
+              "type": "ordinal",
+              "title": null,
+              "scale": {
+                "domain": [
+                  "Most deprived 20%",
+                  "20\u201340%",
+                  "40\u201360%",
+                  "60\u201380%",
+                  "Least deprived 20%"
+                ],
+                "range": [
+                  "#3F007D",
+                  "#6A51A3",
+                  "#9E9AC8",
+                  "#CBC9E2",
+                  "#EFEDF5"
+                ]
+              },
+              "legend": {
+                "orient": "bottom",
+                "direction": "horizontal",
+                "symbolType": "square",
+                "symbolSize": 180,
+                "columns": 5,
+                "columnPadding": 8,
+                "labelLimit": 220
+              }
+            },
+            "tooltip": [
+              {
+                "field": "properties.name",
+                "title": "Neighbourhood"
+              },
+              {
+                "field": "imd_decile",
+                "title": "Deprivation decile (1 = most deprived)"
+              },
+              {
+                "field": "group",
+                "title": "In England's"
+              }
+            ]
+          }
+        },
+        {
+          "data": {
+            "url": "data/cc7_hey_lad.json",
+            "format": {
+              "type": "topojson",
+              "feature": "geog"
+            }
+          },
+          "mark": {
+            "type": "geoshape",
+            "filled": false,
+            "stroke": "#1A1F2B",
+            "strokeWidth": 1
+          }
+        },
+        {
+          "data": {
+            "values": [
+              {
+                "town": "Hull",
+                "lat": 53.7457,
+                "long": -0.3367,
+                "side": "right"
+              },
+              {
+                "town": "Beverley",
+                "lat": 53.8423,
+                "long": -0.427,
+                "side": "right"
+              },
+              {
+                "town": "Bridlington",
+                "lat": 54.0831,
+                "long": -0.1919,
+                "side": "left"
+              },
+              {
+                "town": "Goole",
+                "lat": 53.7046,
+                "long": -0.8731,
+                "side": "right"
+              },
+              {
+                "town": "Withernsea",
+                "lat": 53.731,
+                "long": 0.035,
+                "side": "left"
+              },
+              {
+                "town": "Driffield",
+                "lat": 54.0058,
+                "long": -0.4425,
+                "side": "right"
+              }
+            ]
+          },
+          "transform": [
+            {
+              "filter": "datum.side === 'right'"
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "dx": 7,
+            "dy": -7,
+            "fontSize": 11,
+            "fontWeight": 600,
+            "color": "#1A1F2B",
+            "font": "Archivo",
+            "stroke": "#FFFFFF",
+            "strokeWidth": 3,
+            "strokeOpacity": 0.85
+          },
+          "encoding": {
+            "longitude": {
+              "field": "long",
+              "type": "quantitative"
+            },
+            "latitude": {
+              "field": "lat",
+              "type": "quantitative"
+            },
+            "text": {
+              "field": "town"
+            }
+          }
+        },
+        {
+          "data": {
+            "values": [
+              {
+                "town": "Hull",
+                "lat": 53.7457,
+                "long": -0.3367,
+                "side": "right"
+              },
+              {
+                "town": "Beverley",
+                "lat": 53.8423,
+                "long": -0.427,
+                "side": "right"
+              },
+              {
+                "town": "Bridlington",
+                "lat": 54.0831,
+                "long": -0.1919,
+                "side": "left"
+              },
+              {
+                "town": "Goole",
+                "lat": 53.7046,
+                "long": -0.8731,
+                "side": "right"
+              },
+              {
+                "town": "Withernsea",
+                "lat": 53.731,
+                "long": 0.035,
+                "side": "left"
+              },
+              {
+                "town": "Driffield",
+                "lat": 54.0058,
+                "long": -0.4425,
+                "side": "right"
+              }
+            ]
+          },
+          "transform": [
+            {
+              "filter": "datum.side === 'right'"
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "dx": 7,
+            "dy": -7,
+            "fontSize": 11,
+            "fontWeight": 600,
+            "color": "#1A1F2B",
+            "font": "Archivo"
+          },
+          "encoding": {
+            "longitude": {
+              "field": "long",
+              "type": "quantitative"
+            },
+            "latitude": {
+              "field": "lat",
+              "type": "quantitative"
+            },
+            "text": {
+              "field": "town"
+            }
+          }
+        },
+        {
+          "data": {
+            "values": [
+              {
+                "town": "Hull",
+                "lat": 53.7457,
+                "long": -0.3367,
+                "side": "right"
+              },
+              {
+                "town": "Beverley",
+                "lat": 53.8423,
+                "long": -0.427,
+                "side": "right"
+              },
+              {
+                "town": "Bridlington",
+                "lat": 54.0831,
+                "long": -0.1919,
+                "side": "left"
+              },
+              {
+                "town": "Goole",
+                "lat": 53.7046,
+                "long": -0.8731,
+                "side": "right"
+              },
+              {
+                "town": "Withernsea",
+                "lat": 53.731,
+                "long": 0.035,
+                "side": "left"
+              },
+              {
+                "town": "Driffield",
+                "lat": 54.0058,
+                "long": -0.4425,
+                "side": "right"
+              }
+            ]
+          },
+          "transform": [
+            {
+              "filter": "datum.side === 'left'"
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "align": "right",
+            "dx": -7,
+            "dy": -7,
+            "fontSize": 11,
+            "fontWeight": 600,
+            "color": "#1A1F2B",
+            "font": "Archivo",
+            "stroke": "#FFFFFF",
+            "strokeWidth": 3,
+            "strokeOpacity": 0.85
+          },
+          "encoding": {
+            "longitude": {
+              "field": "long",
+              "type": "quantitative"
+            },
+            "latitude": {
+              "field": "lat",
+              "type": "quantitative"
+            },
+            "text": {
+              "field": "town"
+            }
+          }
+        },
+        {
+          "data": {
+            "values": [
+              {
+                "town": "Hull",
+                "lat": 53.7457,
+                "long": -0.3367,
+                "side": "right"
+              },
+              {
+                "town": "Beverley",
+                "lat": 53.8423,
+                "long": -0.427,
+                "side": "right"
+              },
+              {
+                "town": "Bridlington",
+                "lat": 54.0831,
+                "long": -0.1919,
+                "side": "left"
+              },
+              {
+                "town": "Goole",
+                "lat": 53.7046,
+                "long": -0.8731,
+                "side": "right"
+              },
+              {
+                "town": "Withernsea",
+                "lat": 53.731,
+                "long": 0.035,
+                "side": "left"
+              },
+              {
+                "town": "Driffield",
+                "lat": 54.0058,
+                "long": -0.4425,
+                "side": "right"
+              }
+            ]
+          },
+          "transform": [
+            {
+              "filter": "datum.side === 'left'"
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "align": "right",
+            "dx": -7,
+            "dy": -7,
+            "fontSize": 11,
+            "fontWeight": 600,
+            "color": "#1A1F2B",
+            "font": "Archivo"
+          },
+          "encoding": {
+            "longitude": {
+              "field": "long",
+              "type": "quantitative"
+            },
+            "latitude": {
+              "field": "lat",
+              "type": "quantitative"
+            },
+            "text": {
+              "field": "town"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "text": "Hull, close up",
+        "fontSize": 12.5,
+        "fontWeight": 600,
+        "color": "#5C6372"
+      },
+      "width": 250,
+      "height": 330,
+      "projection": {
+        "type": "mercator"
+      },
+      "layer": [
+        {
+          "data": {
+            "url": "data/cc7_hey_lsoa.json",
+            "format": {
+              "type": "topojson",
+              "feature": "geog"
+            }
+          },
+          "transform": [
+            {
+              "filter": "datum.properties.lad_id === 'E06000010'"
+            },
+            {
+              "lookup": "properties.id",
+              "from": {
+                "data": {
+                  "url": "data/cc7_hey_imd.csv"
+                },
+                "key": "id",
+                "fields": [
+                  "imd_decile"
+                ]
+              }
+            },
+            {
+              "calculate": "isValid(datum.imd_decile) ? toNumber(datum.imd_decile) : null",
+              "as": "imd_decile"
+            },
+            {
+              "calculate": "isValid(datum.imd_decile) ? [\"Most deprived 20%\", \"20\\u201340%\", \"40\\u201360%\", \"60\\u201380%\", \"Least deprived 20%\"][ceil(datum.imd_decile / 2) - 1] : null",
+              "as": "group"
+            }
+          ],
+          "mark": {
+            "type": "geoshape",
+            "stroke": "#FFFFFF",
+            "strokeWidth": 0.6
+          },
+          "encoding": {
+            "color": {
+              "condition": {
+                "test": "!isValid(datum.group)",
+                "value": "#E3E3E3"
+              },
+              "field": "group",
+              "type": "ordinal",
+              "title": null,
+              "scale": {
+                "domain": [
+                  "Most deprived 20%",
+                  "20\u201340%",
+                  "40\u201360%",
+                  "60\u201380%",
+                  "Least deprived 20%"
+                ],
+                "range": [
+                  "#3F007D",
+                  "#6A51A3",
+                  "#9E9AC8",
+                  "#CBC9E2",
+                  "#EFEDF5"
+                ]
+              },
+              "legend": {
+                "orient": "bottom",
+                "direction": "horizontal",
+                "symbolType": "square",
+                "symbolSize": 180,
+                "columns": 5,
+                "columnPadding": 8,
+                "labelLimit": 220
+              }
+            },
+            "tooltip": [
+              {
+                "field": "properties.name",
+                "title": "Neighbourhood"
+              },
+              {
+                "field": "imd_decile",
+                "title": "Deprivation decile (1 = most deprived)"
+              },
+              {
+                "field": "group",
+                "title": "In England's"
+              }
+            ]
+          }
+        },
+        {
+          "data": {
+            "url": "data/cc7_hey_lad.json",
+            "format": {
+              "type": "topojson",
+              "feature": "geog"
+            }
+          },
+          "mark": {
+            "type": "geoshape",
+            "filled": false,
+            "stroke": "#1A1F2B",
+            "strokeWidth": 1
+          },
+          "transform": [
+            {
+              "filter": "datum.properties.id === 'E06000010'"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "spacing": 24,
+  "config": {
+    "font": "Archivo",
+    "view": {
+      "stroke": null
+    },
+    "title": {
+      "anchor": "start",
+      "fontSize": 17,
+      "fontWeight": 700,
+      "subtitleFontSize": 12.5,
+      "subtitleColor": "#5C6372",
+      "subtitlePadding": 6,
+      "offset": 14
+    },
+    "legend": {
+      "labelFontSize": 11.5,
+      "titleFontSize": 11.5,
+      "titleColor": "#5C6372",
+      "labelColor": "#1A1F2B"
+    }
+  }
+}

@@ -1,0 +1,406 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "title": {
+    "text": "Where the water is watched",
+    "subtitle": [
+      "Environment Agency stations measuring rivers, tides, groundwater and rain,",
+      "Hull and East Yorkshire. Hover over a point for its name."
+    ]
+  },
+  "width": 560,
+  "height": 470,
+  "projection": {
+    "type": "mercator"
+  },
+  "layer": [
+    {
+      "data": {
+        "url": "data/cc7_hey_lad.json",
+        "format": {
+          "type": "topojson",
+          "feature": "geog"
+        }
+      },
+      "mark": {
+        "type": "geoshape",
+        "fill": "#E9ECF1",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2
+      }
+    },
+    {
+      "data": {
+        "url": "data/cc7_flood_stations.csv"
+      },
+      "mark": {
+        "type": "circle",
+        "size": 70,
+        "opacity": 0.9,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 1
+      },
+      "encoding": {
+        "longitude": {
+          "field": "long",
+          "type": "quantitative"
+        },
+        "latitude": {
+          "field": "lat",
+          "type": "quantitative"
+        },
+        "color": {
+          "field": "kind",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "Tide level",
+              "River level",
+              "Groundwater",
+              "Rainfall"
+            ],
+            "range": [
+              "#2B3CE0",
+              "#2A9D8F",
+              "#7B4FA0",
+              "#E2711D"
+            ]
+          },
+          "legend": {
+            "orient": "top-left",
+            "direction": "vertical",
+            "symbolType": "circle",
+            "symbolSize": 90,
+            "fillColor": "rgba(255,255,255,0.85)",
+            "padding": 6
+          }
+        },
+        "tooltip": [
+          {
+            "field": "station",
+            "title": "Station"
+          },
+          {
+            "field": "kind",
+            "title": "Measures"
+          },
+          {
+            "field": "river",
+            "title": "River"
+          },
+          {
+            "field": "town",
+            "title": "Town"
+          }
+        ]
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "town": "Hull",
+            "lat": 53.7457,
+            "long": -0.3367,
+            "side": "right"
+          },
+          {
+            "town": "Beverley",
+            "lat": 53.8423,
+            "long": -0.427,
+            "side": "right"
+          },
+          {
+            "town": "Bridlington",
+            "lat": 54.0831,
+            "long": -0.1919,
+            "side": "left"
+          },
+          {
+            "town": "Goole",
+            "lat": 53.7046,
+            "long": -0.8731,
+            "side": "right"
+          },
+          {
+            "town": "Withernsea",
+            "lat": 53.731,
+            "long": 0.035,
+            "side": "left"
+          },
+          {
+            "town": "Driffield",
+            "lat": 54.0058,
+            "long": -0.4425,
+            "side": "right"
+          }
+        ]
+      },
+      "transform": [
+        {
+          "filter": "datum.side === 'right'"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 7,
+        "dy": -7,
+        "fontSize": 11,
+        "fontWeight": 600,
+        "color": "#1A1F2B",
+        "font": "Archivo",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 3,
+        "strokeOpacity": 0.85
+      },
+      "encoding": {
+        "longitude": {
+          "field": "long",
+          "type": "quantitative"
+        },
+        "latitude": {
+          "field": "lat",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "town"
+        }
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "town": "Hull",
+            "lat": 53.7457,
+            "long": -0.3367,
+            "side": "right"
+          },
+          {
+            "town": "Beverley",
+            "lat": 53.8423,
+            "long": -0.427,
+            "side": "right"
+          },
+          {
+            "town": "Bridlington",
+            "lat": 54.0831,
+            "long": -0.1919,
+            "side": "left"
+          },
+          {
+            "town": "Goole",
+            "lat": 53.7046,
+            "long": -0.8731,
+            "side": "right"
+          },
+          {
+            "town": "Withernsea",
+            "lat": 53.731,
+            "long": 0.035,
+            "side": "left"
+          },
+          {
+            "town": "Driffield",
+            "lat": 54.0058,
+            "long": -0.4425,
+            "side": "right"
+          }
+        ]
+      },
+      "transform": [
+        {
+          "filter": "datum.side === 'right'"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 7,
+        "dy": -7,
+        "fontSize": 11,
+        "fontWeight": 600,
+        "color": "#1A1F2B",
+        "font": "Archivo"
+      },
+      "encoding": {
+        "longitude": {
+          "field": "long",
+          "type": "quantitative"
+        },
+        "latitude": {
+          "field": "lat",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "town"
+        }
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "town": "Hull",
+            "lat": 53.7457,
+            "long": -0.3367,
+            "side": "right"
+          },
+          {
+            "town": "Beverley",
+            "lat": 53.8423,
+            "long": -0.427,
+            "side": "right"
+          },
+          {
+            "town": "Bridlington",
+            "lat": 54.0831,
+            "long": -0.1919,
+            "side": "left"
+          },
+          {
+            "town": "Goole",
+            "lat": 53.7046,
+            "long": -0.8731,
+            "side": "right"
+          },
+          {
+            "town": "Withernsea",
+            "lat": 53.731,
+            "long": 0.035,
+            "side": "left"
+          },
+          {
+            "town": "Driffield",
+            "lat": 54.0058,
+            "long": -0.4425,
+            "side": "right"
+          }
+        ]
+      },
+      "transform": [
+        {
+          "filter": "datum.side === 'left'"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "right",
+        "dx": -7,
+        "dy": -7,
+        "fontSize": 11,
+        "fontWeight": 600,
+        "color": "#1A1F2B",
+        "font": "Archivo",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 3,
+        "strokeOpacity": 0.85
+      },
+      "encoding": {
+        "longitude": {
+          "field": "long",
+          "type": "quantitative"
+        },
+        "latitude": {
+          "field": "lat",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "town"
+        }
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "town": "Hull",
+            "lat": 53.7457,
+            "long": -0.3367,
+            "side": "right"
+          },
+          {
+            "town": "Beverley",
+            "lat": 53.8423,
+            "long": -0.427,
+            "side": "right"
+          },
+          {
+            "town": "Bridlington",
+            "lat": 54.0831,
+            "long": -0.1919,
+            "side": "left"
+          },
+          {
+            "town": "Goole",
+            "lat": 53.7046,
+            "long": -0.8731,
+            "side": "right"
+          },
+          {
+            "town": "Withernsea",
+            "lat": 53.731,
+            "long": 0.035,
+            "side": "left"
+          },
+          {
+            "town": "Driffield",
+            "lat": 54.0058,
+            "long": -0.4425,
+            "side": "right"
+          }
+        ]
+      },
+      "transform": [
+        {
+          "filter": "datum.side === 'left'"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "right",
+        "dx": -7,
+        "dy": -7,
+        "fontSize": 11,
+        "fontWeight": 600,
+        "color": "#1A1F2B",
+        "font": "Archivo"
+      },
+      "encoding": {
+        "longitude": {
+          "field": "long",
+          "type": "quantitative"
+        },
+        "latitude": {
+          "field": "lat",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "town"
+        }
+      }
+    }
+  ],
+  "config": {
+    "font": "Archivo",
+    "view": {
+      "stroke": null
+    },
+    "title": {
+      "anchor": "start",
+      "fontSize": 17,
+      "fontWeight": 700,
+      "subtitleFontSize": 12.5,
+      "subtitleColor": "#5C6372",
+      "subtitlePadding": 6,
+      "offset": 14
+    },
+    "legend": {
+      "labelFontSize": 11.5,
+      "titleFontSize": 11.5,
+      "titleColor": "#5C6372",
+      "labelColor": "#1A1F2B"
+    }
+  }
+}
