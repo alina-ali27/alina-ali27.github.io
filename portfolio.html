@@ -44,25 +44,30 @@
             <p class="page-head__intro">
                 Exercises for the Automated Data Visualisation class (PP434) at LSE, Autumn Term 2026/27.
             </p>
-            <nav class="page-head__jump" aria-label="Challenges">
-                <a href="#challenge1">Challenge 1</a>
-                <a href="#challenge2">Challenge 2</a>
-                <a href="#challenge3">Challenge 3</a>
-                <a href="#challenge4">Challenge 4</a>
-                <a href="#challenge5">Challenge 5</a>
-                <a href="#challenge6">Challenge 6</a>
-                <a href="#challenge7">Challenge 7</a>
-                <a href="#challenge8">Challenge 8</a>
-                <a href="#challenge9">Challenge 9</a>
-            </nav>
         </section>
 
-        <!-- CHALLENGE 1 -->
+        <!-- CHALLENGE MENU. Sits outside page-head so it can stick to the top while you scroll.
+             The script at the bottom highlights the challenge you're reading. -->
+        <nav class="challenge-nav" aria-label="Challenges">
+            <div class="challenge-nav__list">
+                <a href="#challenge1"><span>1</span> Hosting</a>
+                <a href="#challenge2"><span>2</span> Building</a>
+                <a href="#challenge3"><span>3</span> Policy debate</a>
+                <a href="#challenge4"><span>4</span> Replication</a>
+                <a href="#challenge5"><span>5</span> Accessing data</a>
+                <a href="#challenge6"><span>6</span> Loops</a>
+                <a href="#challenge7"><span>7</span> Maps</a>
+                <a href="#challenge8"><span>8</span> Big data</a>
+                <a href="#challenge9"><span>9</span> Interactive</a>
+            </div>
+        </nav>
+
+        <!-- ================= CHALLENGE 1 ================= -->
         <section class="challenge" id="challenge1" aria-labelledby="challenge1-title">
             <header class="challenge__head">
                 <p class="challenge__num" aria-hidden="true">1</p>
                 <div>
-                    <h2 id="challenge1-title">Challenge 1 - Hosting</h2>
+                    <h2 id="challenge1-title">Challenge 1: Hosting</h2>
                     <p class="challenge__about">Displaying charts in your own site</p>
                 </div>
             </header>
@@ -70,8 +75,8 @@
             <article class="entry">
                 <div class="entry__text">
                     <h3>Section 1: Adding a chart using vega-embed</h3>
-                    <p class="chart-description">What we eat matters far more than how it reaches us. A kilogram of beef from a beef herd produces around 60 kg of CO₂, 
-                      more than twice as much as lamb or cheese and over fifty times as much as peas. For almost every food, most emissions come from land use and farming, 
+                    <p class="chart-description">What we eat matters far more than how it reaches us. A kilogram of beef from a beef herd produces around 60 kg of CO₂,
+                      more than twice as much as lamb or cheese and over fifty times as much as peas. For almost every food, most emissions come from land use and farming,
                       while transport and packaging are thin slivers at the end of each bar.</p>
                     <p class="entry__source">Source: <span class="todo">Our World in Data, via Richard Davies chart library</span></p>
                     <p class="entry__links"><a href="wk1_chart1.json">Chart JSON</a></p>
@@ -83,8 +88,8 @@
             <article class="entry">
                 <div class="entry__text">
                     <h3>Section 2: Adding a second chart using vega-embed</h3>
-                    <p class="chart-description">Between 1990 and 2022, GDP per person in the United States roughly tripled, to about $76,000. 
-                      China’s climb is the most striking, from almost nothing to over $20,000. Meanwhile Nigeria and the DR Congo barely moved, 
+                    <p class="chart-description">Between 1990 and 2022, GDP per person in the United States roughly tripled, to about $76,000.
+                      China’s climb is the most striking, from almost nothing to over $20,000. Meanwhile Nigeria and the DR Congo barely moved,
                       so the gap between the richest and poorest countries here has widened in dollar terms. The dip in 2020 is the pandemic.</p>
                     <p class="entry__source">Source: <span class="todo">World Bank, via Richard Davies chart library</span></p>
                     <p class="entry__links"><a href="wk1_chart2.json">Chart JSON</a></p>
@@ -93,23 +98,23 @@
             </article>
         </section>
 
-        <!-- CHALLENGE 2 -->
+        <!-- ================= CHALLENGE 2 ================= -->
         <section class="challenge" id="challenge2" aria-labelledby="challenge2-title">
             <header class="challenge__head">
                 <p class="challenge__num" aria-hidden="true">2</p>
                 <div>
-                    <h2 id="challenge2-title">Challenge 2 - Building</h2>
-                    <p class="challenge__about">Creating your own Visualizations</p>
+                    <h2 id="challenge2-title">Challenge 2: Building</h2>
+                    <p class="challenge__about">Creating your own visualisations</p>
                 </div>
             </header>
 
             <article class="entry">
                 <div class="entry__text">
                     <h3>Section 1: Inflation in Pakistan</h3>
-                    <p class="chart-description">Pakistan has lived through three major inflation shocks. 
-                      Prices rose by around 27% in 1974, after the global oil crisis and a sharp rupee devaluation. 
-                      They jumped to 20% in 2008, when world food and fuel prices spiked. 
-                      Then came a record of over 30% in 2023, as the rupee collapsed and energy prices rose. 
+                    <p class="chart-description">Pakistan has lived through three major inflation shocks.
+                      Prices rose by around 27% in 1974, after the global oil crisis and a sharp rupee devaluation.
+                      They jumped to 20% in 2008, when world food and fuel prices spiked.
+                      Then came a record of over 30% in 2023, as the rupee collapsed and energy prices rose.
                       Inflation then fell back just as quickly, to around 4% by 2025.</p>
                     <p class="entry__source">Source: <span class="todo">Economics Observatory Data Hub</span></p>
                     <p class="entry__links"><a href="pak_inflation.json">Chart JSON</a></p>
@@ -119,10 +124,10 @@
 
             <article class="entry">
                 <div class="entry__text">
-                    <h3>Section 4: Unemployment in Pakistan</h3>
-                    <p class="chart-description">Official unemployment rose from under 1% before 2011 to a peak of over 6% in 2021, 
-                      and has stayed above 5% since. The flat line before 2011 should be read with caution. 
-                      It almost certainly reflects how the data was recorded rather than a real labour market. 
+                    <h3>Section 2: Unemployment in Pakistan</h3>
+                    <p class="chart-description">Official unemployment rose from under 1% before 2011 to a peak of over 6% in 2021,
+                      and has stayed above 5% since. The flat line before 2011 should be read with caution.
+                      It almost certainly reflects how the data was recorded rather than a real labour market.
                       In a country where most people work informally, the headline rate also understates how many people lack decent work.</p>
                     <p class="entry__source">Source: <span class="todo">Economics Observatory Data Hub</span></p>
                     <p class="entry__links"><a href="pak_unemp.json">Chart JSON</a></p>
@@ -131,307 +136,315 @@
             </article>
         </section>
 
-        <!-- CHALLENGE 3 -->
-<!-- ================= CHALLENGE 3 ================= -->
-<section class="challenge" id="challenge3" aria-labelledby="challenge3-title">
-    <header class="challenge__head">
-        <p class="challenge__num" aria-hidden="true">3</p>
-        <div>
-            <h2 id="challenge3-title">Challenge 3</h2>
-            <p class="challenge__about">Policy debate: using visualisations in policy commentary</p>
-        </div>
-    </header>
+        <!-- ================= CHALLENGE 3 ================= -->
+        <section class="challenge" id="challenge3" aria-labelledby="challenge3-title">
+            <header class="challenge__head">
+                <p class="challenge__num" aria-hidden="true">3</p>
+                <div>
+                    <h2 id="challenge3-title">Challenge 3: Policy debate</h2>
+                    <p class="challenge__about">Using visualisations in policy commentary</p>
+                </div>
+            </header>
 
-    <!-- Policy topic (25 words max) -->
-    <div class="entry">
-        <div class="entry__text">
-            <h3>The policy question</h3>
-            <p>US federal transit funding mostly pays for capital projects, not running services.
-               As Congress rewrites surface transportation law, should more of it fund operations?</p>
-            <p class="entry__source">Source: Congressional Research Service,
-               <a href="https://www.everycrsreport.com/files/2026-09-02_R48644_ae0d3904c1e7e010c54fc6fa78506fdeb5048de0.html">Surface Transportation Reauthorization: Public Transportation</a>
-               (R48644), updated 2 September 2026.</p>
-        </div>
-    </div>
+            <!-- Policy topic (25 words max). Text-only, so it uses the single-column layout. -->
+            <article class="entry entry--prose">
+                <h3>The policy question</h3>
+                <p>US federal transit funding mostly pays for capital projects, not running services.
+                   As Congress rewrites surface transportation law, should more of it fund operations?</p>
+                <p class="entry__source">Source: Congressional Research Service,
+                   <a href="https://www.everycrsreport.com/files/2026-09-02_R48644_ae0d3904c1e7e010c54fc6fa78506fdeb5048de0.html">Surface Transportation Reauthorization: Public Transportation</a>
+                   (R48644), updated 2 September 2026.</p>
+            </article>
 
-<article class="entry">
-    <div class="entry__text">
-        <h3>Chart 1: Service is back, riders aren’t</h3>
-        <p>US transit runs as much service as in 2019 but carries about 15% fewer riders. Restoring service alone hasn’t brought back pre-pandemic commuters.</p>
+            <article class="entry">
+                <div class="entry__text">
+                    <h3>Chart 1: Service is back, riders aren’t</h3>
+                    <p>US transit runs as much service as in 2019 but carries about 15% fewer riders. Restoring service alone hasn’t brought back pre-pandemic commuters.</p>
 
-        <details class="method">
-            <summary>How I made this chart</summary>
-            <p>I used the Federal Transit Administration’s National Transit Database (Complete Monthly Ridership, August 2026 release). In Python, I removed FTA’s summary rows and dial-a-ride and vanpool services, then added up monthly trips and vehicle revenue miles across all agencies. Trips and miles are measured in different units, so I indexed each to its 2019 monthly average (2019 = 100). That puts both on one scale and shows each against the last normal year before the pandemic. A 3-month average smooths out seasonal swings.</p>
-        </details>
+                    <details class="method">
+                        <summary>How I made this chart</summary>
+                        <p>I used the Federal Transit Administration’s National Transit Database (Complete Monthly Ridership, August 2026 release). In Python, I removed FTA’s summary rows and dial-a-ride and vanpool services, then added up monthly trips and vehicle revenue miles across all agencies. Trips and miles are measured in different units, so I indexed each to its 2019 monthly average (2019 = 100). That puts both on one scale and shows each against the last normal year before the pandemic. A 3-month average smooths out seasonal swings.</p>
+                    </details>
 
-        <p class="entry__source">Source: Federal Transit Administration, National Transit Database</p>
-        <p class="entry__links"><a href="cc3_chart1.json">Chart JSON</a> <a href="chart1_service_ridership.csv">Data</a></p>
-    </div>
-    <figure class="entry__chart" id="Location5"></figure>
-</article>
+                    <p class="entry__source">Source: Federal Transit Administration, National Transit Database</p>
+                    <p class="entry__links"><a href="cc3_chart1.json">Chart JSON</a> <a href="chart1_service_ridership.csv">Data</a></p>
+                </div>
+                <figure class="entry__chart" id="Location5"></figure>
+            </article>
 
-<article class="entry">
-    <div class="entry__text">
-        <h3>Chart 2: More service, more riders</h3>
-        <p>Across 127 agencies, every 10% increase in service is linked to about 5% more riders, evidence that funding operations, not just infrastructure, supports recovery.</p>
+            <article class="entry">
+                <div class="entry__text">
+                    <h3>Chart 2: More service, more riders</h3>
+                    <p>Across 127 agencies, every 10% increase in service is linked to about 5% more riders, evidence that funding operations, not just infrastructure, supports recovery.</p>
 
-        <details class="method">
-            <summary>How I made this chart</summary>
-            <p>Using the database’s calendar-year totals, I combined each agency’s bus and rail services and compared 2019 with 2025, the latest full year. Percentage changes put agencies of very different sizes on equal footing. I kept the 127 agencies with at least 5 million trips in 2019, excluding two whose service was discontinued or transferred. The coral line is a least-squares trend (correlation 0.51). It shows an association, not proof of cause: other factors, such as fare-free policies, also affect ridership.</p>
-        </details>
+                    <details class="method">
+                        <summary>How I made this chart</summary>
+                        <p>Using the database’s calendar-year totals, I combined each agency’s bus and rail services and compared 2019 with 2025, the latest full year. Percentage changes put agencies of very different sizes on equal footing. I kept the 127 agencies with at least 5 million trips in 2019, excluding two whose service was discontinued or transferred. The coral line is a least-squares trend (correlation 0.51). It shows an association, not proof of cause: other factors, such as fare-free policies, also affect ridership.</p>
+                    </details>
 
-        <p class="entry__source">Source: Federal Transit Administration, National Transit Database</p>
-        <p class="entry__links"><a href="cc3_chart2.json">Chart JSON</a> <a href="chart2_agencies.csv">Data</a></p>
-    </div>
-    <figure class="entry__chart" id="Location6"></figure>
-</article>
-</section>
-        </section>      
+                    <p class="entry__source">Source: Federal Transit Administration, National Transit Database</p>
+                    <p class="entry__links"><a href="cc3_chart2.json">Chart JSON</a> <a href="chart2_agencies.csv">Data</a></p>
+                </div>
+                <figure class="entry__chart" id="Location6"></figure>
+            </article>
+        </section>
 
-<!-- ================= CHALLENGE 4 ================= -->
-<section class="challenge" id="challenge4" aria-labelledby="challenge4-title">
-    <header class="challenge__head">
-        <p class="challenge__num" aria-hidden="true">4</p>
-        <div>
-            <h2 id="challenge4-title">Challenge 4: Replication</h2>
-            <p class="challenge__about">Re-create, then improve, someone else’s chart</p>
-        </div>
-    </header>
+        <!-- ================= CHALLENGE 4 ================= -->
+        <section class="challenge" id="challenge4" aria-labelledby="challenge4-title">
+            <header class="challenge__head">
+                <p class="challenge__num" aria-hidden="true">4</p>
+                <div>
+                    <h2 id="challenge4-title">Challenge 4: Replication</h2>
+                    <p class="challenge__about">Re-create, then improve, someone else’s chart</p>
+                </div>
+            </header>
 
-    <!-- 1. THE ORIGINAL -->
-    <article class="entry">
-        <div class="entry__text">
-            <h3>The original: Fox News</h3>
-            <p>Fox News graphics are often cited as examples of misleading chart design. This one, shown on <em>Tucker Carlson Tonight</em>, compares the share of Americans who identify as Christian in 2009 and 2019, using data from the Pew Research Center.</p>
-            <p>Its y-axis starts at 58% rather than 0%. The real fall is 12 percentage points, from 77% to 65%, about a sixth of the original share. But because both bars start at 58, the 2019 bar is drawn less than half as tall as the 2009 bar, so it looks as if Christianity more than halved in a decade.</p>
-            <p class="entry__source">Source: screenshot from Fox News, <em>Tucker Carlson Tonight</em></p>
-        </div>
-        <figure class="entry__chart entry__image">
-            <img src="cc4_img_ref.png" alt="Fox News bar chart titled ‘Percentage of Americans that identify as Christians’, showing 77% in 2009 and 65% in 2019, with a y-axis starting at 58%.">
-        </figure>
-    </article>
+            <!-- 1. THE ORIGINAL -->
+            <article class="entry">
+                <div class="entry__text">
+                    <h3>The original: Fox News</h3>
+                    <p>Fox News graphics are often cited as examples of misleading chart design. This one, shown on <em>Tucker Carlson Tonight</em>, compares the share of Americans who identify as Christian in 2009 and 2019, using data from the Pew Research Center.</p>
+                    <p>Its y-axis starts at 58% rather than 0%. The real fall is 12 percentage points, from 77% to 65%, about a sixth of the original share. But because both bars start at 58, the 2019 bar is drawn less than half as tall as the 2009 bar, so it looks as if Christianity more than halved in a decade.</p>
+                    <p class="entry__source">Source: screenshot from Fox News, <em>Tucker Carlson Tonight</em></p>
+                </div>
+                <figure class="entry__chart entry__image">
+                    <img src="cc4_img_ref.png" alt="Fox News bar chart titled ‘Percentage of Americans that identify as Christians’, showing 77% in 2009 and 65% in 2019, with a y-axis starting at 58%.">
+                </figure>
+            </article>
 
-    <!-- 2. THE DATA AND ITS CAVEATS -->
-    <article class="entry">
-        <div class="entry__text">
-            <h3>The data behind it</h3>
-            <p>Both figures come from a 2019 Pew Research Center report. The numbers are accurate, but the way the chart presents them leaves out a lot.</p>
-            <p class="entry__source">Source: Pew Research Center (2019),
-                <a href="https://www.pewresearch.org/religion/2019/10/17/in-u-s-decline-of-christianity-continues-at-rapid-pace/">In U.S., Decline of Christianity Continues at Rapid Pace</a>.
-                Year-by-year figures from the
-                <a href="https://legacy.pewresearch.org/religion/wp-content/uploads/sites/7/2019/10/Detailed-Tables-v1-FOR-WEB.pdf">detailed tables</a>.</p>
-        </div>
-        <div class="entry__text caveats">
-            <h4>Two years hide the trend</h4>
-            <p>Pew has a figure for every year in between: 77, 76, 75, 73, 73, 71, 69, 68 and 67%, then 65%. The decline was steady, about one point a year, not a sudden collapse.</p>
+            <!-- 2. THE DATA AND ITS CAVEATS. Single column so it reads top to bottom. -->
+            <article class="entry entry--prose">
+                <h3>The data behind it</h3>
+                <p>Both figures come from a 2019 Pew Research Center report. The numbers are accurate, but the way the chart presents them leaves out a lot.</p>
 
-            <h4>“2019” isn’t one year</h4>
-            <p>The final figure combines surveys from January 2018 to July 2019.</p>
+                <div class="notes">
+                    <div class="note">
+                        <h4>Two years hide the trend</h4>
+                        <p>Pew has a figure for every year in between: 77, 76, 75, 73, 73, 71, 69, 68 and 67%, then 65%. The decline was steady, about one point a year, not a sudden collapse.</p>
+                    </div>
+                    <div class="note">
+                        <h4>“2019” isn’t one year</h4>
+                        <p>The final figure combines surveys from January 2018 to July 2019.</p>
+                    </div>
+                    <div class="note">
+                        <h4>It’s a sample, not a count</h4>
+                        <p>Each year’s estimate comes from about 12,500 telephone interviews, weighted to represent the roughly 256 million US adults in 2019. That gives a margin of error of about ±1 point.</p>
+                    </div>
+                    <div class="note">
+                        <h4>How the question was asked matters</h4>
+                        <p>The data comes from one question about religious identity in political phone polls. Pew itself notes that some people may not want to tell an interviewer they aren’t religious, so phone surveys may overstate religiosity.</p>
+                    </div>
+                    <div class="note">
+                        <h4>The caption claims more than the data shows</h4>
+                        <p>“We used to be an enthusiastically Christian nation” describes enthusiasm. The survey measures only whether people call themselves Christian, not what they believe or how often they practise.</p>
+                    </div>
+                </div>
 
-            <h4>It’s a sample, not a count</h4>
-            <p>Each year’s estimate comes from about 12,500 telephone interviews, weighted to represent the roughly 256 million US adults in 2019. That gives a margin of error of about ±1 point.</p>
+                <p class="entry__source">Source: Pew Research Center (2019),
+                    <a href="https://www.pewresearch.org/religion/2019/10/17/in-u-s-decline-of-christianity-continues-at-rapid-pace/">In U.S., Decline of Christianity Continues at Rapid Pace</a>.
+                    Year-by-year figures from the
+                    <a href="https://legacy.pewresearch.org/religion/wp-content/uploads/sites/7/2019/10/Detailed-Tables-v1-FOR-WEB.pdf">detailed tables</a>.</p>
+            </article>
 
-            <h4>How the question was asked matters</h4>
-            <p>The data comes from one question about religious identity in political phone polls. Pew itself notes that some people may not want to tell an interviewer they aren’t religious, so phone surveys may overstate religiosity.</p>
+            <!-- 3. THE REPLICA -->
+            <article class="entry">
+                <div class="entry__text">
+                    <h3>Step 1: Replicating the chart</h3>
+                    <p>I traced the two values and rebuilt Fox’s design in Vega-Lite: a y-axis running from 58% to 78%, bars that start at 58, three ticks on a right-hand axis, a navy background, yellow bars and a white title banner.</p>
+                    <p class="entry__links"><a href="cc4_badchart.json">Chart JSON</a></p>
+                </div>
+                <figure class="entry__chart" id="Location7"></figure>
+            </article>
 
-            <h4>The caption claims more than the data shows</h4>
-            <p>“We used to be an enthusiastically Christian nation” describes enthusiasm. The survey measures only whether people call themselves Christian, not what they believe or how often they practise.</p>
-        </div>
-    </article>
+            <!-- 4. THE IMPROVED VERSION -->
+            <article class="entry">
+                <div class="entry__text">
+                    <h3>Step 2: Improving it</h3>
+                    <p>I started the axis at zero, added every year Pew surveyed and the unaffiliated share, and showed margins of error, revealing a steady, measured decline.</p>
 
-    <!-- 3. THE REPLICA -->
-    <article class="entry">
-        <div class="entry__text">
-            <h3>Step 1: Replicating the chart</h3>
-            <p>I traced the two values and rebuilt Fox’s design in Vega-Lite: a y-axis running from 58% to 78%, bars that start at 58, three ticks on a right-hand axis, a navy background, yellow bars and a white title banner.</p>
-            <p class="entry__links"><a href="cc4_badchart.json">Chart JSON</a></p>
-        </div>
-        <figure class="entry__chart" id="Location7"></figure>
-    </article>
+                    <details class="method">
+                        <summary>What I changed and why</summary>
+                        <ul>
+                            <li><strong>The axis starts at 0%.</strong> Each line’s height now matches its real value, so a 12-point fall looks like a 12-point fall.</li>
+                            <li><strong>Every year is shown, not just two.</strong> Ten data points reveal a gradual decline of about a point a year that the two endpoints hid.</li>
+                            <li><strong>A line replaces the bars.</strong> Lines are better for showing change over time, and they don’t need to start at zero to avoid exaggerating differences.</li>
+                            <li><strong>The last point is labelled “2018/19”.</strong> That’s the period Pew’s figure actually covers.</li>
+                            <li><strong>The unaffiliated share is added.</strong> It shows where people went: the share calling themselves atheist, agnostic or “nothing in particular” rose from 17% to 26%.</li>
+                            <li><strong>The margin of error is shown</strong> as a shaded band, so readers can see how precise each estimate is.</li>
+                            <li><strong>The title describes the data.</strong> “A steady decline, not a sudden collapse” replaces a caption that made a claim the data can’t support.</li>
+                            <li><strong>The source is in full,</strong> and hovering over any point shows how many people were surveyed that year.</li>
+                        </ul>
+                    </details>
 
-    <!-- 4. THE IMPROVED VERSION -->
-    <article class="entry">
-        <div class="entry__text">
-            <h3>Step 2: Improving it</h3>
-            <p>I started the axis at zero, added every year Pew surveyed and the unaffiliated share, and showed margins of error, revealing a steady, measured decline.</p>
+                    <p class="entry__source">Source: Pew Research Center (2019), aggregated telephone surveys, 2009 to July 2019</p>
+                    <p class="entry__links"><a href="cc4_goodchart.json">Chart JSON</a></p>
+                </div>
+                <figure class="entry__chart" id="Location8"></figure>
+            </article>
 
-            <details class="method">
-                <summary>What I changed and why</summary>
-                <ul>
-                    <li><strong>The axis starts at 0%.</strong> Each line’s height now matches its real value, so a 12-point fall looks like a 12-point fall.</li>
-                    <li><strong>Every year is shown, not just two.</strong> Ten data points reveal a gradual decline of about a point a year that the two endpoints hid.</li>
-                    <li><strong>A line replaces the bars.</strong> Lines are better for showing change over time, and they don’t need to start at zero to avoid exaggerating differences.</li>
-                    <li><strong>The last point is labelled “2018/19”.</strong> That’s the period Pew’s figure actually covers.</li>
-                    <li><strong>The unaffiliated share is added.</strong> It shows where people went: the share calling themselves atheist, agnostic or “nothing in particular” rose from 17% to 26%.</li>
-                    <li><strong>The margin of error is shown</strong> as a shaded band, so readers can see how precise each estimate is.</li>
-                    <li><strong>The title describes the data.</strong> “A steady decline, not a sudden collapse” replaces a caption that made a claim the data can’t support.</li>
-                    <li><strong>The source is in full,</strong> and hovering over any point shows how many people were surveyed that year.</li>
-                </ul>
-            </details>
+            <!-- 5. NOTES ON THE DATA. Single column, same as "The data behind it". -->
+            <article class="entry entry--prose">
+                <h3>Questions worth asking</h3>
+                <p>Four questions to ask of any chart like this, answered from Pew’s own report.</p>
 
-            <p class="entry__source">Source: Pew Research Center (2019), aggregated telephone surveys, 2009 to July 2019</p>
-            <p class="entry__links"><a href="cc4_goodchart.json">Chart JSON</a></p>
-        </div>
-        <figure class="entry__chart" id="Location8"></figure>
-    </article>
+                <div class="notes">
+                    <div class="note">
+                        <h4>Why compare 2009 with 2019?</h4>
+                        <p>2009 is simply where Pew’s series of political surveys begins, and 2018/19 was the latest data available. Comparing only the endpoints makes the change look dramatic; the years in between show a steady, gradual decline.</p>
+                    </div>
+                    <div class="note">
+                        <h4>How many Americans does this represent?</h4>
+                        <p>Pew interviewed 12,529 people in 2009 and 12,738 in 2018/19, and 168,890 people across 88 surveys in total. Weighted to the adult population, 77% in 2009 meant roughly 178 million Christian adults; 65% in 2019 meant roughly 167 million.</p>
+                    </div>
+                    <div class="note">
+                        <h4>Where did the data come from, and could the method bias it?</h4>
+                        <p>Pew Research Center is a nonpartisan research organisation funded mainly by The Pew Charitable Trusts. The data comes from random-digit-dial phone polls, with results weighted to match Census figures. Pew notes two possible biases: people may overstate their religiosity to an interviewer, and the people who answer phone surveys may differ from those who don’t.</p>
+                    </div>
+                    <div class="note">
+                        <h4>What has happened since?</h4>
+                        <p>Pew’s 2023-24 Religious Landscape Study, a survey of nearly 37,000 adults, put the Christian share at about 62%, roughly where it had been since 2021. The decline may have levelled off.</p>
+                    </div>
+                </div>
+            </article>
+        </section>
 
-    <!-- 5. NOTES ON THE DATA -->
-    <article class="entry">
-        <div class="entry__text">
-            <h3>Questions worth asking</h3>
-            <p>Three questions to ask of any chart like this, answered from Pew’s own report.</p>
-        </div>
-        <div class="entry__text caveats">
-            <h4>Why compare 2009 with 2019?</h4>
-            <p>2009 is simply where Pew’s series of political surveys begins, and 2018/19 was the latest data available. Comparing only the endpoints makes the change look dramatic; the years in between show a steady, gradual decline.</p>
+        <!-- ================= CHALLENGE 5 ================= -->
+        <section class="challenge" id="challenge5" aria-labelledby="challenge5-title">
+            <header class="challenge__head">
+                <p class="challenge__num" aria-hidden="true">5</p>
+                <div>
+                    <h2 id="challenge5-title">Challenge 5: Accessing data</h2>
+                    <p class="challenge__about">Using an API and a scraper</p>
+                </div>
+            </header>
 
-            <h4>How many Americans does this represent?</h4>
-            <p>Pew interviewed 12,529 people in 2009 and 12,738 in 2018/19, and 168,890 people across 88 surveys in total. Weighted to the adult population, 77% in 2009 meant roughly 178 million Christian adults; 65% in 2019 meant roughly 167 million.</p>
+            <!-- PART 1: API -->
+            <article class="entry">
+                <div class="entry__text">
+                    <h3>Part 1: Live data from an API</h3>
+                    <p>How much attention does the public pay to the EU’s new tech laws? This chart pulls monthly views of the English Wikipedia articles on the AI Act and the Digital Services Act straight from the Wikimedia Pageviews API, so it updates itself each month.</p>
+                    <p>Attention to both laws is modest, with occasional spikes. Hover over the AI Act’s spike in early 2024 to see the month, when the European Parliament was voting on the law.</p>
 
-            <h4>Where did the data come from, and could the method bias it?</h4>
-            <p>Pew Research Center is a nonpartisan research organisation funded mainly by The Pew Charitable Trusts. The data comes from random-digit-dial phone polls, with results weighted to match Census figures. Pew notes two possible biases: people may overstate their religiosity to an interviewer, and the people who answer phone surveys may differ from those who don’t.</p>
+                    <!-- The API description is long, so it's folded away like the other method notes -->
+                    <details class="method api-spec">
+                        <summary>How the API works</summary>
 
-            <h4>What has happened since?</h4>
-            <p>Pew’s 2023-24 Religious Landscape Study, a survey of nearly 37,000 adults, put the Christian share at about 62%, roughly where it had been since 2021. The decline may have levelled off.</p>
-        </div>
-    </article>
-</section>
+                        <p><strong>a. Base URL</strong></p>
+                        <p><code>https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/</code></p>
 
-          <!-- CHALLENGE 5 -->
-<section class="challenge" id="challenge5" aria-labelledby="challenge5-title">
-    <header class="challenge__head">
-        <p class="challenge__num" aria-hidden="true">5</p>
-        <div>
-            <h2 id="challenge5-title">Challenge 5: Accessing Data</h2>
-            <p class="challenge__about">Using an API and a scraper</p>
-        </div>
-    </header>
+                        <p><strong>b. Elements needed to call data</strong></p>
+                        <p>Seven parts are added to the base URL in order, separated by slashes. No API key is needed.</p>
+                        <div class="table-scroll">
+                            <table class="api-table">
+                                <thead>
+                                    <tr><th>Element</th><th>Value I used</th><th>What it does</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>Project</td><td><code>en.wikipedia</code></td><td>Which Wikipedia: here, English</td></tr>
+                                    <tr><td>Access</td><td><code>all-access</code></td><td>Desktop and mobile combined</td></tr>
+                                    <tr><td>Agent</td><td><code>user</code></td><td>Real people only, excluding bots and crawlers</td></tr>
+                                    <tr><td>Article</td><td><code>Artificial_Intelligence_Act</code></td><td>The exact article title, with underscores for spaces</td></tr>
+                                    <tr><td>Granularity</td><td><code>monthly</code></td><td>Monthly totals (<code>daily</code> also works)</td></tr>
+                                    <tr><td>Start date</td><td><code>20160101</code></td><td>First date, as YYYYMMDD</td></tr>
+                                    <tr><td>End date</td><td><code>20301231</code></td><td>Last date; set in the future so new months appear automatically</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
 
-    <!-- PART 1: API -->
-    <article class="entry">
-        <div class="entry__text">
-            <h3>Part 1: Live data from an API</h3>
-            <p>How much attention does the public pay to the EU’s new tech laws? This chart pulls monthly views of the English Wikipedia articles on the AI Act and the Digital Services Act straight from the Wikimedia Pageviews API, so it updates itself each month.</p>
-            <p>Attention to both laws is modest, with occasional spikes. Hover over the AI Act’s spike in early 2024 to see the month, when the European Parliament was voting on the law.</p>
-            <p class="entry__source">Source: Wikimedia Foundation, Pageviews API (live)</p>
-            <p class="entry__links"><a href="cc5_apichart.json">Chart JSON</a></p>
-        </div>
+                        <p><strong>c. The data returned</strong></p>
+                        <p>The API returns JSON. The records sit in a list called <code>items</code>, which I select with <code>"format": {"property": "items"}</code>. Each record is one article in one month, with fields including <code>article</code>, <code>timestamp</code> and <code>views</code>. The data is already tidy (long format), but needs two small fixes: the timestamp arrives as text like <code>2024030100</code>, which I convert to a date with Vega-Lite’s <code>timeParse</code>, and article titles use underscores, which I replace with spaces. The API returns one article per request, so the chart makes two calls, one for each law.</p>
 
-        <div class="entry__right">
-            <figure class="entry__chart" id="Location9"></figure>
+                        <p><strong>Full URLs used in the chart</strong></p>
+                        <p><code>https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Artificial_Intelligence_Act/monthly/20160101/20301231</code></p>
+                        <p><code>https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Digital_Services_Act/monthly/20160101/20301231</code></p>
+                    </details>
 
-            <!-- Functional description of the API, below the chart -->
-            <div class="api-spec">
-                <h4>How the API works</h4>
+                    <p class="entry__source">Source: Wikimedia Foundation, Pageviews API (live)</p>
+                    <p class="entry__links"><a href="cc5_apichart.json">Chart JSON</a></p>
+                </div>
+                <figure class="entry__chart" id="Location9"></figure>
+            </article>
 
-                <p><strong>a. Base URL</strong></p>
-                <p><code>https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/</code></p>
+            <!-- PART 2: SCRAPER -->
+            <article class="entry">
+                <div class="entry__text">
+                    <h3>Part 2: Scraping GDPR fines</h3>
+                    <p>I scraped 3,422 GDPR fines embedded as JSON in the CMS Enforcement Tracker, fixed encoding errors and typos, then split cited articles into tidy rows.</p>
 
-                <p><strong>b. Elements needed to call data</strong></p>
-                <p>Seven parts are added to the base URL in order, separated by slashes. No API key is needed.</p>
-                <table class="api-table">
-                    <thead>
-                        <tr><th>Element</th><th>Value I used</th><th>What it does</th></tr>
-                    </thead>
-                    <tbody>
-                        <tr><td>Project</td><td><code>en.wikipedia</code></td><td>Which Wikipedia: here, English</td></tr>
-                        <tr><td>Access</td><td><code>all-access</code></td><td>Desktop and mobile combined</td></tr>
-                        <tr><td>Agent</td><td><code>user</code></td><td>Real people only, excluding bots and crawlers</td></tr>
-                        <tr><td>Article</td><td><code>Artificial_Intelligence_Act</code></td><td>The exact article title, with underscores for spaces</td></tr>
-                        <tr><td>Granularity</td><td><code>monthly</code></td><td>Monthly totals (<code>daily</code> also works)</td></tr>
-                        <tr><td>Start date</td><td><code>20160101</code></td><td>First date, as YYYYMMDD</td></tr>
-                        <tr><td>End date</td><td><code>20301231</code></td><td>Last date; set in the future so new months appear automatically</td></tr>
-                    </tbody>
-                </table>
+                    <details class="method">
+                        <summary>How I scraped and cleaned the data</summary>
+                        <ul>
+                            <li><strong>Found the data.</strong> The tracker’s table is filled in by JavaScript, so it’s empty in the page’s HTML. But all 3,422 fines are embedded as one JSON block in a <code>&lt;script&gt;</code> tag, so a single request got everything.</li>
+                            <li><strong>Scraped responsibly.</strong> I fetched the page once, saved it, and worked from the saved copy, identifying myself in the request.</li>
+                            <li><strong>Fixed the text encoding.</strong> The site doesn’t declare its encoding, so characters were garbled at first; decoding the raw bytes as UTF-8 fixed them.</li>
+                            <li><strong>Cleaned dates and amounts.</strong> 292 dates were only a year, a month or “Unknown”. I kept the year where it existed and recorded each date’s precision. Unknown fine amounts became missing values.</li>
+                            <li><strong>Made it tidy.</strong> Each fine can cite several GDPR articles in one text field. I split these so each row is one fine and one article (6,917 rows), corrected the typo “GDRP”, and excluded references to national laws.</li>
+                            <li><strong>Chose what to chart.</strong> The chart leaves out Articles 58 and 83, which describe authorities’ powers and fines rather than rules organisations broke.</li>
+                        </ul>
+                    </details>
 
-                <p><strong>c. The data returned</strong></p>
-                <p>The API returns JSON. The records sit in a list called <code>items</code>, which I select with <code>"format": {"property": "items"}</code>. Each record is one article in one month, with fields including <code>article</code>, <code>timestamp</code> and <code>views</code>. The data is already tidy (long format), but needs two small fixes: the timestamp arrives as text like <code>2024030100</code>, which I convert to a date with Vega-Lite’s <code>timeParse</code>, and article titles use underscores, which I replace with spaces. The API returns one article per request, so the chart makes two calls, one for each law.</p>
+                    <p class="entry__source">Source: CMS GDPR Enforcement Tracker, licensed CC BY-NC-SA 4.0</p>
+                    <p class="entry__links">
+                        <a href="https://colab.research.google.com/drive/105W9Au5fqpSBzzQy40TIcibQB0_O1RTN">Colab notebook</a>
+                        <a href="cc5_scraperchart.json">Chart JSON</a>
+                        <a href="gdpr_fines_long.csv">Data</a>
+                    </p>
+                </div>
+                <figure class="entry__chart" id="Location10"></figure>
+            </article>
+        </section>
 
-                <p><strong>Full URLs used in the chart</strong></p>
-                <p><code>https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Artificial_Intelligence_Act/monthly/20160101/20301231</code></p>
-                <p><code>https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Digital_Services_Act/monthly/20160101/20301231</code></p>
-            </div>
-        </div>
-    </article>
-
-    <!-- PART 2: SCRAPER -->
-    <article class="entry">
-        <div class="entry__text">
-            <h3>Part 2: Scraping GDPR fines</h3>
-            <p>I scraped 3,422 GDPR fines embedded as JSON in the CMS Enforcement Tracker, fixed encoding errors and typos, then split cited articles into tidy rows.</p>
-
-            <details class="method">
-                <summary>How I scraped and cleaned the data</summary>
-                <ul>
-                    <li><strong>Found the data.</strong> The tracker’s table is filled in by JavaScript, so it’s empty in the page’s HTML. But all 3,422 fines are embedded as one JSON block in a <code>&lt;script&gt;</code> tag, so a single request got everything.</li>
-                    <li><strong>Scraped responsibly.</strong> I fetched the page once, saved it, and worked from the saved copy, identifying myself in the request.</li>
-                    <li><strong>Fixed the text encoding.</strong> The site doesn’t declare its encoding, so characters were garbled at first; decoding the raw bytes as UTF-8 fixed them.</li>
-                    <li><strong>Cleaned dates and amounts.</strong> 292 dates were only a year, a month or “Unknown”. I kept the year where it existed and recorded each date’s precision. Unknown fine amounts became missing values.</li>
-                    <li><strong>Made it tidy.</strong> Each fine can cite several GDPR articles in one text field. I split these so each row is one fine and one article (6,917 rows), corrected the typo “GDRP”, and excluded references to national laws.</li>
-                    <li><strong>Chose what to chart.</strong> The chart leaves out Articles 58 and 83, which describe authorities’ powers and fines rather than rules organisations broke.</li>
-                </ul>
-            </details>
-
-            <p class="entry__source">Source: CMS GDPR Enforcement Tracker, licensed CC BY-NC-SA 4.0</p>
-            <p class="entry__links">
-                <a href="https://colab.research.google.com/drive/105W9Au5fqpSBzzQy40TIcibQB0_O1RTN">Colab notebook</a>
-                <a href="cc5_scraperchart.json">Chart JSON</a>
-                <a href="gdpr_fines_long.csv">Data</a>
-            </p>
-        </div>
-        <figure class="entry__chart" id="Location10"></figure>
-    </article>
-</section>
-          
-        </section>  
-
-          <!-- CHALLENGE 6 -->
+        <!-- ================= CHALLENGE 6 ================= -->
         <section class="challenge" id="challenge6" aria-labelledby="challenge6-title">
             <header class="challenge__head">
                 <p class="challenge__num" aria-hidden="true">6</p>
                 <div>
-                    <h2 id="challenge2-title">Challenge 6 - Loops</h2>
+                    <h2 id="challenge6-title">Challenge 6: Loops</h2>
                     <p class="challenge__about">Build a UK devolution dashboard</p>
                 </div>
             </header>
-          
-        </section>  
+            <p class="challenge__empty">Coming soon.</p>
+        </section>
 
-          <!-- CHALLENGE 7 -->
+        <!-- ================= CHALLENGE 7 ================= -->
         <section class="challenge" id="challenge7" aria-labelledby="challenge7-title">
             <header class="challenge__head">
                 <p class="challenge__num" aria-hidden="true">7</p>
                 <div>
-                    <h2 id="challenge2-title">Challenge 7 - Maps</h2>
+                    <h2 id="challenge7-title">Challenge 7: Maps</h2>
                     <p class="challenge__about">Base maps and choropleths</p>
                 </div>
             </header>
-          
-        </section>  
-        
-      <!-- CHALLENGE 8 -->
-      <section class="challenge" id="challenge8" aria-labelledby="challenge8-title">
-          <header class="challenge__head">
-              <p class="challenge__num" aria-hidden="true">8</p>
-              <div>
-                  <h2 id="challenge2-title">Challenge 8 - Big Data</h2>
-                  <p class="challenge__about">Extracting a story from millions of prices</p>
-              </div>
+            <p class="challenge__empty">Coming soon.</p>
+        </section>
 
-        <!-- CHALLENGE 9 -->
-      <section class="challenge" id="challenge9" aria-labelledby="challenge9-title">
-          <header class="challenge__head">
-              <p class="challenge__num" aria-hidden="true">9</p>
-              <div>
-                  <h2 id="challenge2-title">Challenge 9 - Two Interactive Charts</h2>
-                  <p class="challenge__about">XYZ</p>
-              </div>
-            
-          </header>
-          
-        </section>  
-        <!-- Adding Challenge 3? Copy a whole <section class="challenge">, change the ids
-             (challenge3, Location7...), add a jump link at the top, and add matching lines to the script below. -->
+        <!-- ================= CHALLENGE 8 ================= -->
+        <section class="challenge" id="challenge8" aria-labelledby="challenge8-title">
+            <header class="challenge__head">
+                <p class="challenge__num" aria-hidden="true">8</p>
+                <div>
+                    <h2 id="challenge8-title">Challenge 8: Big data</h2>
+                    <p class="challenge__about">Extracting a story from millions of prices</p>
+                </div>
+            </header>
+            <p class="challenge__empty">Coming soon.</p>
+        </section>
+
+        <!-- ================= CHALLENGE 9 ================= -->
+        <section class="challenge" id="challenge9" aria-labelledby="challenge9-title">
+            <header class="challenge__head">
+                <p class="challenge__num" aria-hidden="true">9</p>
+                <div>
+                    <h2 id="challenge9-title">Challenge 9: Interactive charts</h2>
+                    <!-- Add a one-line description here once you know the brief -->
+                </div>
+            </header>
+            <p class="challenge__empty">Coming soon.</p>
+        </section>
+
+        <!-- Adding a new chart? Copy a whole <article class="entry">, give its figure the next id
+             (Location11, Location12...), and add matching lines to the script below.
+             Text-only blocks use <article class="entry entry--prose"> so they read in one column. -->
 
     </main>
 
@@ -449,38 +462,43 @@
         // ---------- Charts ----------
 
         // Challenge 1
-        let figure_1_spec = "wk1_chart1.json";
-        vegaEmbed('#Location1', figure_1_spec);
+        vegaEmbed('#Location1', "wk1_chart1.json");
+        vegaEmbed('#Location2', "wk1_chart2.json");
 
-        let figure_2_spec = "wk1_chart2.json";
-        vegaEmbed('#Location2', figure_2_spec);
         // Challenge 2
-        let figure_3_spec = "pak_inflation.json";
-        vegaEmbed('#Location3', figure_3_spec);
+        vegaEmbed('#Location3', "pak_inflation.json");
+        vegaEmbed('#Location4', "pak_unemp.json");
 
-        let figure_4_spec = "pak_unemp.json";
-        vegaEmbed('#Location4', figure_4_spec);
         // Challenge 3
-        let figure_5_spec = "cc3_chart1.json";
-        vegaEmbed('#Location5', figure_5_spec);
+        vegaEmbed('#Location5', "cc3_chart1.json");
+        vegaEmbed('#Location6', "cc3_chart2.json");
 
-        let figure_6_spec = "cc3_chart2.json";
-        vegaEmbed('#Location6', figure_6_spec);
-
-        //Challenge 4
-        let figure_7_spec = "cc4_badchart.json";
-        vegaEmbed('#Location7', figure_7_spec);
-
-        let figure_8_spec = "cc4_goodchart.json";
-        vegaEmbed('#Location8', figure_8_spec);
+        // Challenge 4
+        vegaEmbed('#Location7', "cc4_badchart.json");
+        vegaEmbed('#Location8', "cc4_goodchart.json");
 
         // Challenge 5
-        let figure_9_spec = "cc5_apichart.json";
-        vegaEmbed('#Location9', figure_9_spec);
+        vegaEmbed('#Location9', "cc5_apichart.json");
+        vegaEmbed('#Location10', "cc5_scraperchart.json");
 
-        let figure_10_spec = "cc5_scraperchart.json";
-        vegaEmbed('#Location10', figure_10_spec);
-    </script>
+        // ---------- Challenge menu ----------
+        // Highlights the challenge currently on screen, and on phones
+        // scrolls the menu sideways so that link stays visible.
+        const navList = document.querySelector('.challenge-nav__list');
+        const navLinks = navList.querySelectorAll('a');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                navLinks.forEach((a) => a.removeAttribute('aria-current'));
+                const link = navList.querySelector(`a[href="#${entry.target.id}"]`);
+                if (!link) return;
+                link.setAttribute('aria-current', 'true');
+                navList.scrollTo({ left: link.offsetLeft - 16, behavior: 'smooth' });
+            });
+        }, { rootMargin: '-30% 0px -65% 0px' });
+
+        document.querySelectorAll('.challenge').forEach((section) => observer.observe(section));
     </script>
 
 </body>
