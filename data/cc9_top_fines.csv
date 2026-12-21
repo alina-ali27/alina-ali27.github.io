@@ -1,0 +1,42 @@
+rank,country,year,sector,violation,fine_eur,label,rest,count
+1,Ireland,2023,"Media, Telecoms and Broadcasting",No legal basis,1200000000.0,1,False,1
+2,Netherlands,2026,Transportation and Energy,General principles,824990000.0,2,False,1
+3,Ireland,2025,"Media, Telecoms and Broadcasting",No legal basis,530000000.0,3,False,1
+4,Ireland,2022,"Media, Telecoms and Broadcasting",General principles,405000000.0,4,False,1
+5,Ireland,2026,"Media, Telecoms and Broadcasting",No legal basis,403000000.0,5,False,1
+6,Ireland,2023,"Media, Telecoms and Broadcasting",General principles,390000000.0,6,False,1
+7,Ireland,2023,"Media, Telecoms and Broadcasting",General principles,345000000.0,7,False,1
+8,Ireland,2024,"Media, Telecoms and Broadcasting",No legal basis,310000000.0,8,False,1
+9,Netherlands,2024,Employment,General principles,290000000.0,9,False,1
+10,Ireland,2022,"Media, Telecoms and Broadcasting",Weak security,265000000.0,10,False,1
+11,Ireland,2024,"Media, Telecoms and Broadcasting",Weak security,251000000.0,11,False,1
+12,Ireland,2021,"Media, Telecoms and Broadcasting",Not informing people,225000000.0,12,False,1
+13,Netherlands,2026,Transportation and Energy,No legal basis,100000000.0,13,False,1
+14,Ireland,2024,"Media, Telecoms and Broadcasting",Weak security,91000000.0,14,False,1
+15,Italy,2024,Transportation and Energy,Weak security,79100000.0,15,False,1
+16,France,2019,"Media, Telecoms and Broadcasting",No legal basis,50000000.0,16,False,1
+17,Germany,2024,"Media, Telecoms and Broadcasting",General principles,45000000.0,17,False,1
+18,France,2023,"Media, Telecoms and Broadcasting",People's rights,40000000.0,18,False,1
+19,Germany,2020,Employment,No legal basis,35258708.0,19,False,1
+20,Italy,2026,"Finance, Insurance and Consulting",Weak security,31800000.0,20,False,1
+21,Netherlands,2024,Industry and Commerce,General principles,30500000.0,21,False,1
+22,Italy,2020,"Media, Telecoms and Broadcasting",No legal basis,27800000.0,22,False,1
+23,France,2026,"Media, Telecoms and Broadcasting",Weak security,27000000.0,23,False,1
+24,United Kingdom,2020,Transportation and Energy,Weak security,22046000.0,24,False,1
+25,United Kingdom,2020,Accommodation and Hospitality,Weak security,20450000.0,25,False,1
+26,Italy,2022,Industry and Commerce,General principles,20000000.0,26,False,1
+27,France,2022,Industry and Commerce,People's rights,20000000.0,27,False,1
+28,Greece,2022,Industry and Commerce,General principles,20000000.0,28,False,1
+29,Ireland,2022,"Media, Telecoms and Broadcasting",Weak security,17000000.0,29,False,1
+30,Italy,2020,"Media, Telecoms and Broadcasting",No legal basis,16700000.0,30,False,1
+31,United Kingdom,2026,"Media, Telecoms and Broadcasting",General principles,16610000.0,31,False,1
+32,Italy,2024,"Media, Telecoms and Broadcasting",General principles,15000000.0,32,False,1
+33,France,2026,"Media, Telecoms and Broadcasting",Weak security,15000000.0,33,False,1
+34,France,2024,Industry and Commerce,General principles,15000000.0,34,False,1
+35,United Kingdom,2023,"Media, Telecoms and Broadcasting",General principles,14500000.0,35,False,1
+36,Spain,2025,Transportation and Energy,No legal basis,14400000.0,36,False,1
+37,Austria,2019,Transportation and Energy,No legal basis,13000000.0,37,False,1
+38,Italy,2020,"Media, Telecoms and Broadcasting",General principles,12251601.0,38,False,1
+39,Spain,2025,Transportation and Energy,General principles,10043002.0,39,False,1
+40,Netherlands,2023,Employment,Not informing people,10000000.0,40,False,1
+41,,,,,591764869.0,Rest,True,3171
