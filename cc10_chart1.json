@@ -1,0 +1,177 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "title": {
+    "text": "The same breach, very different fines",
+    "subtitle": [
+      "Median GDPR fine by country and type of violation. Countries with at least 10 fines, sorted by their median fine.",
+      "Blank: fewer than 3 fines. Source: CMS GDPR Enforcement Tracker, 2018 to 2026."
+    ]
+  },
+  "data": {
+    "url": "data/cc10_heatmap.csv",
+    "format": {
+      "parse": {
+        "median_fine": "number",
+        "fines": "number",
+        "country_rank": "number"
+      }
+    }
+  },
+  "transform": [
+    {
+      "calculate": "'\u20ac' + replace(format(datum.median_fine, '.2~s'), 'G', 'bn')",
+      "as": "label"
+    },
+    {
+      "calculate": "'\u20ac' + format(datum.median_fine, ',.0f')",
+      "as": "full"
+    }
+  ],
+  "width": {
+    "step": 80
+  },
+  "height": {
+    "step": 19
+  },
+  "encoding": {
+    "x": {
+      "field": "violation",
+      "type": "nominal",
+      "sort": [
+        "No legal basis",
+        "General principles",
+        "Weak security",
+        "People's rights",
+        "Not informing people",
+        "Not cooperating",
+        "Other"
+      ],
+      "title": null,
+      "axis": {
+        "orient": "top",
+        "labelAngle": 0,
+        "labelAlign": "center",
+        "labelBaseline": "bottom",
+        "labelPadding": 20,
+        "labelLineHeight": 13,
+        "labelExpr": "length(split(datum.label, ' ')) > 1 ? [split(datum.label, ' ')[0], join(slice(split(datum.label, ' '), 1), ' ')] : datum.label"
+      }
+    },
+    "y": {
+      "field": "country",
+      "type": "nominal",
+      "sort": {
+        "field": "country_rank",
+        "op": "min"
+      },
+      "title": null
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "rect",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 1.5,
+        "cornerRadius": 2
+      },
+      "encoding": {
+        "color": {
+          "field": "median_fine",
+          "type": "quantitative",
+          "title": "Median fine (\u20ac, log scale)",
+          "scale": {
+            "type": "log",
+            "scheme": "purpleblue",
+            "domain": [
+              500,
+              300000000
+            ]
+          },
+          "legend": {
+            "orient": "bottom",
+            "direction": "horizontal",
+            "gradientLength": 300,
+            "format": "~s",
+            "labelExpr": "'\u20ac' + replace(datum.label, 'G', 'bn')",
+            "values": [
+              1000,
+              10000,
+              100000,
+              1000000,
+              10000000,
+              100000000
+            ],
+            "titleLimit": 300
+          }
+        },
+        "tooltip": [
+          {
+            "field": "country",
+            "title": "Country"
+          },
+          {
+            "field": "violation",
+            "title": "Violation"
+          },
+          {
+            "field": "full",
+            "title": "Median fine"
+          },
+          {
+            "field": "fines",
+            "title": "Fines"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "fontSize": 9.5
+      },
+      "encoding": {
+        "text": {
+          "field": "label"
+        },
+        "color": {
+          "condition": {
+            "test": "datum.median_fine >= 100000",
+            "value": "#FFFFFF"
+          },
+          "value": "#1A1F2B"
+        }
+      }
+    }
+  ],
+  "config": {
+    "font": "Archivo",
+    "view": {
+      "stroke": null
+    },
+    "title": {
+      "anchor": "start",
+      "fontSize": 17,
+      "fontWeight": 700,
+      "subtitleFontSize": 12.5,
+      "subtitleColor": "#5C6372",
+      "subtitlePadding": 6,
+      "offset": 14
+    },
+    "axis": {
+      "labelFontSize": 11.5,
+      "labelColor": "#1A1F2B",
+      "titleColor": "#5C6372",
+      "titleFontSize": 11.5,
+      "titleFontWeight": 500,
+      "domain": false,
+      "ticks": false
+    },
+    "legend": {
+      "labelFontSize": 11,
+      "titleFontSize": 11.5,
+      "titleColor": "#5C6372",
+      "labelColor": "#5C6372"
+    }
+  }
+}

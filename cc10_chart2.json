@@ -1,0 +1,189 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "title": {
+    "text": "Where and who predict a GDPR fine far better than what was done",
+    "subtitle": [
+      "Share of the variation in fine size each model explains, on fines it hasn\u2019t seen (R\u00b2, 5-fold cross-validation).",
+      "Ridge regression on the log of each fine. Lines: variation across the five folds."
+    ]
+  },
+  "data": {
+    "url": "data/cc10_model_scores.csv",
+    "format": {
+      "parse": {
+        "r2": "number",
+        "r2_sd": "number",
+        "typical_error_factor": "number"
+      }
+    }
+  },
+  "transform": [
+    {
+      "calculate": "max(datum.r2, 0)",
+      "as": "r2c"
+    },
+    {
+      "calculate": "max(datum.r2 - datum.r2_sd, 0)",
+      "as": "lo"
+    },
+    {
+      "calculate": "datum.r2 + datum.r2_sd",
+      "as": "hi"
+    },
+    {
+      "calculate": "datum.model === 'All three together' ? 'all' : datum.model === 'Always guess the average' ? 'base' : 'one'",
+      "as": "kind"
+    },
+    {
+      "calculate": "format(datum.r2c, '.0%')",
+      "as": "lab"
+    },
+    {
+      "calculate": "'\u00d7' + format(datum.typical_error_factor, '.1f')",
+      "as": "err"
+    }
+  ],
+  "width": 420,
+  "height": {
+    "step": 34
+  },
+  "encoding": {
+    "y": {
+      "field": "model",
+      "type": "nominal",
+      "sort": null,
+      "title": null,
+      "axis": {
+        "labelLimit": 230
+      }
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "bar",
+        "cornerRadiusEnd": 2,
+        "height": {
+          "band": 0.62
+        }
+      },
+      "encoding": {
+        "x": {
+          "field": "r2c",
+          "type": "quantitative",
+          "title": "Variation explained (R\u00b2)",
+          "scale": {
+            "domain": [
+              0,
+              0.55
+            ]
+          },
+          "axis": {
+            "format": ".0%",
+            "tickCount": 6,
+            "grid": true,
+            "gridColor": "#ECEEF1",
+            "labelColor": "#5C6372"
+          }
+        },
+        "color": {
+          "field": "kind",
+          "type": "nominal",
+          "scale": {
+            "domain": [
+              "all",
+              "one",
+              "base"
+            ],
+            "range": [
+              "#2B3CE0",
+              "#2A9D8F",
+              "#8A8F98"
+            ]
+          },
+          "legend": null
+        },
+        "tooltip": [
+          {
+            "field": "model",
+            "title": "Model"
+          },
+          {
+            "field": "r2",
+            "format": ".1%",
+            "title": "R\u00b2"
+          },
+          {
+            "field": "err",
+            "title": "Typical miss (factor)"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "rule",
+        "color": "#1A1F2B",
+        "strokeWidth": 1.2
+      },
+      "encoding": {
+        "x": {
+          "field": "lo",
+          "type": "quantitative"
+        },
+        "x2": {
+          "field": "hi"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 6,
+        "fontSize": 12,
+        "fontWeight": 700,
+        "color": "#1A1F2B"
+      },
+      "encoding": {
+        "x": {
+          "field": "hi",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "lab"
+        }
+      }
+    }
+  ],
+  "config": {
+    "font": "Archivo",
+    "view": {
+      "stroke": null
+    },
+    "title": {
+      "anchor": "start",
+      "fontSize": 17,
+      "fontWeight": 700,
+      "subtitleFontSize": 12.5,
+      "subtitleColor": "#5C6372",
+      "subtitlePadding": 6,
+      "offset": 14
+    },
+    "axis": {
+      "labelFontSize": 11.5,
+      "labelColor": "#1A1F2B",
+      "titleColor": "#5C6372",
+      "titleFontSize": 11.5,
+      "titleFontWeight": 500,
+      "domain": false,
+      "ticks": false
+    },
+    "legend": {
+      "labelFontSize": 11,
+      "titleFontSize": 11.5,
+      "titleColor": "#5C6372",
+      "labelColor": "#5C6372"
+    }
+  }
+}
