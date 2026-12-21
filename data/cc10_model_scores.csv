@@ -1,0 +1,7 @@
+model,r2,r2_sd,typical_error_factor
+Always guess the average,-0.0041,0.0037,4.9115
+Type of violation,0.0623,0.0144,4.3151
+Sector,0.2149,0.0127,3.4767
+Country,0.2043,0.0297,3.905
+Country and sector,0.4063,0.0145,3.033
+All three together,0.4416,0.0187,2.8926
