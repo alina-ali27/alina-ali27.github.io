@@ -576,8 +576,7 @@
                 <p class="entry__source">Source: Office for National Statistics, Business Register and Employment Survey, via Nomis</p>
                 <p class="entry__links">
                     <a href="DevolutionDashboard.html">Open the dashboard</a>
-                    <!-- TODO: paste your public Colab link -->
-                    <a href="#">Colab notebook</a>
+                    <a href="https://colab.research.google.com/drive/1Smf-4FW189EVfupkYfp4R_efLi0uVSIG">Colab notebook</a>
                 </p>
             </article>
         </section>
@@ -621,8 +620,7 @@
                     <p class="entry__links">
                         <a href="cc7_map1.json">Chart JSON</a>
                         <a href="data/cc7_flood_stations.csv">Data</a>
-                        <!-- TODO: paste your public Colab link -->
-                        <a href="#">Colab notebook</a>
+                        <a href="https://colab.research.google.com/drive/1fDxkOLEF-v0IFkPFUBjeX-h51PYZyCtF">Colab notebook</a>
                     </p>
                 </div>
                 <figure class="entry__chart" id="Location11"></figure>
@@ -688,7 +686,6 @@
                 </div>
             </header>
 
-            <!-- The 50-word explanation the brief asks for -->
             <article class="entry entry--prose">
                 <h3>Did chains raise prices faster than independents?</h3>
                 <p>I summarised 270,000 menu prices read by AI from photos. Chain lattes went from cheaper than independents’ in 2019 to 30p dearer by 2026. Medians can mislead when the mix of cafés changes, so I compared the same venues in 2021 and 2025. Chains still raised prices more.</p>
@@ -747,10 +744,62 @@
                 <p class="challenge__num" aria-hidden="true">9</p>
                 <div>
                     <h2 id="challenge9-title">Challenge 9: Interactive charts</h2>
-                    <!-- Add a one-line description here once you know the brief -->
+                    <p class="challenge__about">Two charts the reader can explore, using my GDPR fines data</p>
                 </div>
             </header>
-            <p class="challenge__empty">Coming soon.</p>
+
+            <!-- CHART A: SLIDER -->
+            <article class="entry">
+                <div class="entry__text">
+                    <h3>Chart 1: A handful of fines hold most of the money</h3>
+                    <p>Move the slider under the chart to highlight the largest fines. The 10 largest make up 72% of the €6.9bn in the data, and all ten came from Ireland and the Netherlands. The 3,171 fines outside the top 40 add up to less than half of the single largest.</p>
+
+                    <details class="method">
+                        <summary>How the interactivity works</summary>
+                        <ul>
+                            <li><strong>A slider sets a number.</strong> A parameter called <code>topN</code> is bound to a range input, from 1 to 40.</li>
+                            <li><strong>The bars use it.</strong> A colour condition turns a bar blue when its rank is <code>topN</code> or less.</li>
+                            <li><strong>The headline recalculates.</strong> A text layer filters to the top <code>topN</code> fines, adds them up and divides by the total, so the share updates as the slider moves.</li>
+                            <li><strong>Small data.</strong> I kept the 40 largest fines and added up all the others into one bar, so the chart reads 41 rows instead of more than 3,000.</li>
+                            <li><strong>Coverage.</strong> The totals include only fines the CMS tracker records with an amount: 3,211 of 3,306.</li>
+                        </ul>
+                    </details>
+
+                    <p class="entry__source">Source: CMS GDPR Enforcement Tracker, scraped in Challenge 5</p>
+                    <p class="entry__links">
+                        <a href="cc9_chart1.json">Chart JSON</a>
+                        <a href="data/cc9_top_fines.csv">Data</a>
+                        <a href="https://colab.research.google.com/drive/19OB2YVB55-C1OJjmjk5tvZmNifijy0k_?usp=sharing">Colab notebook</a>
+                    </p>
+                </div>
+                <figure class="entry__chart" id="Location15"></figure>
+            </article>
+
+            <!-- CHART B: LINKED VIEWS -->
+            <article class="entry">
+                <div class="entry__text">
+                    <h3>Chart 2: Two ways to enforce GDPR</h3>
+                    <p>Drag a box over some countries on the left, and the bars on the right show what those countries fined for. Spain, Italy and Romania issue hundreds of small fines. Ireland, the Netherlands, France and the UK issue a few large ones. Box those four, and 39% of their fines are for weak security, against 19% across all countries.</p>
+
+                    <details class="method">
+                        <summary>How the interactivity works</summary>
+                        <ul>
+                            <li><strong>A brush on the scatter.</strong> Dragging a box creates an interval selection on the number of fines and the median fine.</li>
+                            <li><strong>Linked views.</strong> The bar chart filters its data by the same selection, then recalculates each type of violation as a share of the selected fines. Shares make a group of small countries comparable with Spain’s 1,134 fines.</li>
+                            <li><strong>A fixed reference.</strong> The black lines always show all countries, so the reader can see how the selection differs. With no box drawn, the bars show all countries too.</li>
+                            <li><strong>One file feeds both charts.</strong> Each row is a country and a type of violation, with the country’s totals repeated, so the brush can filter the bars directly.</li>
+                            <li><strong>Log scales.</strong> The number of fines runs from 14 to 1,134 and the median fine from €2,000 to €1.4 million, so both axes use log scales. Only countries with at least 10 fines are shown, because a median of a few fines isn’t reliable.</li>
+                        </ul>
+                    </details>
+
+                    <p class="entry__source">Source: CMS GDPR Enforcement Tracker, scraped in Challenge 5</p>
+                    <p class="entry__links">
+                        <a href="cc9_chart2.json">Chart JSON</a>
+                        <a href="data/cc9_country_violations.csv">Data</a>
+                    </p>
+                </div>
+                <figure class="entry__chart" id="Location16"></figure>
+            </article>
         </section>
 
         <!-- ================= CHALLENGE 10 ================= -->
@@ -854,6 +903,10 @@
         // Challenge 8
         vegaEmbed('#Location13', "cc8_chart1.json");
         vegaEmbed('#Location14', "cc8_chart2.json");
+
+        // Challenge 9
+        vegaEmbed('#Location15', "cc9_chart1.json");
+        vegaEmbed('#Location16', "cc9_chart2.json");
 
     </script>
 
