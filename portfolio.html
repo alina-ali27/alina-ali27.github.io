@@ -69,7 +69,10 @@
             line-height: 1.1;
         }
         .entry--prose p { font-family: var(--serif); font-size: 1.1rem; line-height: 1.6; }
-        .entry--prose > p { max-width: 40rem; }
+        .entry--prose > p { max-width: none; }
+
+        /* Text that isn't beside a chart runs the full width of the page */
+        .page-head__intro { max-width: none; }
         .entry--prose .entry__source,
         .entry--prose .entry__links { font-family: var(--sans); font-size: 0.9rem; color: var(--muted); }
 
@@ -178,27 +181,25 @@
         .method li strong { font-family: var(--sans); font-weight: 600; }
         .table-scroll { overflow-x: auto; }
 
-        /* ---------- "Why it matters" summary under each challenge title ---------- */
-        .challenge__summary {
-            max-width: 46rem;
+        /* ---------- Full-width text: anything that isn't beside a chart ---------- */
+        .page-head__intro { max-width: none; }
+        .page-summary {
             margin: 1.75rem 0 0;
-            padding-left: 1.1rem;
-            border-left: 3px solid var(--accent);
+            padding: 1.4rem 1.6rem;
+            background: rgba(255, 255, 255, 0.88);
+            border: 1px solid var(--rule);
+            border-left: 4px solid var(--accent);
+            border-radius: 12px;
+        }
+        .page-summary p {
+            margin: 0 0 0.8rem;
             font-family: var(--serif);
-            font-size: 1.15rem;
-            line-height: 1.6;
+            font-size: 1.12rem;
+            line-height: 1.65;
             color: var(--ink);
         }
-        .challenge__summary span {
-            display: block;
-            margin-bottom: 0.3rem;
-            font-family: var(--sans);
-            font-size: 0.78rem;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: var(--accent);
-        }
+        .page-summary p:last-child { margin-bottom: 0; color: var(--muted); }
+        .entry--prose .entry__source { max-width: none; }
 
         /* ---------- Every chart sits in the same white frame, centred ---------- */
         .entry__chart {
@@ -321,6 +322,14 @@
             <p class="page-head__intro">
                 Exercises for the Automated Data Visualisation class (PP434) at LSE, Autumn Term 2026/27.
             </p>
+
+            <!-- One summary of the whole portfolio -->
+            <div class="page-summary">
+                <p>These ten challenges were set week by week. Each one teaches a new technique, from putting a chart on a website to scraping data, drawing maps, handling millions of prices and machine learning.</p>
+                <p>I used them to work on the questions I care most about, which sit where data meets public policy, especially tech policy and AI governance. The GDPR fines I scraped in Challenge 5 became the thread through Challenges 9 and 10 and my final project. How Europe’s regulators enforce data protection law is a useful guide to how they might enforce its new rules on AI, and the charts show that enforcement varies a great deal from one country to the next.</p>
+                <p>The other challenges follow the same interest in how policy plays out on the ground. They ask whether tech jobs are spreading beyond London, how exposed Hull is to flooding, whether chains raised prices faster than independent cafés, and how a misleading chart can shape a public debate.</p>
+                <p>Use the menu below to jump to any challenge. You can hover over most charts for detail, and each one has a short note on how I made it.</p>
+            </div>
         </section>
 
         <!-- CHALLENGE MENU. Sits outside page-head so it can stick to the top while you scroll.
@@ -350,7 +359,6 @@
                 </div>
             </header>
 
-            <p class="challenge__summary"><span>Why it matters</span>Every chart on this page is a Vega-Lite file that the site loads with one line of JavaScript. Getting this working first meant everything that followed could go straight onto a public page, which is where most policy analysis now meets its readers.</p>
 
             <article class="entry">
                 <div class="entry__text">
@@ -388,7 +396,6 @@
                 </div>
             </header>
 
-            <p class="challenge__summary"><span>Why it matters</span>My first charts built from scratch, using inflation and unemployment in Pakistan. Together they show how much a single headline number can hide, a theme that runs through the rest of this portfolio.</p>
 
             <article class="entry">
                 <div class="entry__text">
@@ -428,7 +435,6 @@
                 </div>
             </header>
 
-            <p class="challenge__summary"><span>Why it matters</span>In policy debates the chart is often the most persuasive part of the argument. Here I use US transit data to make a case in a live debate in Congress, and I try to be clear about how far the data can take it.</p>
 
             <!-- Policy topic (25 words max). Text-only, so it uses the single-column layout. -->
             <article class="entry entry--prose">
@@ -483,7 +489,6 @@
                 </div>
             </header>
 
-            <p class="challenge__summary"><span>Why it matters</span>Misleading charts shape public debate as much as good ones. Rebuilding a Fox News graphic and then fixing it showed me how small design choices change what readers believe, which matters for anyone presenting evidence to the public.</p>
 
             <!-- 1. THE ORIGINAL AND MY REPLICA, side by side -->
             <article class="entry entry--prose">
@@ -604,7 +609,6 @@
                 </div>
             </header>
 
-            <p class="challenge__summary"><span>Why it matters</span>Most of the data I care about doesn’t come in a tidy spreadsheet. Here I pull live data from an API and scrape 3,422 GDPR fines from a website. Those fines became the basis of my project, because the way regulators enforce data protection law is a useful guide to how they might enforce rules on AI.</p>
 
             <!-- PART 1: API -->
             <article class="entry">
@@ -692,7 +696,6 @@
                 </div>
             </header>
 
-            <p class="challenge__summary"><span>Why it matters</span>Governments often promise that tech and AI growth will reach every region. This dashboard checks whether the UK’s devolved areas are catching up with London in information and communication jobs. So far, on these figures, they are falling further behind.</p>
 
             <article class="entry entry--prose">
                 <h3>Is the tech economy devolving?</h3>
@@ -715,7 +718,6 @@
                 </div>
             </header>
 
-            <p class="challenge__summary"><span>Why it matters</span>Climate risk is fast becoming a question for insurers and public budgets. Hull is one of the English cities most exposed to flooding, and these two maps put its flood warning network next to the deprivation of the people it protects.</p>
 
             <!-- Intro. Text-only, so it uses the single-column layout. -->
             <article class="entry entry--prose">
@@ -812,7 +814,6 @@
                 </div>
             </header>
 
-            <p class="challenge__summary"><span>Why it matters</span>AI is changing how we measure the economy. These prices were read from photos of menus by a language model, giving far more data than official statistics collect. I used them to test a live cost-of-living question, whether chains raised prices faster than independent cafés.</p>
 
             <!-- The 50-word explanation the brief asks for -->
             <article class="entry entry--prose">
@@ -877,7 +878,6 @@
                 </div>
             </header>
 
-            <p class="challenge__summary"><span>Why it matters</span>These two charts start my project on GDPR enforcement. They let the reader explore how concentrated the money is and how differently each country’s regulator works. Both questions matter for the EU’s AI Act, which will also rely heavily on national regulators.</p>
 
             <!-- CHART A: SLIDER -->
             <article class="entry">
@@ -943,7 +943,6 @@
                 </div>
             </header>
 
-            <p class="challenge__summary"><span>Why it matters</span>One law for all of Europe only works if it is applied evenly. Here I use machine learning to test whether a GDPR fine depends on what an organisation did, or on where it was fined. The answer carries lessons for how Europe enforces its new AI rules.</p>
 
             <!-- PART 1: ADVANCED ANALYTICS CHART -->
             <article class="entry">
