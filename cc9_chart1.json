@@ -1,0 +1,228 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "title": {
+    "text": "A handful of fines hold most of the money",
+    "subtitle": [
+      "The 40 largest GDPR fines, then all the others added together. Move the slider to highlight the largest.",
+      "Source: CMS GDPR Enforcement Tracker, fines with a known amount, 2018 to 2026."
+    ]
+  },
+  "width": 580,
+  "height": 300,
+  "params": [
+    {
+      "name": "topN",
+      "value": 10,
+      "bind": {
+        "input": "range",
+        "min": 1,
+        "max": 40,
+        "step": 1,
+        "name": "Highlight the largest fines: "
+      }
+    }
+  ],
+  "data": {
+    "url": "data/cc9_top_fines.csv",
+    "format": {
+      "parse": {
+        "rank": "number",
+        "fine_eur": "number",
+        "count": "number"
+      }
+    }
+  },
+  "transform": [
+    {
+      "calculate": "datum.fine_eur / 1e9",
+      "as": "fine_bn"
+    },
+    {
+      "calculate": "datum.label === 'Rest' ? 'All other ' + format(datum.count, ',') + ' fines' : '#' + datum.label + ': ' + datum.country + ', ' + datum.year",
+      "as": "name"
+    },
+    {
+      "calculate": "'\u20ac' + format(datum.fine_eur, ',.0f')",
+      "as": "fine_text"
+    }
+  ],
+  "layer": [
+    {
+      "mark": {
+        "type": "bar",
+        "cornerRadiusTopLeft": 2,
+        "cornerRadiusTopRight": 2
+      },
+      "encoding": {
+        "x": {
+          "field": "label",
+          "type": "ordinal",
+          "sort": {
+            "field": "rank",
+            "op": "min"
+          },
+          "title": "Fines ranked from largest to smallest",
+          "axis": {
+            "labelAngle": 0,
+            "labelExpr": "datum.value === 'Rest' || datum.value === '1' || (+datum.value % 5 === 0 && +datum.value < 40) ? datum.value : ''",
+            "ticks": false
+          }
+        },
+        "y": {
+          "field": "fine_bn",
+          "type": "quantitative",
+          "title": "Fine (\u20ac billion)",
+          "axis": {
+            "format": ".1f",
+            "tickCount": 5
+          }
+        },
+        "color": {
+          "condition": [
+            {
+              "test": "datum.label !== 'Rest' && datum.rank <= topN",
+              "value": "#2B3CE0"
+            },
+            {
+              "test": "datum.label === 'Rest'",
+              "value": "#8A8F98"
+            }
+          ],
+          "value": "#D5D9E0"
+        },
+        "tooltip": [
+          {
+            "field": "name",
+            "title": "Fine"
+          },
+          {
+            "field": "fine_text",
+            "title": "Amount"
+          },
+          {
+            "field": "violation",
+            "title": "Violation"
+          },
+          {
+            "field": "sector",
+            "title": "Sector"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.label === 'Rest'"
+        },
+        {
+          "calculate": "'The other ' + format(datum.count, ',') + ' fines'",
+          "as": "t"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "right",
+        "dx": 6,
+        "dy": -8,
+        "fontSize": 11,
+        "color": "#5C6372"
+      },
+      "encoding": {
+        "x": {
+          "field": "label",
+          "type": "ordinal",
+          "sort": {
+            "field": "rank",
+            "op": "min"
+          }
+        },
+        "y": {
+          "field": "fine_bn",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "t"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "joinaggregate": [
+            {
+              "op": "sum",
+              "field": "fine_eur",
+              "as": "total"
+            }
+          ]
+        },
+        {
+          "filter": "datum.label !== 'Rest' && datum.rank <= topN"
+        },
+        {
+          "aggregate": [
+            {
+              "op": "sum",
+              "field": "fine_eur",
+              "as": "topsum"
+            },
+            {
+              "op": "max",
+              "field": "total",
+              "as": "total"
+            }
+          ]
+        },
+        {
+          "calculate": "(topN === 1 ? 'The largest fine is ' : 'The ' + topN + ' largest fines are ') + format(datum.topsum / datum.total, '.0%') + ' of the \u20ac' + format(datum.total / 1e9, '.1f') + 'bn total'",
+          "as": "t"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "right",
+        "baseline": "top",
+        "fontSize": 15,
+        "fontWeight": 700,
+        "color": "#2B3CE0"
+      },
+      "encoding": {
+        "x": {
+          "value": 580
+        },
+        "y": {
+          "value": 4
+        },
+        "text": {
+          "field": "t"
+        }
+      }
+    }
+  ],
+  "config": {
+    "font": "Archivo",
+    "view": {
+      "stroke": null
+    },
+    "title": {
+      "anchor": "start",
+      "fontSize": 17,
+      "fontWeight": 700,
+      "subtitleFontSize": 12.5,
+      "subtitleColor": "#5C6372",
+      "subtitlePadding": 6,
+      "offset": 14
+    },
+    "axis": {
+      "labelFontSize": 11.5,
+      "labelColor": "#5C6372",
+      "titleColor": "#5C6372",
+      "titleFontSize": 11.5,
+      "titleFontWeight": 500,
+      "gridColor": "#ECEEF1",
+      "domainColor": "#C9CDD4",
+      "tickColor": "#C9CDD4"
+    }
+  }
+}

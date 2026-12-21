@@ -1,0 +1,469 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "title": {
+    "text": "Two ways to enforce GDPR",
+    "subtitle": [
+      "Left: each country\u2019s number of fines and median fine, on log scales. Bubble size: total fined.",
+      "Drag a box over some countries. Right: what they fined for. Black lines show all countries.",
+      "Source: CMS GDPR Enforcement Tracker, 2018 to 2026. Countries with at least 10 fines."
+    ]
+  },
+  "data": {
+    "url": "data/cc9_country_violations.csv"
+  },
+  "spacing": 36,
+  "hconcat": [
+    {
+      "width": 290,
+      "height": 300,
+      "transform": [
+        {
+          "aggregate": [
+            {
+              "op": "max",
+              "field": "fines",
+              "as": "fines"
+            },
+            {
+              "op": "max",
+              "field": "median_fine",
+              "as": "median_fine"
+            },
+            {
+              "op": "max",
+              "field": "total_fine",
+              "as": "total_fine"
+            }
+          ],
+          "groupby": [
+            "country"
+          ]
+        },
+        {
+          "calculate": "'\u20ac' + format(datum.median_fine, ',.0f')",
+          "as": "med_t"
+        },
+        {
+          "calculate": "'\u20ac' + format(datum.total_fine, ',.0f')",
+          "as": "tot_t"
+        }
+      ],
+      "encoding": {
+        "x": {
+          "field": "fines",
+          "type": "quantitative",
+          "scale": {
+            "type": "log",
+            "domain": [
+              8,
+              2000
+            ]
+          },
+          "title": "Number of fines (log scale)",
+          "axis": {
+            "values": [
+              10,
+              30,
+              100,
+              300,
+              1000
+            ],
+            "format": ","
+          }
+        },
+        "y": {
+          "field": "median_fine",
+          "type": "quantitative",
+          "scale": {
+            "type": "log",
+            "domain": [
+              1000,
+              3000000
+            ]
+          },
+          "title": "Median fine, \u20ac (log scale)",
+          "axis": {
+            "values": [
+              1000,
+              10000,
+              100000,
+              1000000
+            ],
+            "format": "~s",
+            "labelExpr": "'\u20ac' + replace(datum.label, 'M', 'm')"
+          }
+        }
+      },
+      "layer": [
+        {
+          "mark": {
+            "type": "circle",
+            "stroke": "#FFFFFF",
+            "strokeWidth": 1
+          },
+          "encoding": {
+            "size": {
+              "field": "total_fine",
+              "type": "quantitative",
+              "scale": {
+                "type": "sqrt",
+                "range": [
+                  30,
+                  1600
+                ]
+              },
+              "legend": null
+            },
+            "color": {
+              "condition": {
+                "param": "brush",
+                "empty": true,
+                "value": "#2B3CE0"
+              },
+              "value": "#C9CDD4"
+            },
+            "opacity": {
+              "value": 0.8
+            },
+            "tooltip": [
+              {
+                "field": "country",
+                "title": "Country"
+              },
+              {
+                "field": "fines",
+                "title": "Fines",
+                "format": ","
+              },
+              {
+                "field": "med_t",
+                "title": "Median fine"
+              },
+              {
+                "field": "tot_t",
+                "title": "Total fined"
+              }
+            ]
+          },
+          "params": [
+            {
+              "name": "brush",
+              "select": {
+                "type": "interval"
+              }
+            }
+          ]
+        },
+        {
+          "transform": [
+            {
+              "filter": {
+                "field": "country",
+                "oneOf": [
+                  "Spain",
+                  "Italy",
+                  "Romania",
+                  "Germany",
+                  "United Kingdom",
+                  "Czech Republic",
+                  "France"
+                ]
+              }
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "dx": 8,
+            "dy": -6,
+            "fontSize": 10.5,
+            "color": "#1A1F2B"
+          },
+          "encoding": {
+            "text": {
+              "field": "country"
+            }
+          }
+        },
+        {
+          "transform": [
+            {
+              "filter": {
+                "field": "country",
+                "oneOf": [
+                  "Ireland"
+                ]
+              }
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "align": "right",
+            "dx": -12,
+            "dy": 8,
+            "fontSize": 10.5,
+            "color": "#1A1F2B"
+          },
+          "encoding": {
+            "text": {
+              "field": "country"
+            }
+          }
+        },
+        {
+          "transform": [
+            {
+              "filter": {
+                "field": "country",
+                "oneOf": [
+                  "Netherlands"
+                ]
+              }
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "dx": 10,
+            "dy": 12,
+            "fontSize": 10.5,
+            "color": "#1A1F2B"
+          },
+          "encoding": {
+            "text": {
+              "field": "country"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "width": 210,
+      "height": 300,
+      "encoding": {
+        "y": {
+          "field": "violation",
+          "type": "nominal",
+          "sort": [
+            "No legal basis",
+            "General principles",
+            "Weak security",
+            "People's rights",
+            "Not informing people",
+            "Not cooperating",
+            "Other"
+          ],
+          "title": null,
+          "axis": {
+            "labelFontSize": 11.5,
+            "labelColor": "#1A1F2B",
+            "ticks": false,
+            "domain": false,
+            "labelLimit": 200
+          }
+        }
+      },
+      "layer": [
+        {
+          "transform": [
+            {
+              "filter": {
+                "param": "brush"
+              }
+            },
+            {
+              "aggregate": [
+                {
+                  "op": "sum",
+                  "field": "count",
+                  "as": "n"
+                }
+              ],
+              "groupby": [
+                "violation"
+              ]
+            },
+            {
+              "joinaggregate": [
+                {
+                  "op": "sum",
+                  "field": "n",
+                  "as": "all"
+                }
+              ]
+            },
+            {
+              "calculate": "datum.n / datum.all",
+              "as": "share"
+            }
+          ],
+          "mark": {
+            "type": "bar",
+            "color": "#2B3CE0",
+            "height": {
+              "band": 0.65
+            },
+            "cornerRadiusEnd": 2
+          },
+          "encoding": {
+            "x": {
+              "field": "share",
+              "type": "quantitative",
+              "title": "Share of fines",
+              "scale": {
+                "domain": [
+                  0,
+                  0.6
+                ]
+              },
+              "axis": {
+                "format": ".0%",
+                "tickCount": 4
+              }
+            },
+            "tooltip": [
+              {
+                "field": "violation",
+                "title": "Violation"
+              },
+              {
+                "field": "share",
+                "format": ".0%",
+                "title": "Share of selected fines"
+              },
+              {
+                "field": "n",
+                "title": "Fines",
+                "format": ","
+              }
+            ]
+          }
+        },
+        {
+          "transform": [
+            {
+              "aggregate": [
+                {
+                  "op": "sum",
+                  "field": "count",
+                  "as": "n"
+                }
+              ],
+              "groupby": [
+                "violation"
+              ]
+            },
+            {
+              "joinaggregate": [
+                {
+                  "op": "sum",
+                  "field": "n",
+                  "as": "all"
+                }
+              ]
+            },
+            {
+              "calculate": "datum.n / datum.all",
+              "as": "share"
+            }
+          ],
+          "mark": {
+            "type": "tick",
+            "color": "#1A1F2B",
+            "thickness": 2.5,
+            "bandSize": 20
+          },
+          "encoding": {
+            "x": {
+              "field": "share",
+              "type": "quantitative",
+              "title": "Share of fines"
+            },
+            "tooltip": [
+              {
+                "field": "violation",
+                "title": "Violation"
+              },
+              {
+                "field": "share",
+                "format": ".0%",
+                "title": "Share, all countries"
+              }
+            ]
+          }
+        },
+        {
+          "transform": [
+            {
+              "filter": {
+                "param": "brush"
+              }
+            },
+            {
+              "aggregate": [
+                {
+                  "op": "distinct",
+                  "field": "country",
+                  "as": "countries"
+                },
+                {
+                  "op": "sum",
+                  "field": "count",
+                  "as": "fines"
+                }
+              ]
+            },
+            {
+              "calculate": "(datum.countries >= 27 ? 'All 27 countries' : datum.countries + (datum.countries === 1 ? ' country' : ' countries')) + ', ' + format(datum.fines, ',') + ' fines'",
+              "as": "t"
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "baseline": "bottom",
+            "fontSize": 12,
+            "fontWeight": 700,
+            "color": "#2B3CE0"
+          },
+          "encoding": {
+            "x": {
+              "value": 0
+            },
+            "y": {
+              "value": -8
+            },
+            "text": {
+              "field": "t"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "config": {
+    "font": "Archivo",
+    "view": {
+      "stroke": null
+    },
+    "title": {
+      "anchor": "start",
+      "fontSize": 17,
+      "fontWeight": 700,
+      "subtitleFontSize": 12.5,
+      "subtitleColor": "#5C6372",
+      "subtitlePadding": 6,
+      "offset": 14
+    },
+    "axis": {
+      "labelFontSize": 11.5,
+      "labelColor": "#5C6372",
+      "titleColor": "#5C6372",
+      "titleFontSize": 11.5,
+      "titleFontWeight": 500,
+      "gridColor": "#ECEEF1",
+      "domainColor": "#C9CDD4",
+      "tickColor": "#C9CDD4"
+    }
+  }
+}
