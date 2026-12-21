@@ -686,6 +686,7 @@
                 </div>
             </header>
 
+            <!-- The 50-word explanation the brief asks for -->
             <article class="entry entry--prose">
                 <h3>Did chains raise prices faster than independents?</h3>
                 <p>I summarised 270,000 menu prices read by AI from photos. Chain lattes went from cheaper than independents’ in 2019 to 30p dearer by 2026. Medians can mislead when the mix of cafés changes, so I compared the same venues in 2021 and 2025. Chains still raised prices more.</p>
@@ -808,10 +809,64 @@
                 <p class="challenge__num" aria-hidden="true">10</p>
                 <div>
                     <h2 id="challenge10-title">Challenge 10: Advanced analysis and machine learning</h2>
-                    <!-- Add a one-line description here once you know the brief -->
+                    <p class="challenge__about">Is GDPR enforced the same way across Europe?</p>
                 </div>
             </header>
-            <p class="challenge__empty">Coming soon.</p>
+
+            <!-- PART 1: ADVANCED ANALYTICS CHART -->
+            <article class="entry">
+                <div class="entry__text">
+                    <h3>Part 1: The same breach, very different fines</h3>
+                    <p>A heat map of the median fine for each country and type of violation. If GDPR were enforced consistently, colours would change more across the columns than down the rows. Instead, the big differences run between countries. A “weak security” fine has a median of €325,000 in France and €3,000 in Romania.</p>
+
+                    <details class="method">
+                        <summary>How I made this chart</summary>
+                        <ul>
+                            <li><strong>A grid of medians.</strong> Each cell is the median fine for one country and one type of violation, from the fines I scraped in Challenge 5.</li>
+                            <li><strong>Only cells with enough fines.</strong> Countries need at least 10 fines, and a cell at least 3. Blank cells have fewer, because a median of one or two fines says little.</li>
+                            <li><strong>A log colour scale.</strong> Medians run from about €500 to €310 million, so each step in colour is roughly ten times the fine.</li>
+                            <li><strong>Sorted rows.</strong> Countries run from the highest median fine to the lowest, so the pattern by country shows as a gradient from dark to light.</li>
+                        </ul>
+                    </details>
+
+                    <p class="entry__source">Source: CMS GDPR Enforcement Tracker, 2018 to 2026</p>
+                    <p class="entry__links">
+                        <a href="cc10_chart1.json">Chart JSON</a>
+                        <a href="data/cc10_heatmap.csv">Data</a>
+                    </p>
+                </div>
+                <figure class="entry__chart" id="Location17"></figure>
+            </article>
+
+            <!-- PART 2: MACHINE LEARNING -->
+            <article class="entry">
+                <div class="entry__text">
+                    <h3>Part 2: Machine learning. Does it matter where you break GDPR?</h3>
+                    <p><strong>Hypothesis.</strong> The size of a GDPR fine depends more on which country imposes it, and who is fined, than on what the organisation did wrong.</p>
+                    <p><strong>What I found.</strong> Country and sector each explain about a fifth of the variation in fine size, the violation only 6%. Similar breaches are fined very differently.</p>
+
+                    <details class="method">
+                        <summary>How I did the analysis</summary>
+                        <ul>
+                            <li><strong>Supervised learning, regression.</strong> A Ridge regression in sklearn predicts the size of each of 3,204 fines from its country, sector and type of violation.</li>
+                            <li><strong>Standardised y.</strong> The target is the log of each fine, standardised to a mean of 0 and a standard deviation of 1. The log stops a few huge fines dominating.</li>
+                            <li><strong>Standardised X.</strong> Each input becomes 0/1 columns (one-hot encoding), 49 in all, which are then standardised. Both steps sit in a pipeline, so they are fitted on training data only.</li>
+                            <li><strong>Tested on unseen fines.</strong> Each model is scored with 5-fold cross-validation and compared with always guessing the average. Using all three inputs, the typical prediction is off by a factor of 2.9, against 4.9 for the average.</li>
+                            <li><strong>What each input adds.</strong> Dropping country from the full model loses 18 points of R², and dropping sector 19. Dropping the type of violation loses under 4.</li>
+                            <li><strong>A check.</strong> A random forest, which can pick up combinations of inputs, explains 45%, about the same. The linear model isn’t missing much.</li>
+                            <li><strong>Caveats.</strong> “Type of violation” is a broad label, and country and sector may stand in for things the data lacks, such as company size or how many people were affected. The result shows fines aren’t consistent, not why.</li>
+                        </ul>
+                    </details>
+
+                    <p class="entry__source">Source: CMS GDPR Enforcement Tracker, 2018 to 2026</p>
+                    <p class="entry__links">
+                        <a href="https://colab.research.google.com/drive/1YTbHdGkNRGy9qg0wAFYMJFm2bUAQEjOc?usp=sharing">Colab notebook</a>
+                        <a href="cc10_chart2.json">Chart JSON</a>
+                        <a href="data/cc10_model_scores.csv">Data</a>
+                    </p>
+                </div>
+                <figure class="entry__chart" id="Location18"></figure>
+            </article>
         </section>
 
         <!-- Adding a new chart? Copy a whole <article class="entry">, give its figure the next id
@@ -907,6 +962,10 @@
         // Challenge 9
         vegaEmbed('#Location15', "cc9_chart1.json");
         vegaEmbed('#Location16', "cc9_chart2.json");
+
+        // Challenge 10
+        vegaEmbed('#Location17', "cc10_chart1.json");
+        vegaEmbed('#Location18', "cc10_chart2.json");
 
     </script>
 
