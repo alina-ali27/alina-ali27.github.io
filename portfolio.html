@@ -73,15 +73,24 @@
         .entry--prose .entry__source,
         .entry--prose .entry__links { font-family: var(--sans); font-size: 0.9rem; color: var(--muted); }
 
-        /* ---------- Pastel cards: Key issues, Questions worth asking ---------- */
+        /* ---------- Pastel cards: one swipeable row, same size every time ---------- */
+        .carousel { margin: 1.5rem 0 0; }
         .issue-cards {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
+            display: flex;
             gap: 1.25rem;
-            margin: 1.75rem 0;
+            margin: 0;
+            padding: 6px 2px 14px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            scrollbar-width: none;
         }
+        .issue-cards::-webkit-scrollbar { display: none; }
+        .issue-cards:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 14px; }
         .issue-card {
             --card-bg: #E4F3EA;
+            flex: 0 0 calc((100% - 2.5rem) / 3);
+            scroll-snap-align: start;
             background: var(--card-bg);
             border-radius: 14px;
             padding: 1.3rem 1.4rem 1.4rem;
@@ -93,11 +102,38 @@
         .issue-card:nth-child(5n + 4) { --card-bg: #E1EDF8; }  /* sky */
         .issue-card:nth-child(5n + 5) { --card-bg: #FAF2D3; }  /* butter */
         .issue-card:hover {
-            transform: translateY(-4px) scale(1.02);
-            box-shadow: 0 10px 24px rgba(26, 31, 43, 0.12);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 22px rgba(26, 31, 43, 0.10);
         }
         .issue-card h4 { margin: 0 0 0.5rem; font-size: 1.05rem; line-height: 1.3; }
         .issue-card p { margin: 0; font-size: 1rem; line-height: 1.55; }
+
+        /* Arrows and a counter under each row of cards (added by the script) */
+        .carousel__bar {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            margin-top: 0.4rem;
+            font-family: var(--sans);
+        }
+        .carousel__btn {
+            display: grid;
+            place-items: center;
+            width: 2.4rem;
+            height: 2.4rem;
+            padding: 0;
+            border: 1px solid var(--rule);
+            border-radius: 50%;
+            background: #FFFFFF;
+            color: var(--ink);
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: border-color 0.15s ease, color 0.15s ease;
+        }
+        .carousel__btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+        .carousel__btn:disabled { opacity: 0.35; cursor: default; }
+        .carousel__count { font-size: 0.9rem; color: var(--muted); }
+        .carousel--fits .carousel__bar { display: none; }
 
         /* ---------- "How I made this chart" dropdowns ---------- */
         .method {
@@ -142,6 +178,80 @@
         .method li strong { font-family: var(--sans); font-weight: 600; }
         .table-scroll { overflow-x: auto; }
 
+        /* ---------- "Why it matters" summary under each challenge title ---------- */
+        .challenge__summary {
+            max-width: 46rem;
+            margin: 1.75rem 0 0;
+            padding-left: 1.1rem;
+            border-left: 3px solid var(--accent);
+            font-family: var(--serif);
+            font-size: 1.15rem;
+            line-height: 1.6;
+            color: var(--ink);
+        }
+        .challenge__summary span {
+            display: block;
+            margin-bottom: 0.3rem;
+            font-family: var(--sans);
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--accent);
+        }
+
+        /* ---------- Every chart sits in the same white frame, centred ---------- */
+        .entry__chart {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            margin: 0;
+            padding: clamp(0.75rem, 2vw, 1.25rem);
+            background: #FFFFFF;
+            border: 1px solid var(--rule);
+            border-radius: 12px;
+            overflow-x: auto;
+        }
+        .entry__chart .vega-embed { max-width: 100%; }
+        .entry__image img { display: block; max-width: 100%; height: auto; border-radius: 6px; }
+        .chart-error { margin: 2rem 0; color: var(--muted); font-style: italic; }
+
+        /* ---------- Two charts side by side (Challenge 4: original and replica) ---------- */
+        .compare {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.25rem;
+            margin: 1.75rem 0 1.25rem;
+        }
+        .compare__item { margin: 0; display: flex; flex-direction: column; }
+        .compare__item .entry__chart { flex: 1; align-items: center; overflow: hidden; }
+        /* The replica is a static chart, so it can shrink to fit its half of the row */
+        .compare__item .vega-embed,
+        .compare__item .vega-embed canvas,
+        .compare__item .vega-embed svg { max-width: 100%; height: auto !important; }
+        .compare__item figcaption {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            margin-bottom: 0.6rem;
+            font-family: var(--sans);
+            font-size: 0.9rem;
+            color: var(--muted);
+        }
+        .pill {
+            padding: 0.2rem 0.65rem;
+            border-radius: 999px;
+            background: var(--wash);
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--ink);
+        }
+        .pill--accent { background: var(--accent); color: #FFFFFF; }
+
+        /* ---------- A link that should stand out, like "Open the dashboard" ---------- */
+        .entry__links a.is-primary { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+        .entry__links a.is-primary:hover { background: #1F2DB8; color: #FFFFFF; }
+
         /* ---------- Challenges not done yet ---------- */
         .challenge__empty { margin: 1.5rem 0 0; color: var(--muted); font-style: italic; }
 
@@ -169,16 +279,18 @@
 
         /* ---------- Smaller screens ---------- */
         @media (max-width: 960px) {
-            .issue-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .issue-card { flex-basis: calc((100% - 1.25rem) / 2); }
+            .compare { grid-template-columns: minmax(0, 1fr); }
         }
         @media (max-width: 680px) {
             .challenge-nav { top: 3.35rem; }   /* the top bar is a little shorter here */
         }
         @media (max-width: 600px) {
-            .issue-cards { grid-template-columns: minmax(0, 1fr); }
+            .issue-card { flex-basis: 85%; }
         }
         @media (prefers-reduced-motion: reduce) {
             .issue-card, .to-top { transition: none; }
+            .issue-cards { scroll-behavior: auto; }
             .issue-card:hover { transform: none; }
         }
     </style>
@@ -238,13 +350,15 @@
                 </div>
             </header>
 
+            <p class="challenge__summary"><span>Why it matters</span>Every chart on this page is a Vega-Lite file that the site loads with one line of JavaScript. Getting this working first meant everything that followed could go straight onto a public page, which is where most policy analysis now meets its readers.</p>
+
             <article class="entry">
                 <div class="entry__text">
                     <h3>Section 1: Adding a chart using vega-embed</h3>
                     <p class="chart-description">What we eat matters far more than how it reaches us. A kilogram of beef from a beef herd produces around 60 kg of CO₂,
                       more than twice as much as lamb or cheese and over fifty times as much as peas. For almost every food, most emissions come from land use and farming,
                       while transport and packaging are thin slivers at the end of each bar.</p>
-                    <p class="entry__source">Source: <span class="todo">Our World in Data, via Richard Davies chart library</span></p>
+                    <p class="entry__source">Source: Our World in Data, via Richard Davies chart library</p>
                     <p class="entry__links"><a href="wk1_chart1.json">Chart JSON</a></p>
                 </div>
                 <!-- This element will contain my vega-lite chart -->
@@ -257,7 +371,7 @@
                     <p class="chart-description">Between 1990 and 2022, GDP per person in the United States roughly tripled, to about $76,000.
                       China’s climb is the most striking, from almost nothing to over $20,000. Meanwhile Nigeria and the DR Congo barely moved,
                       so the gap between the richest and poorest countries here has widened in dollar terms. The dip in 2020 is the pandemic.</p>
-                    <p class="entry__source">Source: <span class="todo">World Bank, via Richard Davies chart library</span></p>
+                    <p class="entry__source">Source: World Bank, via Richard Davies chart library</p>
                     <p class="entry__links"><a href="wk1_chart2.json">Chart JSON</a></p>
                 </div>
                 <figure class="entry__chart" id="Location2"></figure>
@@ -274,6 +388,8 @@
                 </div>
             </header>
 
+            <p class="challenge__summary"><span>Why it matters</span>My first charts built from scratch, using inflation and unemployment in Pakistan. Together they show how much a single headline number can hide, a theme that runs through the rest of this portfolio.</p>
+
             <article class="entry">
                 <div class="entry__text">
                     <h3>Section 1: Inflation in Pakistan</h3>
@@ -282,7 +398,7 @@
                       They jumped to 20% in 2008, when world food and fuel prices spiked.
                       Then came a record of over 30% in 2023, as the rupee collapsed and energy prices rose.
                       Inflation then fell back just as quickly, to around 4% by 2025.</p>
-                    <p class="entry__source">Source: <span class="todo">Economics Observatory Data Hub</span></p>
+                    <p class="entry__source">Source: Economics Observatory Data Hub</p>
                     <p class="entry__links"><a href="pak_inflation.json">Chart JSON</a></p>
                 </div>
                 <figure class="entry__chart" id="Location3"></figure>
@@ -293,9 +409,9 @@
                     <h3>Section 2: Unemployment in Pakistan</h3>
                     <p class="chart-description">Official unemployment rose from under 1% before 2011 to a peak of over 6% in 2021,
                       and has stayed above 5% since. The flat line before 2011 should be read with caution.
-                      It almost certainly reflects how the data was recorded rather than a real labour market.
+                      It almost certainly reflects how the data was recorded at the time.
                       In a country where most people work informally, the headline rate also understates how many people lack decent work.</p>
-                    <p class="entry__source">Source: <span class="todo">Economics Observatory Data Hub</span></p>
+                    <p class="entry__source">Source: Economics Observatory Data Hub</p>
                     <p class="entry__links"><a href="pak_unemp.json">Chart JSON</a></p>
                 </div>
                 <figure class="entry__chart" id="Location4"></figure>
@@ -312,10 +428,12 @@
                 </div>
             </header>
 
+            <p class="challenge__summary"><span>Why it matters</span>In policy debates the chart is often the most persuasive part of the argument. Here I use US transit data to make a case in a live debate in Congress, and I try to be clear about how far the data can take it.</p>
+
             <!-- Policy topic (25 words max). Text-only, so it uses the single-column layout. -->
             <article class="entry entry--prose">
                 <h3>The policy question</h3>
-                <p>US federal transit funding mostly pays for capital projects, not running services.
+                <p>Most US federal transit funding pays for capital projects, with little left for running services.
                    As Congress rewrites surface transportation law, should more of it fund operations?</p>
                 <p class="entry__source">Source: Congressional Research Service,
                    <a href="https://www.everycrsreport.com/files/2026-09-02_R48644_ae0d3904c1e7e010c54fc6fa78506fdeb5048de0.html">Surface Transportation Reauthorization: Public Transportation</a>
@@ -341,11 +459,11 @@
             <article class="entry">
                 <div class="entry__text">
                     <h3>Chart 2: More service, more riders</h3>
-                    <p>Across 127 agencies, every 10% increase in service is linked to about 5% more riders, evidence that funding operations, not just infrastructure, supports recovery.</p>
+                    <p>Across 127 agencies, every 10% increase in service is linked to about 5% more riders. That suggests money for running services helps bring riders back.</p>
 
                     <details class="method">
                         <summary>How I made this chart</summary>
-                        <p>Using the database’s calendar-year totals, I combined each agency’s bus and rail services and compared 2019 with 2025, the latest full year. Percentage changes put agencies of very different sizes on equal footing. I kept the 127 agencies with at least 5 million trips in 2019, excluding two whose service was discontinued or transferred. The coral line is a least-squares trend (correlation 0.51). It shows an association, not proof of cause: other factors, such as fare-free policies, also affect ridership.</p>
+                        <p>Using the database’s calendar-year totals, I combined each agency’s bus and rail services and compared 2019 with 2025, the latest full year. Percentage changes put agencies of very different sizes on equal footing. I kept the 127 agencies with at least 5 million trips in 2019, excluding two whose service was discontinued or transferred. The coral line is a least-squares trend (correlation 0.51). It shows an association. Other factors, such as fare-free policies, also affect ridership, so it can’t prove cause.</p>
                     </details>
 
                     <p class="entry__source">Source: Federal Transit Administration, National Transit Database</p>
@@ -365,17 +483,29 @@
                 </div>
             </header>
 
-            <!-- 1. THE ORIGINAL -->
-            <article class="entry">
-                <div class="entry__text">
-                    <h3>The original: Fox News</h3>
-                    <p>Fox News graphics are often cited as examples of misleading chart design. This one, shown on <em>Tucker Carlson Tonight</em>, compares the share of Americans who identify as Christian in 2009 and 2019, using data from the Pew Research Center.</p>
-                    <p>Its y-axis starts at 58% rather than 0%. The real fall is 12 percentage points, from 77% to 65%, about a sixth of the original share. But because both bars start at 58, the 2019 bar is drawn less than half as tall as the 2009 bar, so it looks as if Christianity more than halved in a decade.</p>
-                    <p class="entry__source">Source: screenshot from Fox News, <em>Tucker Carlson Tonight</em></p>
+            <p class="challenge__summary"><span>Why it matters</span>Misleading charts shape public debate as much as good ones. Rebuilding a Fox News graphic and then fixing it showed me how small design choices change what readers believe, which matters for anyone presenting evidence to the public.</p>
+
+            <!-- 1. THE ORIGINAL AND MY REPLICA, side by side -->
+            <article class="entry entry--prose">
+                <h3>The original, and my replica</h3>
+                <p>Fox News graphics are often cited as examples of misleading chart design. This one, shown on <em>Tucker Carlson Tonight</em>, compares the share of Americans who identify as Christian in 2009 and 2019, using data from the Pew Research Center.</p>
+                <p>Its y-axis starts at 58%. The real fall is 12 percentage points, from 77% to 65%, about a sixth of the original share. But because both bars start at 58, the 2019 bar is drawn less than half as tall as the 2009 bar, so it looks as if Christianity more than halved in a decade.</p>
+
+                <div class="compare">
+                    <figure class="compare__item">
+                        <figcaption><span class="pill">Original</span> Fox News, <em>Tucker Carlson Tonight</em></figcaption>
+                        <div class="entry__chart entry__image">
+                            <img src="cc4_img_ref.png" alt="Fox News bar chart titled ‘Percentage of Americans that identify as Christians’, showing 77% in 2009 and 65% in 2019, with a y-axis starting at 58%.">
+                        </div>
+                    </figure>
+                    <figure class="compare__item">
+                        <figcaption><span class="pill pill--accent">My replica</span> Rebuilt in Vega-Lite</figcaption>
+                        <div class="entry__chart" id="Location7"></div>
+                    </figure>
                 </div>
-                <figure class="entry__chart entry__image">
-                    <img src="cc4_img_ref.png" alt="Fox News bar chart titled ‘Percentage of Americans that identify as Christians’, showing 77% in 2009 and 65% in 2019, with a y-axis starting at 58%.">
-                </figure>
+
+                <p>I traced the two values and rebuilt the design in Vega-Lite, with the same y-axis running from 58% to 78%, bars that start at 58, three ticks on a right-hand axis, a navy background, yellow bars and a white title banner.</p>
+                <p class="entry__links"><a href="cc4_badchart.json">Replica chart JSON</a></p>
             </article>
 
             <!-- 2. KEY ISSUES WITH THE DATA. Shown as pastel cards, three to a row. -->
@@ -386,14 +516,14 @@
                 <div class="issue-cards">
                     <div class="issue-card">
                         <h4>Two years hide the trend</h4>
-                        <p>Pew has a figure for every year in between: 77, 76, 75, 73, 73, 71, 69, 68 and 67%, then 65%. The decline was steady, about one point a year, not a sudden collapse.</p>
+                        <p>Pew has a figure for every year in between. They run 77, 76, 75, 73, 73, 71, 69, 68 and 67%, then 65%. The decline was steady, about one point a year.</p>
                     </div>
                     <div class="issue-card">
                         <h4>“2019” isn’t one year</h4>
                         <p>The final figure combines surveys from January 2018 to July 2019.</p>
                     </div>
                     <div class="issue-card">
-                        <h4>It’s a sample, not a count</h4>
+                        <h4>It’s a survey sample</h4>
                         <p>Each year’s estimate comes from about 12,500 telephone interviews, weighted to represent the roughly 256 million US adults in 2019. That gives a margin of error of about ±1 point.</p>
                     </div>
                     <div class="issue-card">
@@ -402,7 +532,7 @@
                     </div>
                     <div class="issue-card">
                         <h4>The caption claims more than the data shows</h4>
-                        <p>“We used to be an enthusiastically Christian nation” describes enthusiasm. The survey measures only whether people call themselves Christian, not what they believe or how often they practise.</p>
+                        <p>“We used to be an enthusiastically Christian nation” describes enthusiasm. The survey only asks whether people call themselves Christian. It says nothing about what they believe or how often they practise.</p>
                     </div>
                 </div>
 
@@ -412,32 +542,22 @@
                     <a href="https://legacy.pewresearch.org/religion/wp-content/uploads/sites/7/2019/10/Detailed-Tables-v1-FOR-WEB.pdf">detailed tables</a>.</p>
             </article>
 
-            <!-- 3. THE REPLICA -->
-            <article class="entry">
-                <div class="entry__text">
-                    <h3>Step 1: Replicating the chart</h3>
-                    <p>I traced the two values and rebuilt Fox’s design in Vega-Lite: a y-axis running from 58% to 78%, bars that start at 58, three ticks on a right-hand axis, a navy background, yellow bars and a white title banner.</p>
-                    <p class="entry__links"><a href="cc4_badchart.json">Chart JSON</a></p>
-                </div>
-                <figure class="entry__chart" id="Location7"></figure>
-            </article>
-
             <!-- 4. THE IMPROVED VERSION -->
             <article class="entry">
                 <div class="entry__text">
-                    <h3>Step 2: Improving it</h3>
+                    <h3>My improved version</h3>
                     <p>I started the axis at zero, added every year Pew surveyed and the unaffiliated share, and showed margins of error, revealing a steady, measured decline.</p>
 
                     <details class="method">
                         <summary>What I changed and why</summary>
                         <ul>
                             <li><strong>The axis starts at 0%.</strong> Each line’s height now matches its real value, so a 12-point fall looks like a 12-point fall.</li>
-                            <li><strong>Every year is shown, not just two.</strong> Ten data points reveal a gradual decline of about a point a year that the two endpoints hid.</li>
+                            <li><strong>Every year is shown.</strong> Ten data points reveal a gradual decline of about a point a year that the two endpoints hid.</li>
                             <li><strong>A line replaces the bars.</strong> Lines are better for showing change over time, and they don’t need to start at zero to avoid exaggerating differences.</li>
                             <li><strong>The last point is labelled “2018/19”.</strong> That’s the period Pew’s figure actually covers.</li>
-                            <li><strong>The unaffiliated share is added.</strong> It shows where people went: the share calling themselves atheist, agnostic or “nothing in particular” rose from 17% to 26%.</li>
+                            <li><strong>The unaffiliated share is added.</strong> It shows where people went. The share calling themselves atheist, agnostic or “nothing in particular” rose from 17% to 26%.</li>
                             <li><strong>The margin of error is shown</strong> as a shaded band, so readers can see how precise each estimate is.</li>
-                            <li><strong>The title describes the data.</strong> “A steady decline, not a sudden collapse” replaces a caption that made a claim the data can’t support.</li>
+                            <li><strong>The title describes the data.</strong> “Christianity in the US fell by about a point a year” replaces a caption that made a claim the data can’t support.</li>
                             <li><strong>The source is in full,</strong> and hovering over any point shows how many people were surveyed that year.</li>
                         </ul>
                     </details>
@@ -456,15 +576,15 @@
                 <div class="issue-cards">
                     <div class="issue-card">
                         <h4>Why compare 2009 with 2019?</h4>
-                        <p>2009 is simply where Pew’s series of political surveys begins, and 2018/19 was the latest data available. Comparing only the endpoints makes the change look dramatic; the years in between show a steady, gradual decline.</p>
+                        <p>2009 is simply where Pew’s series of political surveys begins, and 2018/19 was the latest data available. Comparing only the endpoints makes the change look dramatic. The years in between show a steady, gradual decline.</p>
                     </div>
                     <div class="issue-card">
                         <h4>How many Americans does this represent?</h4>
-                        <p>Pew interviewed 12,529 people in 2009 and 12,738 in 2018/19, and 168,890 people across 88 surveys in total. Weighted to the adult population, 77% in 2009 meant roughly 178 million Christian adults; 65% in 2019 meant roughly 167 million.</p>
+                        <p>Pew interviewed 12,529 people in 2009 and 12,738 in 2018/19, and 168,890 people across 88 surveys in total. Weighted to the adult population, 77% in 2009 meant roughly 178 million Christian adults, and 65% in 2019 meant roughly 167 million.</p>
                     </div>
                     <div class="issue-card">
                         <h4>Where did the data come from, and could the method bias it?</h4>
-                        <p>Pew Research Center is a nonpartisan research organisation funded mainly by The Pew Charitable Trusts. The data comes from random-digit-dial phone polls, with results weighted to match Census figures. Pew notes two possible biases: people may overstate their religiosity to an interviewer, and the people who answer phone surveys may differ from those who don’t.</p>
+                        <p>Pew Research Center is a nonpartisan research organisation funded mainly by The Pew Charitable Trusts. The data comes from random-digit-dial phone polls, with results weighted to match Census figures. Pew notes two possible biases. People may overstate their religiosity to an interviewer, and the people who answer phone surveys may differ from those who don’t.</p>
                     </div>
                     <div class="issue-card">
                         <h4>What has happened since?</h4>
@@ -483,6 +603,8 @@
                     <p class="challenge__about">Using an API and a scraper</p>
                 </div>
             </header>
+
+            <p class="challenge__summary"><span>Why it matters</span>Most of the data I care about doesn’t come in a tidy spreadsheet. Here I pull live data from an API and scrape 3,422 GDPR fines from a website. Those fines became the basis of my project, because the way regulators enforce data protection law is a useful guide to how they might enforce rules on AI.</p>
 
             <!-- PART 1: API -->
             <article class="entry">
@@ -506,19 +628,19 @@
                                     <tr><th>Element</th><th>Value I used</th><th>What it does</th></tr>
                                 </thead>
                                 <tbody>
-                                    <tr><td>Project</td><td><code>en.wikipedia</code></td><td>Which Wikipedia: here, English</td></tr>
+                                    <tr><td>Project</td><td><code>en.wikipedia</code></td><td>Which Wikipedia (English here)</td></tr>
                                     <tr><td>Access</td><td><code>all-access</code></td><td>Desktop and mobile combined</td></tr>
                                     <tr><td>Agent</td><td><code>user</code></td><td>Real people only, excluding bots and crawlers</td></tr>
                                     <tr><td>Article</td><td><code>Artificial_Intelligence_Act</code></td><td>The exact article title, with underscores for spaces</td></tr>
                                     <tr><td>Granularity</td><td><code>monthly</code></td><td>Monthly totals (<code>daily</code> also works)</td></tr>
                                     <tr><td>Start date</td><td><code>20160101</code></td><td>First date, as YYYYMMDD</td></tr>
-                                    <tr><td>End date</td><td><code>20301231</code></td><td>Last date; set in the future so new months appear automatically</td></tr>
+                                    <tr><td>End date</td><td><code>20301231</code></td><td>Last date, set in the future so new months appear automatically</td></tr>
                                 </tbody>
                             </table>
                         </div>
 
                         <p><strong>c. The data returned</strong></p>
-                        <p>The API returns JSON. The records sit in a list called <code>items</code>, which I select with <code>"format": {"property": "items"}</code>. Each record is one article in one month, with fields including <code>article</code>, <code>timestamp</code> and <code>views</code>. The data is already tidy (long format), but needs two small fixes: the timestamp arrives as text like <code>2024030100</code>, which I convert to a date with Vega-Lite’s <code>timeParse</code>, and article titles use underscores, which I replace with spaces. The API returns one article per request, so the chart makes two calls, one for each law.</p>
+                        <p>The API returns JSON. The records sit in a list called <code>items</code>, which I select with <code>"format": {"property": "items"}</code>. Each record is one article in one month, with fields including <code>article</code>, <code>timestamp</code> and <code>views</code>. The data is already tidy (long format) but needs two small fixes. The timestamp arrives as text like <code>2024030100</code>, which I convert to a date with Vega-Lite’s <code>timeParse</code>. Article titles use underscores, which I replace with spaces. The API returns one article per request, so the chart makes two calls, one for each law.</p>
 
                         <p><strong>Full URLs used in the chart</strong></p>
                         <p><code>https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Artificial_Intelligence_Act/monthly/20160101/20301231</code></p>
@@ -542,10 +664,10 @@
                         <ul>
                             <li><strong>Found the data.</strong> The tracker’s table is filled in by JavaScript, so it’s empty in the page’s HTML. But all 3,422 fines are embedded as one JSON block in a <code>&lt;script&gt;</code> tag, so a single request got everything.</li>
                             <li><strong>Scraped responsibly.</strong> I fetched the page once, saved it, and worked from the saved copy, identifying myself in the request.</li>
-                            <li><strong>Fixed the text encoding.</strong> The site doesn’t declare its encoding, so characters were garbled at first; decoding the raw bytes as UTF-8 fixed them.</li>
+                            <li><strong>Fixed the text encoding.</strong> The site doesn’t declare its encoding, so characters were garbled at first. Decoding the raw bytes as UTF-8 fixed them.</li>
                             <li><strong>Cleaned dates and amounts.</strong> 292 dates were only a year, a month or “Unknown”. I kept the year where it existed and recorded each date’s precision. Unknown fine amounts became missing values.</li>
                             <li><strong>Made it tidy.</strong> Each fine can cite several GDPR articles in one text field. I split these so each row is one fine and one article (6,917 rows), corrected the typo “GDRP”, and excluded references to national laws.</li>
-                            <li><strong>Chose what to chart.</strong> The chart leaves out Articles 58 and 83, which describe authorities’ powers and fines rather than rules organisations broke.</li>
+                            <li><strong>Chose what to chart.</strong> The chart leaves out Articles 58 and 83. They set out regulators’ powers and how fines are calculated, so they say nothing about which rules were broken.</li>
                         </ul>
                     </details>
 
@@ -570,12 +692,14 @@
                 </div>
             </header>
 
+            <p class="challenge__summary"><span>Why it matters</span>Governments often promise that tech and AI growth will reach every region. This dashboard checks whether the UK’s devolved areas are catching up with London in information and communication jobs. So far, on these figures, they are falling further behind.</p>
+
             <article class="entry entry--prose">
                 <h3>Is the tech economy devolving?</h3>
                 <p>Six charts follow the share of jobs in information and communication in Scotland, Wales, London, Greater Manchester, the West Midlands and the West of England, each compared with the Great Britain average. A Python loop downloads the data from the Nomis API and a JavaScript loop draws the charts.</p>
                 <p class="entry__source">Source: Office for National Statistics, Business Register and Employment Survey, via Nomis</p>
                 <p class="entry__links">
-                    <a href="DevolutionDashboard.html">Open the dashboard</a>
+                    <a class="is-primary" href="DevolutionDashboard.html">Open the dashboard</a>
                     <a href="https://colab.research.google.com/drive/1Smf-4FW189EVfupkYfp4R_efLi0uVSIG">Colab notebook</a>
                 </p>
             </article>
@@ -590,6 +714,8 @@
                     <p class="challenge__about">Base maps and choropleths</p>
                 </div>
             </header>
+
+            <p class="challenge__summary"><span>Why it matters</span>Climate risk is fast becoming a question for insurers and public budgets. Hull is one of the English cities most exposed to flooding, and these two maps put its flood warning network next to the deprivation of the people it protects.</p>
 
             <!-- Intro. Text-only, so it uses the single-column layout. -->
             <article class="entry entry--prose">
@@ -636,7 +762,7 @@
                         <summary>How I made this map</summary>
                         <ul>
                             <li><strong>Joining data to shapes.</strong> Each neighbourhood (LSOA) on the base map has a code. A lookup transform matches it to the same code in the deprivation file, so each shape gets its decile. All 381 neighbourhoods matched.</li>
-                            <li><strong>Five classes, not ten.</strong> Ten shades of one colour are hard to tell apart, so I paired the deciles into fifths of England, from the most deprived 20% to the least deprived 20%. Hovering still shows the exact decile.</li>
+                            <li><strong>Five classes.</strong> Ten shades of one colour are hard to tell apart, so I paired the deciles into fifths of England, from the most deprived 20% to the least deprived 20%. Hovering still shows the exact decile.</li>
                             <li><strong>One colour, light to dark.</strong> Deprivation runs from low to high, so it gets a sequential purple scale. I avoided red and green, which pass judgement on places and are hard to read with colour blindness.</li>
                             <li><strong>A close-up of Hull.</strong> The East Riding’s large rural neighbourhoods would otherwise dominate the map, while Hull’s small, dense ones would be too small to see.</li>
                             <li><strong>A lighter file.</strong> I simplified the boundary file with mapshaper, from about 550 KB to under 200 KB, so the page loads quickly.</li>
@@ -669,7 +795,7 @@
                         <p>Each neighbourhood has roughly the same number of people, so the large rural shapes hold no more people than Hull’s small ones. That’s why the close-up matters.</p>
                     </div>
                     <div class="issue-card">
-                        <h4>Two maps, not one finding</h4>
+                        <h4>What the maps can’t show</h4>
                         <p>Putting the maps side by side shows where risk and hardship meet. It doesn’t show that one causes the other, or which streets flood.</p>
                     </div>
                 </div>
@@ -685,6 +811,8 @@
                     <p class="challenge__about">Extracting a story from millions of prices</p>
                 </div>
             </header>
+
+            <p class="challenge__summary"><span>Why it matters</span>AI is changing how we measure the economy. These prices were read from photos of menus by a language model, giving far more data than official statistics collect. I used them to test a live cost-of-living question, whether chains raised prices faster than independent cafés.</p>
 
             <!-- The 50-word explanation the brief asks for -->
             <article class="entry entry--prose">
@@ -748,6 +876,8 @@
                     <p class="challenge__about">Two charts the reader can explore, using my GDPR fines data</p>
                 </div>
             </header>
+
+            <p class="challenge__summary"><span>Why it matters</span>These two charts start my project on GDPR enforcement. They let the reader explore how concentrated the money is and how differently each country’s regulator works. Both questions matter for the EU’s AI Act, which will also rely heavily on national regulators.</p>
 
             <!-- CHART A: SLIDER -->
             <article class="entry">
@@ -813,6 +943,8 @@
                 </div>
             </header>
 
+            <p class="challenge__summary"><span>Why it matters</span>One law for all of Europe only works if it is applied evenly. Here I use machine learning to test whether a GDPR fine depends on what an organisation did, or on where it was fined. The answer carries lessons for how Europe enforces its new AI rules.</p>
+
             <!-- PART 1: ADVANCED ANALYTICS CHART -->
             <article class="entry">
                 <div class="entry__text">
@@ -854,7 +986,7 @@
                             <li><strong>Tested on unseen fines.</strong> Each model is scored with 5-fold cross-validation and compared with always guessing the average. Using all three inputs, the typical prediction is off by a factor of 2.9, against 4.9 for the average.</li>
                             <li><strong>What each input adds.</strong> Dropping country from the full model loses 18 points of R², and dropping sector 19. Dropping the type of violation loses under 4.</li>
                             <li><strong>A check.</strong> A random forest, which can pick up combinations of inputs, explains 45%, about the same. The linear model isn’t missing much.</li>
-                            <li><strong>Caveats.</strong> “Type of violation” is a broad label, and country and sector may stand in for things the data lacks, such as company size or how many people were affected. The result shows fines aren’t consistent, not why.</li>
+                            <li><strong>Caveats.</strong> “Type of violation” is a broad label, and country and sector may stand in for things the data lacks, such as company size or how many people were affected. The result shows that fines differ by country. It can’t say why.</li>
                         </ul>
                     </details>
 
@@ -926,47 +1058,74 @@
             toTop.classList.toggle('is-visible', window.scrollY > 900);
         }, { passive: true });
         toTop.addEventListener('click', () => window.scrollTo({ top: 0 }));
+
+        // ---------- Rows of pastel cards ----------
+        // Each row scrolls sideways (swipe on a phone). The script adds arrows and a counter,
+        // and hides them when every card already fits.
+        document.querySelectorAll('.issue-cards').forEach((row) => {
+            const wrap = document.createElement('div');
+            wrap.className = 'carousel';
+            row.parentNode.insertBefore(wrap, row);
+            wrap.appendChild(row);
+            row.tabIndex = 0;
+            row.setAttribute('aria-label', 'Cards. Scroll sideways to see more.');
+
+            const bar = document.createElement('div');
+            bar.className = 'carousel__bar';
+            bar.innerHTML = `
+                <button class="carousel__btn" type="button" aria-label="Previous cards">&#8592;</button>
+                <button class="carousel__btn" type="button" aria-label="Next cards">&#8594;</button>
+                <span class="carousel__count" aria-live="polite"></span>`;
+            wrap.appendChild(bar);
+
+            const [prev, next] = bar.querySelectorAll('button');
+            const count = bar.querySelector('.carousel__count');
+            const cards = row.querySelectorAll('.issue-card');
+            const step = () => cards[0].getBoundingClientRect().width + parseFloat(getComputedStyle(row).columnGap || 20);
+
+            function update() {
+                const fits = row.scrollWidth <= row.clientWidth + 2;
+                wrap.classList.toggle('carousel--fits', fits);
+                const first = Math.round(row.scrollLeft / step()) + 1;
+                const shown = Math.max(1, Math.round(row.clientWidth / step()));
+                const last = Math.min(cards.length, first + shown - 1);
+                count.textContent = `${first}–${last} of ${cards.length}`;
+                prev.disabled = row.scrollLeft <= 2;
+                next.disabled = row.scrollLeft + row.clientWidth >= row.scrollWidth - 2;
+            }
+
+            prev.addEventListener('click', () => row.scrollBy({ left: -step() }));
+            next.addEventListener('click', () => row.scrollBy({ left: step() }));
+            row.addEventListener('scroll', () => window.requestAnimationFrame(update), { passive: true });
+            window.addEventListener('resize', update);
+            update();
+        });
     </script>
 
     <script>
         // ---------- Charts ----------
+        // Each pair is the box on the page and the chart file that goes in it.
+        // One loop embeds them all with the same settings, and shows a short note if a chart can't load.
+        const charts = [
+            ["Location1", "wk1_chart1.json"],   ["Location2", "wk1_chart2.json"],     // Challenge 1
+            ["Location3", "pak_inflation.json"], ["Location4", "pak_unemp.json"],     // Challenge 2
+            ["Location5", "cc3_chart1.json"],   ["Location6", "cc3_chart2.json"],     // Challenge 3
+            ["Location7", "cc4_badchart.json"], ["Location8", "cc4_goodchart.json"],  // Challenge 4
+            ["Location9", "cc5_apichart.json"], ["Location10", "cc5_scraperchart.json"], // Challenge 5
+            ["Location11", "cc7_map1.json"],    ["Location12", "cc7_map2.json"],      // Challenge 7
+            ["Location13", "cc8_chart1.json"],  ["Location14", "cc8_chart2.json"],    // Challenge 8
+            ["Location15", "cc9_chart1.json"],  ["Location16", "cc9_chart2.json"],    // Challenge 9
+            ["Location17", "cc10_chart1.json"], ["Location18", "cc10_chart2.json"]    // Challenge 10
+        ];
 
-        // Challenge 1
-        vegaEmbed('#Location1', "wk1_chart1.json");
-        vegaEmbed('#Location2', "wk1_chart2.json");
-
-        // Challenge 2
-        vegaEmbed('#Location3', "pak_inflation.json");
-        vegaEmbed('#Location4', "pak_unemp.json");
-
-        // Challenge 3
-        vegaEmbed('#Location5', "cc3_chart1.json");
-        vegaEmbed('#Location6', "cc3_chart2.json");
-
-        // Challenge 4
-        vegaEmbed('#Location7', "cc4_badchart.json");
-        vegaEmbed('#Location8', "cc4_goodchart.json");
-
-        // Challenge 5
-        vegaEmbed('#Location9', "cc5_apichart.json");
-        vegaEmbed('#Location10', "cc5_scraperchart.json");
-
-        // Challenge 7
-        vegaEmbed('#Location11', "cc7_map1.json");
-        vegaEmbed('#Location12', "cc7_map2.json");
-
-        // Challenge 8
-        vegaEmbed('#Location13', "cc8_chart1.json");
-        vegaEmbed('#Location14', "cc8_chart2.json");
-
-        // Challenge 9
-        vegaEmbed('#Location15', "cc9_chart1.json");
-        vegaEmbed('#Location16', "cc9_chart2.json");
-
-        // Challenge 10
-        vegaEmbed('#Location17', "cc10_chart1.json");
-        vegaEmbed('#Location18', "cc10_chart2.json");
-
+        charts.forEach(([id, spec]) => {
+            const box = document.getElementById(id);
+            if (!box) return;
+            vegaEmbed(box, spec, { actions: false }).catch((err) => {
+                box.innerHTML = '<p class="chart-error">This chart couldn’t load.</p>';
+                console.error(spec, err);
+            });
+        });
     </script>
 
 </body>
