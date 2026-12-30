@@ -1,0 +1,211 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "Bar chart of major open AI models, newest first, by the share of downloads of versions made by other people that go to versions with the safety limits removed.",
+  "title": {
+    "text": [
+      "How does that share differ",
+      "from model to model?"
+    ],
+    "subtitle": [
+      "Newest model first. Share of downloads for",
+      "versions with the safety limits removed."
+    ],
+    "frame": "bounds"
+  },
+  "width": "container",
+  "height": {
+    "step": 21
+  },
+  "data": {
+    "url": "data/clean/reach.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "release_date": "utc:'%Y-%m-%d'"
+      }
+    }
+  },
+  "params": [
+    {
+      "name": "period",
+      "value": "stripped_share_30d",
+      "bind": {
+        "input": "select",
+        "name": "Downloads counted: ",
+        "options": [
+          "stripped_share_30d",
+          "stripped_share_all_time"
+        ],
+        "labels": [
+          "Last 30 days",
+          "All time"
+        ]
+      }
+    }
+  ],
+  "transform": [
+    {
+      "calculate": "toNumber(datum[period])",
+      "as": "share"
+    },
+    {
+      "calculate": "toNumber(period == 'stripped_share_30d' ? datum.stripped_downloads_30d : datum.stripped_downloads_all_time)",
+      "as": "stripped"
+    },
+    {
+      "calculate": "indexof(datum.label, datum.company) == 0 ? datum.label : datum.label + ' (' + datum.company + ')'",
+      "as": "model"
+    }
+  ],
+  "encoding": {
+    "y": {
+      "field": "model",
+      "type": "nominal",
+      "title": null,
+      "sort": {
+        "field": "release_date",
+        "op": "min",
+        "order": "descending"
+      },
+      "axis": {
+        "domain": false,
+        "ticks": false,
+        "labelLimit": 170,
+        "labelColor": "#1A1F2B",
+        "labelFontSize": 11
+      }
+    },
+    "x": {
+      "field": "share",
+      "type": "quantitative",
+      "title": "Share of downloads",
+      "scale": {
+        "domain": [
+          0,
+          0.65
+        ]
+      },
+      "axis": {
+        "format": ".0%",
+        "tickCount": 4,
+        "values": [
+          0,
+          0.2,
+          0.4,
+          0.6
+        ]
+      }
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "bar",
+        "height": 13,
+        "cornerRadiusEnd": 3
+      },
+      "encoding": {
+        "color": {
+          "field": "origin",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "US",
+              "China",
+              "Europe"
+            ],
+            "range": [
+              "#E2711D",
+              "#2B3CE0",
+              "#2A9D8F"
+            ]
+          },
+          "legend": {
+            "orient": "top",
+            "direction": "horizontal",
+            "columnPadding": 8
+          }
+        },
+        "tooltip": [
+          {
+            "field": "model",
+            "title": "AI model"
+          },
+          {
+            "field": "release_date",
+            "type": "temporal",
+            "timeUnit": "utcyearmonthdate",
+            "title": "Released"
+          },
+          {
+            "field": "origin",
+            "title": "Company based in"
+          },
+          {
+            "field": "share",
+            "type": "quantitative",
+            "format": ".1%",
+            "title": "Share with limits removed"
+          },
+          {
+            "field": "stripped",
+            "type": "quantitative",
+            "format": ",",
+            "title": "Downloads with limits removed"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 5,
+        "fontSize": 11,
+        "color": "#5C6372"
+      },
+      "encoding": {
+        "text": {
+          "field": "share",
+          "type": "quantitative",
+          "format": ".0%"
+        }
+      }
+    }
+  ],
+  "config": {
+    "font": "Archivo, Helvetica Neue, Arial, sans-serif",
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "labelColor": "#5C6372",
+      "titleColor": "#1A1F2B",
+      "gridColor": "#E3E5E9",
+      "domainColor": "#E3E5E9",
+      "tickColor": "#E3E5E9",
+      "labelFontSize": 12,
+      "titleFontSize": 12,
+      "titleFontWeight": 500
+    },
+    "legend": {
+      "labelColor": "#1A1F2B",
+      "titleColor": "#5C6372",
+      "labelFontSize": 12,
+      "titleFontSize": 12,
+      "titleFontWeight": 500
+    },
+    "title": {
+      "anchor": "start",
+      "frame": "group",
+      "color": "#1A1F2B",
+      "fontSize": 17,
+      "fontWeight": 600,
+      "subtitleColor": "#5C6372",
+      "subtitleFontSize": 13,
+      "subtitlePadding": 6,
+      "offset": 14
+    }
+  }
+}

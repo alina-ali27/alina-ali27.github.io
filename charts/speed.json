@@ -1,0 +1,383 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "Scatter chart of major open AI models by release date and by the time until someone published a version with the safety limits removed. Lower dots mean a shorter time. Text above each year gives the typical time and how many models had it happen the same day.",
+  "title": {
+    "text": [
+      "How long do AI models' safety limits",
+      "last after release?"
+    ],
+    "subtitle": [
+      "Each dot is one AI model. Lower means its",
+      "safety limits were removed sooner.",
+      "Black lines show the typical time."
+    ],
+    "frame": "bounds"
+  },
+  "width": "container",
+  "height": 500,
+  "autosize": {
+    "type": "fit",
+    "contains": "padding"
+  },
+  "data": {
+    "url": "data/clean/speed.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "release_date": "utc:'%Y-%m-%d'",
+        "calendar_days": "number",
+        "in_chart": "string"
+      }
+    }
+  },
+  "transform": [
+    {
+      "filter": "datum.in_chart == 'True'"
+    },
+    {
+      "calculate": "indexof(datum.label, datum.company) == 0 ? datum.label : datum.label + ' (' + datum.company + ')'",
+      "as": "model"
+    },
+    {
+      "calculate": "utcyear(datum.release_date)",
+      "as": "year"
+    }
+  ],
+  "layer": [
+    {
+      "transform": [
+        {
+          "calculate": "datum.calendar_days == 0 ? 1 : 0",
+          "as": "same"
+        },
+        {
+          "aggregate": [
+            {
+              "op": "median",
+              "field": "calendar_days",
+              "as": "median"
+            },
+            {
+              "op": "count",
+              "as": "n"
+            },
+            {
+              "op": "sum",
+              "field": "same",
+              "as": "same"
+            }
+          ],
+          "groupby": [
+            "year"
+          ]
+        },
+        {
+          "calculate": "utc(datum.year,0,8)",
+          "as": "start"
+        },
+        {
+          "calculate": "utc(datum.year,11,24)",
+          "as": "end"
+        },
+        {
+          "calculate": "['Typical:', datum.median == 0 ? 'same day' : format(datum.median,'~r') + (datum.median == 1 ? ' day' : ' days'), 'Same day:', datum.same + ' of ' + datum.n]",
+          "as": "summary"
+        }
+      ],
+      "layer": [
+        {
+          "mark": {
+            "type": "rule",
+            "strokeWidth": 2,
+            "color": "#1A1F2B"
+          },
+          "encoding": {
+            "x": {
+              "field": "start",
+              "type": "temporal",
+              "scale": {
+                "type": "utc"
+              }
+            },
+            "x2": {
+              "field": "end"
+            },
+            "y": {
+              "field": "median",
+              "type": "quantitative"
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "baseline": "top",
+            "fontSize": 11,
+            "lineHeight": 15,
+            "fontWeight": 600,
+            "color": "#1A1F2B"
+          },
+          "encoding": {
+            "x": {
+              "field": "start",
+              "type": "temporal"
+            },
+            "y": {
+              "value": 2
+            },
+            "text": {
+              "field": "summary"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "transform": [
+        {
+          "aggregate": [
+            {
+              "op": "values",
+              "as": "rows"
+            },
+            {
+              "op": "count",
+              "as": "n"
+            }
+          ],
+          "groupby": [
+            "release_date",
+            "calendar_days",
+            "origin",
+            "status"
+          ]
+        },
+        {
+          "calculate": "join(pluck(datum.rows,'model'),', ')",
+          "as": "models"
+        },
+        {
+          "calculate": "datum.status == 'upper_bound' ? 'Could be sooner: found through a copy' : 'Based on the uploader\\'s own description'",
+          "as": "evidence"
+        }
+      ],
+      "params": [
+        {
+          "name": "pick",
+          "select": {
+            "type": "point",
+            "fields": [
+              "origin"
+            ]
+          },
+          "bind": "legend"
+        }
+      ],
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "size": 110,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 1.5
+      },
+      "encoding": {
+        "x": {
+          "field": "release_date",
+          "type": "temporal",
+          "scale": {
+            "type": "utc"
+          },
+          "title": "When the model was released",
+          "axis": {
+            "grid": false,
+            "tickCount": "year",
+            "format": "%Y",
+            "labelFlush": false
+          }
+        },
+        "y": {
+          "field": "calendar_days",
+          "type": "quantitative",
+          "title": null,
+          "scale": {
+            "type": "symlog",
+            "constant": 1,
+            "domain": [
+              0,
+              1300
+            ]
+          },
+          "axis": {
+            "values": [
+              0,
+              1,
+              3,
+              7,
+              14,
+              30,
+              60,
+              150
+            ],
+            "labelOverlap": false,
+            "labelExpr": "{'0':'Same day','1':'1 day','3':'3 days','7':'1 week','14':'2 weeks','30':'1 month','60':'2 months','150':'5 months'}[datum.value]"
+          }
+        },
+        "color": {
+          "field": "origin",
+          "type": "nominal",
+          "title": "Company based in (click to filter)",
+          "scale": {
+            "domain": [
+              "US",
+              "China",
+              "Europe"
+            ],
+            "range": [
+              "#E2711D",
+              "#2B3CE0",
+              "#2A9D8F"
+            ]
+          },
+          "legend": {
+            "orient": "top",
+            "direction": "horizontal",
+            "titleLimit": 300
+          }
+        },
+        "shape": {
+          "field": "origin",
+          "type": "nominal",
+          "scale": {
+            "domain": [
+              "US",
+              "China",
+              "Europe"
+            ],
+            "range": [
+              "circle",
+              "square",
+              "triangle-up"
+            ]
+          },
+          "title": "Company based in (click to filter)"
+        },
+        "opacity": {
+          "condition": {
+            "param": "pick",
+            "value": 0.9
+          },
+          "value": 0.12
+        },
+        "tooltip": [
+          {
+            "field": "models",
+            "title": "AI model"
+          },
+          {
+            "field": "release_date",
+            "type": "temporal",
+            "timeUnit": "utcyearmonthdate",
+            "title": "Released"
+          },
+          {
+            "field": "calendar_days",
+            "title": "Days until limits removed"
+          },
+          {
+            "field": "evidence",
+            "title": "How sure"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.calendar_days >= 10 && datum.year != 2026"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "fontSize": 11,
+        "color": "#5C6372",
+        "dy": -13,
+        "align": "center"
+      },
+      "encoding": {
+        "x": {
+          "field": "release_date",
+          "type": "temporal"
+        },
+        "y": {
+          "field": "calendar_days",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "label"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.calendar_days >= 10 && datum.year == 2026"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "fontSize": 11,
+        "color": "#5C6372",
+        "dy": 18,
+        "align": "center"
+      },
+      "encoding": {
+        "x": {
+          "field": "release_date",
+          "type": "temporal"
+        },
+        "y": {
+          "field": "calendar_days",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "label"
+        }
+      }
+    }
+  ],
+  "config": {
+    "font": "Archivo, Helvetica Neue, Arial, sans-serif",
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "labelColor": "#5C6372",
+      "titleColor": "#1A1F2B",
+      "gridColor": "#E3E5E9",
+      "domainColor": "#E3E5E9",
+      "tickColor": "#E3E5E9",
+      "labelFontSize": 12,
+      "titleFontSize": 12,
+      "titleFontWeight": 500
+    },
+    "legend": {
+      "labelColor": "#1A1F2B",
+      "titleColor": "#5C6372",
+      "labelFontSize": 12,
+      "titleFontSize": 12,
+      "titleFontWeight": 500
+    },
+    "title": {
+      "anchor": "start",
+      "frame": "group",
+      "color": "#1A1F2B",
+      "fontSize": 17,
+      "fontWeight": 600,
+      "subtitleColor": "#5C6372",
+      "subtitleFontSize": 13,
+      "subtitlePadding": 6,
+      "offset": 14
+    }
+  }
+}

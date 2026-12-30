@@ -1,0 +1,166 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "Bar chart with one bar for each release year, showing the typical share of downloads that go to versions with the safety limits removed, over the last 30 days.",
+  "title": {
+    "text": [
+      "How popular are versions with",
+      "the safety limits removed?"
+    ],
+    "subtitle": [
+      "Typical share of downloads, last 30 days,",
+      "out of all versions made by other people."
+    ],
+    "frame": "bounds"
+  },
+  "width": "container",
+  "height": {
+    "step": 52
+  },
+  "data": {
+    "url": "data/clean/reach.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "release_date": "utc:'%Y-%m-%d'"
+      }
+    }
+  },
+  "transform": [
+    {
+      "calculate": "utcyear(datum.release_date)",
+      "as": "year"
+    },
+    {
+      "aggregate": [
+        {
+          "op": "median",
+          "field": "stripped_share_30d",
+          "as": "share"
+        },
+        {
+          "op": "count",
+          "as": "models"
+        }
+      ],
+      "groupby": [
+        "year"
+      ]
+    },
+    {
+      "calculate": "'Models from ' + datum.year",
+      "as": "group"
+    }
+  ],
+  "encoding": {
+    "y": {
+      "field": "group",
+      "type": "nominal",
+      "title": null,
+      "sort": {
+        "field": "year",
+        "op": "min"
+      },
+      "axis": {
+        "domain": false,
+        "ticks": false,
+        "labelColor": "#1A1F2B",
+        "labelFontSize": 13,
+        "labelPadding": 8
+      }
+    },
+    "x": {
+      "field": "share",
+      "type": "quantitative",
+      "scale": {
+        "domainMin": 0,
+        "nice": false,
+        "range": [
+          0,
+          {
+            "expr": "width - 60"
+          }
+        ]
+      },
+      "axis": null
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "bar",
+        "height": 30,
+        "cornerRadiusEnd": 4,
+        "color": "#1A1F2B"
+      },
+      "encoding": {
+        "tooltip": [
+          {
+            "field": "year",
+            "title": "Released in",
+            "format": "d"
+          },
+          {
+            "field": "share",
+            "format": ".0%",
+            "title": "Typical share"
+          },
+          {
+            "field": "models",
+            "title": "Models counted"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 8,
+        "fontSize": 20,
+        "fontWeight": 600,
+        "color": "#1A1F2B"
+      },
+      "encoding": {
+        "text": {
+          "field": "share",
+          "type": "quantitative",
+          "format": ".0%"
+        }
+      }
+    }
+  ],
+  "config": {
+    "font": "Archivo, Helvetica Neue, Arial, sans-serif",
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "labelColor": "#5C6372",
+      "titleColor": "#1A1F2B",
+      "gridColor": "#E3E5E9",
+      "domainColor": "#E3E5E9",
+      "tickColor": "#E3E5E9",
+      "labelFontSize": 12,
+      "titleFontSize": 12,
+      "titleFontWeight": 500
+    },
+    "legend": {
+      "labelColor": "#1A1F2B",
+      "titleColor": "#5C6372",
+      "labelFontSize": 12,
+      "titleFontSize": 12,
+      "titleFontWeight": 500
+    },
+    "title": {
+      "anchor": "start",
+      "frame": "group",
+      "color": "#1A1F2B",
+      "fontSize": 17,
+      "fontWeight": 600,
+      "subtitleColor": "#5C6372",
+      "subtitleFontSize": 13,
+      "subtitlePadding": 6,
+      "offset": 14
+    }
+  }
+}

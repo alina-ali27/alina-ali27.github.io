@@ -42,42 +42,92 @@
         <section class="page-head">
             <h1>PP434 project</h1>
             <p class="page-head__intro">
-                The final project for Automated Data Visualisation (PP434): a data-driven look at an AI governance question.
+                The final project for Automated Data Visualisation (PP434): how long do safety limits last in AI models that anyone can download?
             </p>
             <p class="page-head__status">In progress</p>
         </section>
 
         <section class="challenge" aria-label="Project">
 
-            <article class="entry">
-                <div class="entry__text">
-                    <h3>The question</h3>
-                    <p class="todo">What policy question are you answering, and who needs the answer?</p>
-                </div>
-                <div class="entry__text">
-                    <h3>The data</h3>
-                    <p class="todo">Which datasets you use, where they come from, and their main limitations.</p>
-                </div>
+            <article class="entry entry--prose">
+                <h3>Aims</h3>
+                <p class="todo">Write here: the goal of the project, about 120 words.</p>
             </article>
 
-            <article class="entry">
-                <div class="entry__text">
-                    <h3>Chart 1</h3>
-                    <p class="todo">What this chart shows and what the reader should notice.</p>
-                    <p class="entry__source">Source: <span class="todo">add the source here</span></p>
-                </div>
-                <!-- When the chart is ready, delete the placeholder <p> inside this figure
-                     and uncomment the two lines in the script below. -->
-                <figure class="entry__chart" id="Project1">
-                    <p class="chart-placeholder">Chart coming soon</p>
-                </figure>
+            <article class="entry entry--prose">
+                <h3>Data</h3>
+                <p class="todo">Write here: your sources, how you accessed them, and notes on automation and replication, about 200 words.</p>
+                <p class="entry__links"><a href="https://github.com/alina-ali27/alina-ali27.github.io">Code and data on GitHub</a> <a href="https://github.com/alina-ali27/alina-ali27.github.io/blob/main/README.md">README and codebook</a></p>
             </article>
 
+            <!-- Chart 1 starts -->
             <article class="entry">
                 <div class="entry__text">
-                    <h3>What it means for policy</h3>
-                    <p class="todo">Your findings, and what you would recommend.</p>
+                    <h3>How fast are safety limits removed?</h3>
+                    <p>Some AI models can be downloaded and changed by anyone. “Safety limits removed” means the uploader says the model no longer refuses requests it was trained to turn down.</p>
+                    <p class="entry__source">Source: Hugging Face Hub API, release dates from company announcements and press</p>
+                    <p class="entry__links"><a href="charts/speed.json">Chart JSON</a> <a href="data/clean/speed.csv">Data</a></p>
                 </div>
+                <figure class="entry__chart" id="Project1"></figure>
+            </article>
+            <!-- Chart 1 ends -->
+
+            <!-- Chart 2 starts -->
+            <article class="entry">
+                <div class="entry__text">
+                    <h3>How popular are these versions?</h3>
+                    <p>Newer models have had less time to gather ordinary versions, which may push their share up. Downloads are not the same as people.</p>
+                    <p class="entry__source">Source: Hugging Face Hub API</p>
+                    <p class="entry__links"><a href="charts/reach_summary.json">Chart JSON</a> <a href="data/clean/reach.csv">Data</a></p>
+                </div>
+                <figure class="entry__chart" id="Project2"></figure>
+            </article>
+            <!-- Chart 2 ends -->
+
+            <!-- Chart 3 starts -->
+            <article class="entry">
+                <div class="entry__text">
+                    <h3>Popularity, model by model</h3>
+                    <p>Leaves out downloads from the companies themselves. These versions are found by name, so some are missed.</p>
+                    <p class="entry__source">Source: Hugging Face Hub API</p>
+                    <p class="entry__links"><a href="charts/reach.json">Chart JSON</a> <a href="data/clean/reach.csv">Data</a></p>
+                </div>
+                <figure class="entry__chart" id="Project3"></figure>
+            </article>
+            <!-- Chart 3 ends -->
+
+            <!-- Chart 4 starts -->
+            <article class="entry">
+                <div class="entry__text">
+                    <h3>How many are there?</h3>
+                    <p>Counts what was on the site at the last data update, by the month it was added. Versions that were deleted or have other names are missed.</p>
+                    <p class="entry__source">Source: Hugging Face Hub API</p>
+                    <p class="entry__links"><a href="charts/totals.json">Chart JSON</a> <a href="data/clean/monthly.csv">Data</a></p>
+                </div>
+                <figure class="entry__chart" id="Project4"></figure>
+            </article>
+            <!-- Chart 4 ends -->
+
+            <!-- Chart 5 starts -->
+            <article class="entry">
+                <div class="entry__text">
+                    <h3>How are the limits removed?</h3>
+                    <p>A direct edit changes the part of a model that makes it refuse. Heretic is a free tool that does this automatically. This goes by names only. A <a href="https://arxiv.org/abs/2609.05241">September 2026 study</a> looks at methods in more depth.</p>
+                    <p class="entry__source">Source: Hugging Face Hub API</p>
+                    <p class="entry__links"><a href="charts/methods.json">Chart JSON</a> <a href="data/clean/monthly.csv">Data</a></p>
+                </div>
+                <figure class="entry__chart" id="Project5"></figure>
+            </article>
+            <!-- Chart 5 ends -->
+
+            <article class="entry entry--prose">
+                <h3>Tools</h3>
+                <p class="todo">Write here: how you cleaned and analysed the data, the tools you used, and the challenges you solved, about 200 words.</p>
+            </article>
+
+            <article class="entry entry--prose">
+                <h3>Conclusions</h3>
+                <p class="todo">Write here: what you found and what it means for policy, about 150 words.</p>
             </article>
 
         </section>
@@ -95,8 +145,16 @@
     </footer>
 
     <script>
-        // let project_1_spec = "project_chart1.json";
-        // vegaEmbed('#Project1', project_1_spec);
+        let project_1_spec = "charts/speed.json";
+        vegaEmbed('#Project1', project_1_spec);
+        let project_2_spec = "charts/reach_summary.json";
+        vegaEmbed('#Project2', project_2_spec);
+        let project_3_spec = "charts/reach.json";
+        vegaEmbed('#Project3', project_3_spec);
+        let project_4_spec = "charts/totals.json";
+        vegaEmbed('#Project4', project_4_spec);
+        let project_5_spec = "charts/methods.json";
+        vegaEmbed('#Project5', project_5_spec);
     </script>
 
 </body>
