@@ -1,0 +1,4 @@
+data/raw/
+__pycache__/
+# Names every modified model, so it stays local. Rebuild it with the scripts.
+data/clean/stripped_models.csv
