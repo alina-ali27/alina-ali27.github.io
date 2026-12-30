@@ -1,0 +1,194 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "Stacked bar chart showing, for each quarter since 2023, what share of newly modified AI models have names that mention the Heretic tool, mention abliteration, or do not state a method.",
+  "title": {
+    "text": [
+      "How are the safety limits",
+      "being removed?"
+    ],
+    "subtitle": [
+      "Share of new modified versions each quarter,",
+      "by the method named in their title."
+    ],
+    "frame": "bounds"
+  },
+  "width": "container",
+  "height": 320,
+  "autosize": {
+    "type": "fit",
+    "contains": "padding"
+  },
+  "data": {
+    "url": "data/clean/monthly.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "month": "utc:'%Y-%m-%d'"
+      }
+    }
+  },
+  "transform": [
+    {
+      "filter": "datum.kind == 'original'"
+    },
+    {
+      "timeUnit": "utcyearquarter",
+      "field": "month",
+      "as": "quarter"
+    },
+    {
+      "aggregate": [
+        {
+          "op": "sum",
+          "field": "repos",
+          "as": "n"
+        }
+      ],
+      "groupby": [
+        "quarter",
+        "method"
+      ]
+    },
+    {
+      "joinaggregate": [
+        {
+          "op": "sum",
+          "field": "n",
+          "as": "all"
+        }
+      ],
+      "groupby": [
+        "quarter"
+      ]
+    },
+    {
+      "calculate": "datum.n / datum.all",
+      "as": "share"
+    },
+    {
+      "calculate": "datum.method == 'heretic' ? 'Heretic, an automatic tool' : datum.method == 'abliteration' ? 'Direct edit (\u201cabliteration\u201d)' : 'Not stated in the name'",
+      "as": "type"
+    },
+    {
+      "calculate": "datum.method == 'heretic' ? 0 : datum.method == 'abliteration' ? 1 : 2",
+      "as": "order"
+    }
+  ],
+  "mark": {
+    "type": "bar",
+    "binSpacing": 2
+  },
+  "encoding": {
+    "x": {
+      "field": "quarter",
+      "type": "temporal",
+      "timeUnit": "utcyearquarter",
+      "title": null,
+      "axis": {
+        "grid": false,
+        "tickCount": "year",
+        "format": "%Y",
+        "labelBound": true,
+        "labelFlush": false
+      }
+    },
+    "y": {
+      "field": "share",
+      "type": "quantitative",
+      "stack": "zero",
+      "title": null,
+      "scale": {
+        "domain": [
+          0,
+          1
+        ]
+      },
+      "axis": {
+        "format": ".0%",
+        "tickCount": 5
+      }
+    },
+    "color": {
+      "field": "type",
+      "type": "nominal",
+      "title": null,
+      "scale": {
+        "domain": [
+          "Heretic, an automatic tool",
+          "Direct edit (\u201cabliteration\u201d)",
+          "Not stated in the name"
+        ],
+        "range": [
+          "#1A1F2B",
+          "#A23B72",
+          "#8791A5"
+        ]
+      },
+      "legend": {
+        "orient": "top",
+        "direction": "vertical",
+        "labelLimit": 250
+      }
+    },
+    "order": {
+      "field": "order",
+      "type": "quantitative"
+    },
+    "tooltip": [
+      {
+        "field": "type",
+        "title": "Method named"
+      },
+      {
+        "field": "quarter",
+        "type": "temporal",
+        "timeUnit": "utcyearquarter",
+        "title": "Quarter"
+      },
+      {
+        "field": "share",
+        "format": ".0%",
+        "title": "Share"
+      },
+      {
+        "field": "n",
+        "format": ",",
+        "title": "Versions"
+      }
+    ]
+  },
+  "config": {
+    "font": "Archivo, Helvetica Neue, Arial, sans-serif",
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "labelColor": "#5C6372",
+      "titleColor": "#1A1F2B",
+      "gridColor": "#E3E5E9",
+      "domainColor": "#E3E5E9",
+      "tickColor": "#E3E5E9",
+      "labelFontSize": 12,
+      "titleFontSize": 12,
+      "titleFontWeight": 500
+    },
+    "legend": {
+      "labelColor": "#1A1F2B",
+      "titleColor": "#5C6372",
+      "labelFontSize": 12,
+      "titleFontSize": 12,
+      "titleFontWeight": 500
+    },
+    "title": {
+      "anchor": "start",
+      "frame": "group",
+      "color": "#1A1F2B",
+      "fontSize": 17,
+      "fontWeight": 600,
+      "subtitleColor": "#5C6372",
+      "subtitleFontSize": 13,
+      "subtitlePadding": 6,
+      "offset": 14
+    }
+  }
+}

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<!-- Draft charts only. Open through a local server: python3 -m http.server -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Draft charts</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/vega@6.4.0"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-lite@6.4.3"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-embed@7.3.0"></script>
+<style>
+body { font-family: Archivo, "Helvetica Neue", Arial, sans-serif; color: #1A1F2B; max-width: 760px; margin: 0 auto; padding: 1rem; }
+figure { margin: 0 0 3rem; }
+.vega-embed { width: 100%; }
+figcaption { color: #5C6372; font-size: .9rem; }
+</style>
+</head>
+<body>
+<figure>
+<div id="Location1"></div>
+<figcaption>Some AI models can be downloaded and changed by anyone. “Safety limits removed” means the uploader says the model no longer refuses requests it was trained to turn down. <a href="data/clean/speed.csv">Get the data</a></figcaption>
+</figure>
+<figure>
+<div id="Location2"></div>
+<figcaption>Newer models have had less time to gather ordinary versions, which may push their share up. Downloads are not the same as people. <a href="data/clean/reach.csv">Get the data</a></figcaption>
+</figure>
+<figure>
+<div id="Location3"></div>
+<figcaption>Leaves out downloads from the companies themselves. These versions are found by name, so some are missed. <a href="data/clean/reach.csv">Get the data</a></figcaption>
+</figure>
+<figure>
+<div id="Location4"></div>
+<figcaption>Counts what was on the site at the last data update, by the month it was added. Versions that were deleted or have other names are missed. <a href="data/clean/monthly.csv">Get the data</a></figcaption>
+</figure>
+<figure>
+<div id="Location5"></div>
+<figcaption>A direct edit changes the part of a model that makes it refuse. Heretic is a free tool that does this automatically. This goes by names only, and there were few versions before 2024. A <a href="https://arxiv.org/abs/2609.05241">September 2026 study</a> looks at methods in more depth. <a href="data/clean/monthly.csv">Get the data</a></figcaption>
+</figure>
+<script>
+let figure_1_spec = "charts/speed.json";
+vegaEmbed('#Location1', figure_1_spec)
+let figure_2_spec = "charts/reach_summary.json";
+vegaEmbed('#Location2', figure_2_spec)
+let figure_3_spec = "charts/reach.json";
+vegaEmbed('#Location3', figure_3_spec)
+let figure_4_spec = "charts/totals.json";
+vegaEmbed('#Location4', figure_4_spec)
+let figure_5_spec = "charts/methods.json";
+vegaEmbed('#Location5', figure_5_spec)
+</script>
+</body>
+</html>

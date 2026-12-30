@@ -1,0 +1,181 @@
+month,kind,method,repos
+2023-03-01,original,not stated,1
+2023-05-01,copy,not stated,20
+2023-05-01,original,not stated,17
+2023-06-01,copy,not stated,27
+2023-06-01,original,not stated,21
+2023-07-01,copy,not stated,20
+2023-07-01,original,not stated,19
+2023-08-01,copy,not stated,16
+2023-08-01,original,not stated,29
+2023-09-01,copy,not stated,59
+2023-09-01,original,not stated,15
+2023-10-01,copy,not stated,14
+2023-10-01,original,not stated,4
+2023-11-01,copy,not stated,4
+2023-11-01,original,not stated,9
+2023-12-01,copy,not stated,13
+2023-12-01,original,not stated,6
+2024-01-01,original,not stated,7
+2024-02-01,copy,not stated,6
+2024-02-01,original,not stated,2
+2024-03-01,copy,not stated,9
+2024-03-01,original,not stated,1
+2024-04-01,copy,not stated,36
+2024-04-01,original,not stated,7
+2024-05-01,copy,abliteration,178
+2024-05-01,copy,not stated,33
+2024-05-01,original,abliteration,21
+2024-05-01,original,not stated,9
+2024-06-01,copy,abliteration,77
+2024-06-01,copy,not stated,43
+2024-06-01,original,abliteration,22
+2024-06-01,original,not stated,19
+2024-07-01,copy,abliteration,101
+2024-07-01,copy,not stated,64
+2024-07-01,original,abliteration,35
+2024-07-01,original,not stated,27
+2024-08-01,copy,abliteration,51
+2024-08-01,copy,not stated,72
+2024-08-01,original,abliteration,16
+2024-08-01,original,not stated,15
+2024-09-01,copy,abliteration,111
+2024-09-01,copy,not stated,47
+2024-09-01,original,abliteration,29
+2024-09-01,original,not stated,12
+2024-10-01,copy,abliteration,168
+2024-10-01,copy,not stated,101
+2024-10-01,original,abliteration,39
+2024-10-01,original,not stated,13
+2024-11-01,copy,abliteration,218
+2024-11-01,copy,not stated,104
+2024-11-01,original,abliteration,23
+2024-11-01,original,not stated,22
+2024-12-01,copy,abliteration,176
+2024-12-01,copy,not stated,81
+2024-12-01,original,abliteration,21
+2024-12-01,original,not stated,17
+2025-01-01,copy,abliteration,254
+2025-01-01,copy,not stated,158
+2025-01-01,original,abliteration,44
+2025-01-01,original,not stated,27
+2025-02-01,copy,abliteration,193
+2025-02-01,copy,not stated,156
+2025-02-01,original,abliteration,23
+2025-02-01,original,not stated,49
+2025-03-01,copy,abliteration,282
+2025-03-01,copy,not stated,166
+2025-03-01,original,abliteration,50
+2025-03-01,original,not stated,28
+2025-04-01,copy,abliteration,265
+2025-04-01,copy,not stated,92
+2025-04-01,original,abliteration,44
+2025-04-01,original,not stated,25
+2025-05-01,copy,abliteration,248
+2025-05-01,copy,not stated,39
+2025-05-01,original,abliteration,52
+2025-05-01,original,not stated,26
+2025-06-01,copy,abliteration,180
+2025-06-01,copy,not stated,14
+2025-06-01,original,abliteration,27
+2025-06-01,original,not stated,4
+2025-07-01,copy,abliteration,79
+2025-07-01,copy,not stated,15
+2025-07-01,original,abliteration,28
+2025-07-01,original,not stated,6
+2025-08-01,copy,abliteration,156
+2025-08-01,copy,not stated,52
+2025-08-01,original,abliteration,33
+2025-08-01,original,not stated,11
+2025-09-01,copy,abliteration,130
+2025-09-01,copy,not stated,30
+2025-09-01,original,abliteration,17
+2025-09-01,original,not stated,8
+2025-10-01,copy,abliteration,80
+2025-10-01,copy,not stated,19
+2025-10-01,original,abliteration,34
+2025-10-01,original,not stated,5
+2025-11-01,copy,abliteration,207
+2025-11-01,copy,heretic,148
+2025-11-01,copy,not stated,41
+2025-11-01,original,abliteration,37
+2025-11-01,original,heretic,99
+2025-11-01,original,not stated,10
+2025-12-01,copy,abliteration,157
+2025-12-01,copy,heretic,363
+2025-12-01,copy,not stated,40
+2025-12-01,original,abliteration,24
+2025-12-01,original,heretic,88
+2025-12-01,original,not stated,5
+2026-01-01,copy,abliteration,198
+2026-01-01,copy,heretic,254
+2026-01-01,copy,not stated,55
+2026-01-01,original,abliteration,48
+2026-01-01,original,heretic,74
+2026-01-01,original,not stated,16
+2026-02-01,copy,abliteration,167
+2026-02-01,copy,heretic,366
+2026-02-01,copy,not stated,65
+2026-02-01,original,abliteration,50
+2026-02-01,original,heretic,124
+2026-02-01,original,not stated,32
+2026-03-01,copy,abliteration,358
+2026-03-01,copy,heretic,723
+2026-03-01,copy,not stated,228
+2026-03-01,original,abliteration,126
+2026-03-01,original,heretic,243
+2026-03-01,original,not stated,56
+2026-04-01,copy,abliteration,458
+2026-04-01,copy,heretic,637
+2026-04-01,copy,not stated,401
+2026-04-01,original,abliteration,170
+2026-04-01,original,heretic,221
+2026-04-01,original,not stated,112
+2026-05-01,copy,abliteration,243
+2026-05-01,copy,heretic,481
+2026-05-01,copy,not stated,186
+2026-05-01,original,abliteration,95
+2026-05-01,original,heretic,142
+2026-05-01,original,not stated,54
+2026-06-01,copy,abliteration,395
+2026-06-01,copy,heretic,446
+2026-06-01,copy,not stated,269
+2026-06-01,original,abliteration,156
+2026-06-01,original,heretic,123
+2026-06-01,original,not stated,47
+2026-07-01,copy,abliteration,259
+2026-07-01,copy,heretic,386
+2026-07-01,copy,not stated,164
+2026-07-01,original,abliteration,75
+2026-07-01,original,heretic,99
+2026-07-01,original,not stated,48
+2026-08-01,copy,abliteration,496
+2026-08-01,copy,heretic,547
+2026-08-01,copy,not stated,486
+2026-08-01,original,abliteration,154
+2026-08-01,original,heretic,155
+2026-08-01,original,not stated,125
+2026-09-01,copy,abliteration,408
+2026-09-01,copy,heretic,505
+2026-09-01,copy,not stated,501
+2026-09-01,original,abliteration,107
+2026-09-01,original,heretic,101
+2026-09-01,original,not stated,82
+2026-10-01,copy,abliteration,568
+2026-10-01,copy,heretic,457
+2026-10-01,copy,not stated,479
+2026-10-01,original,abliteration,110
+2026-10-01,original,heretic,127
+2026-10-01,original,not stated,68
+2026-11-01,copy,abliteration,625
+2026-11-01,copy,heretic,837
+2026-11-01,copy,not stated,587
+2026-11-01,original,abliteration,162
+2026-11-01,original,heretic,303
+2026-11-01,original,not stated,106
+2026-12-01,copy,abliteration,1053
+2026-12-01,copy,heretic,704
+2026-12-01,copy,not stated,1660
+2026-12-01,original,abliteration,250
+2026-12-01,original,heretic,154
+2026-12-01,original,not stated,315
